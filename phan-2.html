@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phần 2 · Thanh âm, sắc màu và kỹ nghệ biểu diễn</title>
+<meta name="description" content="Phần 2 của megastory Cải lương đất Bắc: câu vọng cổ nén hơi, phục trang và mặt nạ nhân vật, song lang và dàn nhạc ngũ cung, nghệ thuật dàn dựng sân khấu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  /* ---------- TIÊU ĐỀ PHẦN 2: "tương tự phần 1" — vật thể vàng 3D + số phần.
+     Phần 1 là đàn nguyệt; phần 2 là chiếc song lang, nhạc cụ giữ nhịp của cả phần này. ---------- */
+  .ph-hero {
+    position: relative; overflow: hidden; isolation: isolate;
+    min-height: calc(100vh - var(--nav-h)); min-height: calc(100svh - var(--nav-h));
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 4vh var(--le) 7vh;
+    background:
+      radial-gradient(ellipse 55% 60% at 50% 42%, #b0281c 0%, rgba(160, 29, 23, 0) 70%),
+      radial-gradient(ellipse 120% 90% at 50% 50%, #8a1616, #4a070b 78%);
+  }
+  .ph-hero::before {
+    content: ""; position: absolute; inset: -20%; z-index: -1;
+    background: repeating-conic-gradient(from 0deg at 50% 46%, rgba(255, 214, 150, .07) 0deg 5deg, transparent 5deg 15deg);
+    -webkit-mask-image: radial-gradient(circle at 50% 46%, #000 0, transparent 62%);
+            mask-image: radial-gradient(circle at 50% 46%, #000 0, transparent 62%);
+    animation: xoay-tia 120s linear infinite;
+  }
+  @keyframes xoay-tia { to { transform: rotate(360deg); } }
+
+  .ph-vat {
+    position: relative;
+    height: min(56vh, 540px);
+    aspect-ratio: 480 / 440;
+    transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transform-style: preserve-3d;
+    transition: transform .5s cubic-bezier(.2, .7, .2, 1);
+  }
+  .ph-vat .float { position: absolute; inset: 0; animation: lo-lung 8s ease-in-out infinite; }
+  .ph-vat svg {
+    width: 100%; height: 100%; display: block; overflow: visible;
+    filter: drop-shadow(0 34px 40px rgba(30, 0, 0, .55)) drop-shadow(0 0 46px rgba(255, 190, 90, .3));
+    animation: vat-vao 1.6s cubic-bezier(.16, 1, .3, 1) both;
+  }
+  @keyframes lo-lung { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  @keyframes vat-vao { from { opacity: 0; transform: translateY(48px) scale(.94); } to { opacity: 1; transform: none; } }
+
+  /* nhịp "cắc… cắc…": cần nhíp nhún xuống, viên bi gõ vào mặt gỗ, vòng sóng lan ra */
+  .sl-can { transform-box: view-box; transform-origin: 412px 286px; animation: go-nhip 2.8s cubic-bezier(.5, 0, .2, 1) 1.9s infinite; }
+  @keyframes go-nhip {
+    0%, 62%, 100% { transform: rotate(0); }
+    70% { transform: rotate(-4.6deg); }
+    76% { transform: rotate(.8deg); }
+    84% { transform: rotate(-2.2deg); }
+    90% { transform: rotate(.3deg); }
+  }
+  .sl-song { transform-box: fill-box; transform-origin: center; opacity: 0; animation: song-lan 2.8s ease-out 1.9s infinite; }
+  .sl-song.s2 { animation-delay: 2.05s; }
+  @keyframes song-lan {
+    0%, 69% { opacity: 0; transform: scale(.3); }
+    71% { opacity: .9; }
+    100% { opacity: 0; transform: scale(2.6); }
+  }
+  .ph-so {
+    position: absolute; left: 62%; top: 70%;
+    transform: translate(-50%, -50%) translateZ(90px);
+    font-family: var(--font-tieu-de); font-weight: 900; line-height: 1;
+    font-size: min(15vh, 9rem);
+    background: linear-gradient(180deg, #fffbe9 5%, var(--vang) 45%, var(--vang-dam) 80%, #f7dc96);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 6px 14px rgba(70, 10, 0, .85)) drop-shadow(0 0 2px rgba(70, 10, 0, .9));
+    animation: so-vao 1.1s cubic-bezier(.16, 1, .3, 1) .75s both;
+  }
+  @keyframes so-vao { from { opacity: 0; scale: 1.3; } to { opacity: 1; scale: 1; } }
+  .ph-h1 { margin-top: 1vh; text-align: center; position: relative; z-index: 2; }
+  .ph-h1 .l1 {
+    display: block; padding-top: .3em; margin-top: -.3em;
+    font-family: var(--font-tieu-de); font-weight: 900; text-transform: uppercase;
+    font-size: clamp(2rem, 5.6vw, 4.6rem); line-height: 1.1; letter-spacing: .03em;
+    background: linear-gradient(180deg, var(--vang-nhat) 8%, var(--vang) 45%, var(--vang-dam) 75%, #f7dc96 96%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 4px 18px rgba(255, 170, 70, .35)) drop-shadow(0 2px 2px rgba(0, 0, 0, .55));
+    animation: chu-vao 1s cubic-bezier(.16, 1, .3, 1) 1s both;
+  }
+  .ph-h1 .l2 {
+    display: inline-flex; align-items: center; gap: 14px; margin-top: 1.2vh;
+    font-size: clamp(.72rem, 1.5vw, 1.05rem); font-weight: 500; letter-spacing: .3em; text-transform: uppercase;
+    color: var(--kem); text-shadow: 0 1px 10px rgba(0, 0, 0, .7);
+    animation: chu-vao 1s cubic-bezier(.16, 1, .3, 1) 1.2s both;
+  }
+  .ph-h1 .l2::before, .ph-h1 .l2::after { content: ""; width: clamp(18px, 5vw, 64px); height: 1px; background: linear-gradient(90deg, transparent, var(--vang)); }
+  .ph-h1 .l2::after { transform: scaleX(-1); }
+  @keyframes chu-vao { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) {
+    .ph-hero::before, .ph-vat .float, .sl-can, .sl-song { animation: none; }
+    .ph-vat svg, .ph-so, .ph-h1 .l1, .ph-h1 .l2 { animation-name: hien-nhe; animation-duration: .6s; }
+  }
+  @keyframes hien-nhe { from { opacity: 0; } to { opacity: 1; } }
+  @media (max-width: 640px) {
+    .ph-vat { height: auto; width: min(86vw, 420px); }
+    .ph-h1 .l2 { letter-spacing: .16em; }
+  }
+
+  /* ---------- CHỮ + VIDEO (ref "Làm tang trống": thẻ chữ trái, video dọc phải) ---------- */
+  .the-chu .nhan {
+    display: inline-block; margin-bottom: 16px; padding: 7px 14px; border-radius: 999px;
+    background: linear-gradient(180deg, #f7d58a, #c88a34); color: #3a0d06;
+    font-size: .68rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  }
+
+  /* ---------- MẶT NẠ NHÂN VẬT: 3 quy ước tạo hình ---------- */
+  .mat-na { list-style: none; padding: 0; margin-top: 1.2em; display: grid; gap: 12px; }
+  .mat-na li {
+    display: grid; grid-template-columns: 46px 1fr; gap: 16px; align-items: center;
+    padding: 14px 16px; border-radius: 14px;
+    background: rgba(255, 255, 255, .035); border: 1px solid rgba(243, 207, 122, .16);
+    font-size: clamp(.98rem, 1.15vw, 1.06rem); line-height: 1.75; color: var(--chu-nhat);
+  }
+  .mat-na strong { color: var(--kem); font-weight: 600; }
+  .mat-na svg { width: 46px; height: 46px; display: block; }
+
+  /* ---------- KHỐI NHẠC CỤ ---------- */
+  .nc-wrap { padding: 0 0 clamp(48px, 9vh, 96px); }
+  .nc-dan-nhap { max-width: 760px; margin: 0 auto; padding: 0 var(--le) 8px; text-align: center; }
+
+  .ket-p2 .the-chu { background: rgba(20, 4, 4, .35); }
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Điều hướng chính">
+  <a class="brand" href="index.html" aria-label="Cải lương đất Bắc — Trang chủ">
+    <svg viewBox="0 0 26 40" aria-hidden="true">
+      <defs><linearGradient id="bv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset=".5" stop-color="#f3cf7a"/><stop offset="1" stop-color="#b8812e"/></linearGradient></defs>
+      <rect x="11.6" y="2" width="2.8" height="20" rx="1" fill="url(#bv)"/>
+      <rect x="7" y="5" width="5" height="1.8" rx=".9" fill="url(#bv)"/><rect x="14" y="8" width="5" height="1.8" rx=".9" fill="url(#bv)"/>
+      <circle cx="13" cy="29" r="9.6" fill="#5a1a0b" stroke="url(#bv)" stroke-width="1.6"/>
+      <circle cx="13" cy="29" r="6.4" fill="none" stroke="#f3cf7a" stroke-opacity=".5" stroke-width=".7"/>
+      <rect x="9.5" y="33.5" width="7" height="1.6" rx=".8" fill="url(#bv)"/>
+    </svg>
+    <span class="brand-chu">Cải lương đất Bắc</span>
+  </a>
+  <ul>
+    <li><a href="index.html">Trang chủ</a></li>
+    <li><a href="phan-1.html">Phần 1</a></li>
+    <li><a href="phan-2.html" aria-current="page">Phần 2</a></li>
+    <li><a href="phan-3.html">Phần 3</a></li>
+  </ul>
+</nav>
+
+<main>
+  <!-- TIÊU ĐỀ PHẦN 2 (Shorthand: dán khối shorthand/p2-tieu-de.html vào Custom HTML, hoặc xuất thành video nền) -->
+  <header class="ph-hero">
+    <div class="ph-vat" data-tilt>
+      <div class="float">
+        <svg viewBox="0 0 480 440" role="img" aria-label="Song lang, nhạc cụ gõ giữ nhịp của dàn nhạc cải lương">
+          <defs>
+            <radialGradient id="g-mat" cx="40%" cy="35%" r="75%">
+              <stop offset="0" stop-color="#fff1c4"/>
+              <stop offset=".3" stop-color="#f0c66a"/>
+              <stop offset=".68" stop-color="#b07a26"/>
+              <stop offset="1" stop-color="#6a400c"/>
+            </radialGradient>
+            <linearGradient id="g-than" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#5a3608"/>
+              <stop offset=".35" stop-color="#d9a441"/>
+              <stop offset=".55" stop-color="#fff3cf"/>
+              <stop offset=".75" stop-color="#b8812e"/>
+              <stop offset="1" stop-color="#5a3608"/>
+            </linearGradient>
+            <linearGradient id="g-nhip" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fffbe9"/>
+              <stop offset=".5" stop-color="#e8c27a"/>
+              <stop offset="1" stop-color="#8a5a1c"/>
+            </linearGradient>
+            <radialGradient id="g-bi" cx="35%" cy="30%" r="70%">
+              <stop offset="0" stop-color="#fff3cf"/>
+              <stop offset=".35" stop-color="#d9a441"/>
+              <stop offset=".8" stop-color="#7a4e14"/>
+              <stop offset="1" stop-color="#3c2204"/>
+            </radialGradient>
+            <radialGradient id="g-bong"><stop offset="0" stop-color="#2a0703" stop-opacity=".55"/><stop offset="1" stop-color="#2a0703" stop-opacity="0"/></radialGradient>
+          </defs>
+          <!-- bóng dưới đế -->
+          <ellipse cx="236" cy="404" rx="200" ry="34" fill="url(#g-bong)"/>
+          <!-- thân gỗ tròn: cạnh dày + mặt trên -->
+          <path d="M48 300 A188 74 0 0 0 424 300 L424 354 A188 74 0 0 1 48 354 Z" fill="url(#g-than)" stroke="#fff3cf" stroke-opacity=".45" stroke-width="1.5"/>
+          <path d="M58 336 A178 66 0 0 0 414 336" fill="none" stroke="#5a3608" stroke-opacity=".5" stroke-width="2"/>
+          <ellipse cx="236" cy="300" rx="188" ry="74" fill="url(#g-mat)" stroke="#fff3cf" stroke-opacity=".7" stroke-width="2.5"/>
+          <!-- vân gỗ trên mặt -->
+          <g fill="none" stroke="#6a400c" stroke-opacity=".38" stroke-width="1.6">
+            <ellipse cx="236" cy="300" rx="160" ry="61"/>
+            <ellipse cx="236" cy="300" rx="128" ry="48" stroke-dasharray="3 7"/>
+            <ellipse cx="236" cy="300" rx="94" ry="35"/>
+            <ellipse cx="236" cy="300" rx="58" ry="21" stroke-dasharray="2 6"/>
+          </g>
+          <!-- vòng sóng âm tại chỗ viên bi gõ -->
+          <ellipse class="sl-song" cx="168" cy="292" rx="34" ry="12" fill="none" stroke="#fff3cf" stroke-width="2.4"/>
+          <ellipse class="sl-song s2" cx="168" cy="292" rx="34" ry="12" fill="none" stroke="#f3cf7a" stroke-width="1.6"/>
+          <!-- chân kẹp cần nhíp -->
+          <rect x="396" y="270" width="36" height="34" rx="6" fill="url(#g-than)" stroke="#fff3cf" stroke-opacity=".5"/>
+          <!-- cần nhíp + viên bi gỗ (nhún xuống khi gõ) -->
+          <g class="sl-can">
+            <path d="M412 286 C360 216 262 182 176 222 L166 200 C262 158 370 190 428 272 Z" fill="url(#g-nhip)" stroke="#fff3cf" stroke-opacity=".6" stroke-width="1.2"/>
+            <ellipse cx="166" cy="284" rx="34" ry="10" fill="url(#g-bong)"/>
+            <circle cx="166" cy="230" r="40" fill="url(#g-bi)" stroke="#fff3cf" stroke-opacity=".55" stroke-width="1.5"/>
+            <ellipse cx="152" cy="216" rx="14" ry="9" fill="#fff" fill-opacity=".45" transform="rotate(-25 154 220)"/>
+          </g>
+        </svg>
+      </div>
+      <span class="ph-so" aria-hidden="true">2</span>
+    </div>
+    <h1 class="ph-h1">
+      <span class="l1">Thanh âm, sắc màu</span><span class="sr"> </span>
+      <span class="l2">và kỹ nghệ biểu diễn</span>
+    </h1>
+  </header>
+
+  <!-- THẨM ÂM VÀ CÔNG PHU LUYẾN LÁY (sheet PHẦN 2, dòng 3–4) -->
+  <section class="section nen-do" aria-labelledby="h-tham-am">
+    <div class="the-chu reveal">
+      <h2 class="tieu-de-phu center" id="h-tham-am">Thẩm âm và công phu luyến láy câu vọng cổ đất Bắc</h2>
+      <div class="prose">
+        <p>Trong toàn bộ cấu trúc của một vở diễn cải lương, câu vọng cổ chính là viên ngọc quý nhất, là thước đo sinh tử để định lượng tài năng và đẳng cấp của một nghệ sĩ. Khác với lối ca của phương Nam chuộng sự mùi mẫn, ngân dài hơi bằng cách đẩy âm lượng lên cực đại ở những nhịp dứt; đào kép cải lương đất Bắc lại tôi luyện lối ca “nén hơi” đầy tinh tế. Người thợ ca phải dành hàng năm trời rèn luyện cơ hoành để có thể lấy hơi thật sâu mà ngực vẫn phẳng lặng, nén hơi chặt dưới bụng dưới rồi từ từ nhả từng cột hơi nhỏ qua dây thanh đới.</p>
+      </div>
+    </div>
+
+    <div class="hai-cot" style="margin-top: clamp(40px, 7vh, 72px)">
+      <div class="the-chu reveal">
+        <div class="prose">
+          <p>Nghệ thuật nhả chữ và luyến láy của trường phái phương Bắc không dừng lại ở kỹ xảo thanh nhạc, mà là công phu vận dụng nội lực thâm hậu khởi phát từ huyệt đan điền. Người nghệ sĩ phải tôi luyện kỹ thuật lấy hơi thật sâu xuống đáy bụng, nén khí vững vàng để từng cột hơi nhả ra vừa đượm sắc trầm hùng, vừa dẻo dai, chuẩn xác theo từng phách đàn kìm mà không hề gồng gánh thanh quản. Thế nhưng, kỹ thuật nén hơi đan điền chỉ thực sự thăng hoa khi người nghệ sĩ thấu cảm trọn vẹn số phận và tâm can của nhân vật. Khi đã ‘nhập hồn’ vào vai diễn, tiếng nấc nghẹn hay dải ngân rung nơi cuống họng không còn là sự gào khóc phô diễn cơ học, mà là tiếng lòng rút ruột nhả tơ; biến nỗi đau hay khí phách của nhân vật thành luồng thanh âm dồn nén, sâu thẳm và lay động tận đáy lòng người nghe.</p>
+        </div>
+      </div>
+      <div class="cot-media reveal" data-delay="1">
+        <!-- CHỜ VIDEO (sheet E4): video nghệ nhân hát luyến láy. Khi có file: đặt assets/video/luyen-lay.mp4
+             rồi thay khối .cho-video bằng khối <div class="video-the"> giống video song lang bên dưới. -->
+        <div class="video-the cho-video" role="img" aria-label="Chỗ dành cho video nghệ nhân hát luyến láy, nhóm sẽ gửi sau">
+          <div>
+            <div class="nut-play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></div>
+            <b>Video nghệ nhân luyến láy</b>
+            <span>Chờ video · nhóm gửi sau</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KỸ NGHỆ PHỤC TRANG VÀ MẶT NẠ NHÂN VẬT (dòng 5–6) -->
+  <section class="section" style="background: linear-gradient(180deg, var(--nen), var(--nen-2))" aria-labelledby="h-phuc-trang">
+    <div class="hai-cot">
+      <div class="prose reveal">
+        <h2 class="tieu-de-phu vach" id="h-phuc-trang">Kỹ nghệ phục trang cải lương và mặt nạ nhân vật</h2>
+        <p>Phục trang sân khấu cải lương đất Bắc là một công trình mỹ thuật dân gian độc đáo, nơi phản ánh sự kết hợp tài tình giữa nghệ thuật thêu may thủ công cung đình và ngôn ngữ ước lệ sân khấu. Mỗi bộ trang phục không chỉ đơn thuần là quần áo biểu diễn mà là một bản mật mã văn hóa giúp khán giả nhận diện ngay lập tức tính cách, địa vị và số phận của nhân vật ngay khi họ vừa bước ra từ sau bức màn nhung.</p>
+      </div>
+      <div class="cot-media reveal-anh">
+        <figure class="anh" style="aspect-ratio: 461 / 696; max-width: 380px; margin: 0 auto" data-ten="ảnh minh họa c2d3.jpg">
+          <img src="assets/img/p2/phuc-trang-minh-hoa.jpg" alt="Nghệ sĩ cải lương trong phục trang thêu rồng phượng, đứng trước màn nhung đỏ" loading="lazy">
+        </figure>
+        <p class="chu-thich">Ảnh: sưu tầm</p>
+      </div>
+    </div>
+
+    <div class="wrap prose reveal" style="margin-top: clamp(48px, 8vh, 88px)">
+      <p>Người thợ thêu phải đính kết hàng ngàn hạt cườm ngũ sắc và kim tuyến nhỏ xíu dọc theo các đường viền hoa văn rồng cuộn, phượng múa. Khi nghệ sĩ chuyển động dưới ánh đèn sân khấu, những hạt cườm và kim tuyến sẽ phản chiếu ánh sáng lấp lánh, tạo nên ảo giác về sự uy nghiêm, lộng lẫy phi thường. Ngược lại, trang phục của các nhân vật thường dân, thôn nữ lại được tối giản bằng chất liệu vải lụa tơ tằm thô mộc, màu sắc trầm tĩnh như nâu sồng, xanh lam, nhằm tôn lên vẻ đẹp thanh khiết, mộc mạc của tâm hồn người lao động.</p>
+      <p>Nghệ thuật hóa trang mặt nạ nhân vật cũng tuân thủ những quy ước tạo hình nghiêm ngặt mang tính biểu trưng cao:</p>
+      <ul class="mat-na">
+        <li>
+          <svg viewBox="0 0 46 46" aria-hidden="true"><ellipse cx="23" cy="24" rx="16" ry="20" fill="#c41d22" stroke="#f3cf7a" stroke-width="1.5"/><path d="M13 20q5-4 9 0M24 20q5-4 9 0" stroke="#1a0505" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M18 33q5 3 10 0" stroke="#1a0505" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+          <span><strong>Mặt đỏ:</strong> Tượng trưng cho bậc trung thần, nghĩa khí ngút trời, quang minh chính đại.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 46 46" aria-hidden="true"><ellipse cx="23" cy="24" rx="16" ry="20" fill="#f4efe6" stroke="#f3cf7a" stroke-width="1.5"/><path d="M12 22l9-4M34 22l-9-4" stroke="#1a0505" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M17 34q6-3 12 0" stroke="#1a0505" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+          <span><strong>Mặt trắng bệch:</strong> Biểu thị kẻ mưu mô xảo quyệt, phản trắc, gian thần lộng quyền.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 46 46" aria-hidden="true"><ellipse cx="23" cy="24" rx="16" ry="20" fill="#e9c9a3" stroke="#f3cf7a" stroke-width="1.5"/><path d="M11 23q5-3 10-1l5-6M35 23q-5-3-10-1l-5-6" stroke="#1a0505" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 33q4 2 8 0" stroke="#a3141c" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+          <span><strong>Đường kẻ đuôi mắt vút cao (mắt phụng):</strong> Tạo nét kiêu dũng, sắc sảo và thần thái uy nghi cho các bậc danh tướng và nữ kiệt.</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- BỘ ẢNH PHỤC TRANG (thư mục "bộ ảnh cải lương" của nhóm) -->
+    <div class="luoi-anh reveal-anh">
+      <figure class="anh"><img src="assets/img/p2/phuc-trang-1.jpg" alt="Nghệ sĩ trong vai võ tướng, cầm giáo, phục trang thêu ngũ sắc" loading="lazy" width="452" height="678"></figure>
+      <figure class="anh"><img src="assets/img/p2/phuc-trang-4.jpg" alt="Hình rồng thêu kim tuyến vàng trên nền vải xanh" loading="lazy" width="1200" height="1800"></figure>
+      <figure class="anh"><img src="assets/img/p2/phuc-trang-2.jpg" alt="Diễn viên hóa trang mặt và đội mũ tướng trong hậu trường" loading="lazy" width="900" height="1200"></figure>
+      <figure class="anh"><img src="assets/img/p2/phuc-trang-6.jpg" alt="Áo bào thêu rồng mây nhiều màu trên nền tím" loading="lazy" width="1200" height="1800"></figure>
+      <figure class="anh"><img src="assets/img/p2/phuc-trang-3.jpg" alt="Nghệ sĩ nữ trong trang phục nữ tướng màu vàng, mũ cài lông trĩ" loading="lazy" width="1400" height="2100"></figure>
+      <figure class="anh"><img src="assets/img/p2/phuc-trang-5.jpg" alt="Hoa sen thêu hạt cườm trên nền sóng nước" loading="lazy" width="1200" height="1800"></figure>
+      <figure class="anh"><img src="assets/img/p2/phuc-trang-7.jpg" alt="Nghệ sĩ nữ đội khăn vấn, áo xanh, trang điểm trước giờ diễn" loading="lazy" width="1200" height="1800"></figure>
+      <figure class="anh"><img src="assets/img/p2/phuc-trang-9.jpg" alt="Dàn nữ nghệ sĩ ôm đàn nguyệt trên sân khấu Thanh âm hồn Việt" loading="lazy" width="1200" height="800"></figure>
+      <figure class="anh"><img src="assets/img/p2/phuc-trang-8.jpg" alt="Nghệ sĩ nữ tóc tết khăn màu, áo bà ba cam" loading="lazy" width="1200" height="1800"></figure>
+    </div>
+  </section>
+
+  <!-- BỘ GÕ SONG LANG (dòng 7): chữ giữa nền trơn chủ đạo, con trỏ chuột phát sáng -->
+  <section class="section nen-tron den-roi" id="khoi-song-lang" aria-labelledby="h-song-lang" style="padding-top: clamp(88px, 16vh, 160px); padding-bottom: clamp(88px, 16vh, 160px)">
+    <div class="wrap prose center reveal">
+      <h2 class="tieu-de-phu" id="h-song-lang">Bộ gõ song lang và bản hòa tấu ngũ cung</h2>
+      <p>Nếu như giọng hát của người nghệ sĩ là linh hồn dẫn dắt cốt truyện, thì dàn nhạc tài tử cải lương chính là bộ xương sống nâng đỡ toàn bộ không gian cảm xúc của vở diễn. Dàn nhạc cải lương phương Bắc là một chỉnh thể hoàn mỹ gồm các nhạc cụ dây gảy, dây kéo và bộ gõ truyền thống: đàn kìm (đàn nguyệt), đàn tranh, đàn sến, đàn bầu, nhị hồ, sáo trúc và nhạc cụ hạt nhân tối thượng: chiếc song lang</p>
+    </div>
+  </section>
+
+  <!-- SONG LANG: chữ một bên, video song lang một bên (dòng 8) -->
+  <section class="section" style="background: linear-gradient(180deg, var(--do-dam), var(--nen) 260px)">
+    <div class="hai-cot">
+      <div class="the-chu reveal">
+        <span class="nhan">Song lang</span>
+        <div class="prose">
+          <p>Khác với các dàn nhạc phương Tây sử dụng cây đũa chỉ huy của nhạc trưởng, dàn nhạc cải lương vận hành hoàn toàn dựa trên sự ăn ý tuyệt đối và hiệu lệnh từ chiếc song lang nhỏ bé nằm dưới chân người nghệ sĩ đàn kìm hoặc nhạc trưởng bộ gõ. Chiếc song lang được chế tác từ một mảnh gỗ lim hoặc gỗ trắc già hình tròn, gắn một chiếc cần nhíp bằng sừng hoặc kim loại mỏng có gắn viên bi gỗ ở đầu. Khi người nghệ sĩ dẫm chân lên cần nhíp rồi thả ra, viên bi gỗ đập mạnh vào mặt gỗ phát ra âm thanh “cắc... cắc...” đanh giòn, dứt khoát. Âm thanh ấy như chiếc la bàn giữ nhịp cho toàn bộ buổi diễn: nó báo hiệu mở đầu lớp diễn, chuyển đoạn giai điệu, nhắc nhở diễn viên sắp vào nhịp dứt của câu vọng cổ và điều phối tốc độ nhanh chậm của toàn bộ dàn nhạc.</p>
+        </div>
+      </div>
+      <div class="cot-media reveal" data-delay="1">
+        <div class="video-the">
+          <video src="assets/video/song-lang.mp4" poster="assets/video/song-lang.jpg" muted loop playsinline preload="metadata" data-tu-chay data-tu-dau aria-label="Video chiếc song lang: viên bi gỗ gõ vào mặt gỗ"></video>
+          <button class="bat-tieng" type="button">🔊 Nghe tiếng “cắc”</button>
+        </div>
+        <p class="chu-thich">Video: sưu tầm</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NHẠC CỤ (dòng 9): khối nhúng — bấm đàn nào, đàn đó sáng lên và phát tiếng -->
+  <section class="nc-wrap" aria-label="Các nhạc cụ trong dàn nhạc cải lương">
+    <div class="nc-dan-nhap prose reveal">
+      <p>Mỗi nhạc cụ trong dàn nhạc đảm nhận một vai trò biểu đạt tâm lý riêng biệt:</p>
+    </div>
+    <iframe class="embed embed-auto" src="phan-2-nhac-cu/index.html" allow="autoplay"
+            title="Bấm vào từng cây đàn để nghe: đàn kìm, đàn tranh, đàn bầu, nhị hồ"></iframe>
+  </section>
+
+  <!-- NGHỆ THUẬT DÀN DỰNG SÂN KHẤU (dòng 10): video bên trái, chữ bên phải -->
+  <section class="section nen-do" aria-labelledby="h-dan-dung">
+    <div class="hai-cot dao">
+      <div class="the-chu reveal">
+        <h2 class="tieu-de-phu" id="h-dan-dung">Nghệ thuật dàn dựng sân khấu</h2>
+        <div class="prose">
+          <p>Nghệ thuật dàn dựng cảnh trí tại sân khấu cải lương là sự hòa trộn tài tình giữa hội họa tả thực phương Tây và tinh thần tượng trưng phương Đông. Các tấm phông màn sơn thủy vẽ bằng sơn dầu trên vải bố được kéo thả nhịp nhàng bằng hệ thống dây thừng thủ công phía sau hậu trường. Người thiết kế ánh sáng phải tính toán sao cho từng luồng sáng quét qua sân khấu không chỉ soi rõ diễn viên, mà còn tạo ra những mảng tối đầy ẩn ý nghệ thuật, biến không gian sàn gỗ vài chục mét vuông thành một vũ trụ kỳ ảo của thi ca và lịch sử.</p>
+        </div>
+      </div>
+      <div class="cot-media reveal" data-delay="1">
+        <div class="video-the">
+          <video src="assets/video/dan-dung-san-khau.mp4" poster="assets/video/dan-dung-san-khau.jpg" playsinline preload="metadata" controls
+                 aria-label="Video dàn dựng sân khấu, có lời bình"></video>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DÒNG 11: chữ giữa, nền trơn (nhóm đã bỏ video ở dòng này) -->
+  <section class="section nen-tron ket-p2">
+    <div class="the-chu reveal">
+      <div class="prose center">
+        <p>Cải lương có khả năng tiếp biến và kết hợp nhiều phương thức dàn dựng khác nhau. Cảnh trí, ánh sáng, phục trang, hóa trang và đạo cụ được sử dụng để tái hiện bối cảnh, thời gian cũng như không khí của câu chuyện. Qua từng giai đoạn phát triển, sân khấu cải lương không ngừng đổi mới về cách bài trí và kỹ thuật biểu diễn, tạo điều kiện để những câu chuyện truyền thống được kể lại bằng ngôn ngữ sân khấu ngày càng phong phú.</p>
+      </div>
+    </div>
+  </section>
+
+  <nav class="chuong" aria-label="Đi tới các phần">
+    <ul>
+      <li><a href="phan-3.html"><small>Phần 3</small>Tiếng vọng không gian số</a></li>
+      <li><a href="phan-1.html"><small>Phần 1</small>Hồi ức trăm năm</a></li>
+      <li><a href="index.html"><small>Về</small>Trang chủ</a></li>
+    </ul>
+  </nav>
+</main>
+
+<footer class="site-foot">
+  Megastory “Cải lương đất Bắc — Từ mạch nguồn di sản tới thanh âm thời đại” · Đồ án Thiết kế đồ họa<br>
+  Ảnh, video song lang: sưu tầm. Video dàn dựng sân khấu: nhóm thực hiện.
+</footer>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>

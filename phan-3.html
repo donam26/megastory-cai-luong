@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phần 3 · Tiếng vọng không gian số: Cải lương đất Bắc trong dòng chảy sáng tạo</title>
+<meta name="description" content="Phần 3 của megastory Cải lương đất Bắc: thách thức thời đại, những nỗ lực cách tân của người trẻ và tiếng chuông vàng tiếp nối.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  :root { --tim: #7c5cff; --lam: #4fd8ff; }
+
+  /* ---------- TIÊU ĐỀ PHẦN 3: đàn nguyệt vẽ bằng nét sáng, sóng âm vọng ra (tiếng vọng không gian số).
+     Sheet: "Title đặt trang trọng chính giữa, lướt đến mới hiện lên". Ref chữ: nét cọ phía sau tiêu đề (ô B2). ---------- */
+  .p3-hero {
+    position: relative; overflow: hidden; isolation: isolate;
+    min-height: calc(100vh - var(--nav-h)); min-height: calc(100svh - var(--nav-h));
+    display: grid; place-items: center; padding: 6vh var(--le) 8vh;
+    background:
+      radial-gradient(ellipse 50% 55% at 50% 40%, rgba(176, 40, 28, .75), transparent 70%),
+      radial-gradient(ellipse 80% 50% at 50% 100%, rgba(124, 92, 255, .25), transparent 70%),
+      linear-gradient(180deg, #3c0609, #1a0408 70%, #120612);
+  }
+  .p3-hero::before {               /* lưới điểm: không gian số */
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background-image: radial-gradient(rgba(243, 207, 122, .22) 1px, transparent 1.4px);
+    background-size: 26px 26px;
+    -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 42%, transparent 30%, #000 75%);
+            mask-image: radial-gradient(ellipse 60% 55% at 50% 42%, transparent 30%, #000 75%);
+    opacity: .7;
+  }
+  .p3-hinh { position: relative; width: min(64vh, 560px, 86vw); aspect-ratio: 1; margin-bottom: -10vh; }
+  .p3-hinh svg { width: 100%; height: 100%; overflow: visible; }
+  .net { fill: none; stroke: url(#g-net); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
+         filter: drop-shadow(0 0 6px rgba(255, 210, 120, .75)); stroke-dasharray: 1400; stroke-dashoffset: 1400;
+         animation: ve-net 2.6s cubic-bezier(.65, 0, .25, 1) .2s forwards; }
+  .net.mo { stroke-width: 1.6; opacity: .7; animation-delay: .8s; }
+  @keyframes ve-net { to { stroke-dashoffset: 0; } }
+  .vong { fill: none; stroke: rgba(243, 207, 122, .55); stroke-width: 1.4; transform-box: view-box; transform-origin: 250px 300px; opacity: 0;
+          animation: vong 4.8s ease-out 2.2s infinite; }
+  .vong.v2 { animation-delay: 3.8s; stroke: rgba(124, 92, 255, .6); }
+  .vong.v3 { animation-delay: 5.4s; stroke: rgba(79, 216, 255, .45); }
+  @keyframes vong { 0% { opacity: .9; transform: scale(.55); } 100% { opacity: 0; transform: scale(1.75); } }
+  .p3-so {
+    position: absolute; left: 50%; top: 60%; transform: translate(-50%, -50%);
+    font-family: var(--font-tieu-de); font-weight: 900; font-size: min(14vh, 8.5rem); line-height: 1;
+    background: linear-gradient(180deg, #fffbe9 5%, var(--vang) 45%, var(--vang-dam) 80%, #f7dc96);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 18px rgba(255, 190, 90, .5));
+    animation: hien-ra 1.2s cubic-bezier(.16, 1, .3, 1) 1.8s both;
+  }
+  .p3-h1 { position: relative; z-index: 2; text-align: center; max-width: min(1240px, 100%); margin: 0 auto; }
+  .p3-h1 .l1 {
+    position: relative; display: inline-block; padding: .3em .5em .15em;
+    font-family: var(--font-tieu-de); font-weight: 900; text-transform: uppercase;
+    font-size: clamp(1.9rem, 4.4vw, 4.2rem); line-height: 1.08; letter-spacing: .02em;
+    background: linear-gradient(180deg, var(--vang-nhat) 8%, var(--vang) 45%, var(--vang-dam) 78%, #f7dc96 96%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 4px 18px rgba(255, 170, 70, .35)) drop-shadow(0 2px 2px rgba(0, 0, 0, .6));
+    animation: hien-ra 1.2s cubic-bezier(.16, 1, .3, 1) 2s both;
+  }
+  .p3-h1 .but {                   /* nét cọ sau tiêu đề (ref ô B2) */
+    position: absolute; left: -2%; top: 8%; z-index: -1; width: 104%; height: 92%;
+    pointer-events: none;
+  }
+  .p3-h1 .but path { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: ve-net 1.4s cubic-bezier(.65, 0, .25, 1) 1.7s forwards; }
+  .p3-h1 .l2 {
+    display: block; margin-top: 1.4vh;
+    font-size: clamp(.74rem, 1.6vw, 1.1rem); font-weight: 600; letter-spacing: .28em; text-transform: uppercase; color: var(--kem);
+    text-shadow: 0 1px 10px rgba(0, 0, 0, .7);
+    animation: hien-ra 1s cubic-bezier(.16, 1, .3, 1) 2.4s both;
+  }
+  @keyframes hien-ra { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) {
+    .net, .p3-h1 .but path { animation: none; stroke-dashoffset: 0; }
+    .vong { animation: none; }
+    .p3-so, .p3-h1 .l1, .p3-h1 .l2 { animation-name: hien-nhe; animation-duration: .6s; animation-delay: 0s; }
+  }
+  @keyframes hien-nhe { from { opacity: 0; } to { opacity: 1; } }
+  @media (max-width: 640px) {
+    .p3-hinh { margin-bottom: -1vh; width: min(74vw, 400px); }
+    .p3-so { font-size: 5rem; top: 58%; }
+    .p3-h1 .l2 { letter-spacing: .16em; }
+  }
+
+  /* ---------- TIÊU ĐỀ MỤC PHẦN 3: chữ hoa đậm + nét cọ vàng + dấu chuông (ref ô B2) ---------- */
+  .tieu-de-but {
+    position: relative; display: flex; align-items: flex-start; gap: 14px; max-width: 900px; margin: 0 auto clamp(26px, 4vh, 40px);
+    font-family: var(--font-chu); font-weight: 800; text-transform: uppercase; letter-spacing: .01em;
+    font-size: clamp(1.35rem, 2.9vw, 2.2rem); line-height: 1.22; color: var(--vang-nhat); text-wrap: balance;
+  }
+  .tieu-de-but.giua { justify-content: center; text-align: center; }
+  .tieu-de-but .dau { flex: none; width: 1.3em; height: 1.3em; margin-top: -.08em; }
+  .tieu-de-but .dau svg { width: 100%; height: 100%; display: block; }
+  .tieu-de-but > span { position: relative; z-index: 1; }
+  .tieu-de-but > span::before {
+    content: ""; position: absolute; left: -.3em; right: -.4em; top: 18%; bottom: 4%; z-index: -1;
+    background: linear-gradient(100deg, transparent 0 2%, rgba(184, 129, 46, .5) 6%, rgba(184, 129, 46, .32) 70%, transparent 96%);
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cpath d='M4 34 C60 14 140 8 220 12 C300 16 360 10 396 18 L392 44 C330 52 260 46 190 50 C110 54 50 58 8 50 Z' fill='black'/%3E%3C/svg%3E");
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cpath d='M4 34 C60 14 140 8 220 12 C300 16 360 10 396 18 L392 44 C330 52 260 46 190 50 C110 54 50 58 8 50 Z' fill='black'/%3E%3C/svg%3E");
+    -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+    transform-origin: left; transform: scaleX(0); transition: transform 1.2s cubic-bezier(.65, 0, .25, 1) .25s;
+  }
+  .tieu-de-but.is-visible > span::before { transform: scaleX(1); }
+  .thoang { padding-top: clamp(96px, 18vh, 180px); }    /* sheet dòng 3: "giữ khoảng cách thoáng để tạo nhịp đọc" */
+
+  /* ---------- DÒNG 4: chữ giữa màn hình, đọc xong ảnh mới hiện (5 dải trên nền giấy xé, ref ô E4) ---------- */
+  .giay {
+    position: relative; margin-top: clamp(48px, 9vh, 96px);
+    padding: clamp(40px, 7vh, 72px) var(--le);
+    background:
+      radial-gradient(ellipse 60% 80% at 20% 30%, rgba(255, 255, 255, .35), transparent 70%),
+      radial-gradient(ellipse 50% 70% at 85% 70%, rgba(140, 90, 30, .14), transparent 70%),
+      #ecdcbc;
+    clip-path: polygon(0 3%, 4% 1%, 9% 3.5%, 15% .5%, 22% 3%, 30% 1%, 37% 3.6%, 45% .8%, 53% 3%, 61% 1.2%, 69% 3.4%, 77% .6%, 85% 2.8%, 92% 1%, 100% 3%,
+                        100% 97%, 94% 99.2%, 87% 96.8%, 80% 99.4%, 72% 97%, 64% 99%, 56% 96.6%, 48% 99.3%, 40% 97.2%, 32% 99.4%, 24% 96.9%, 16% 99%, 8% 97.3%, 0 99%);
+  }
+  .dai-anh { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(6px, 1.2vw, 14px); height: clamp(260px, 52vh, 520px); }
+  .dai-anh span {
+    display: block; border-radius: 6px;
+    background-image: url("assets/img/p3/thach-thuc.jpg"); background-size: 500% 100%; background-repeat: no-repeat;
+    box-shadow: 0 12px 26px rgba(60, 30, 5, .35), inset 0 0 0 6px #fbf3e0;
+    border: 1px solid rgba(120, 80, 30, .25);
+  }
+  .dai-anh span:nth-child(1) { background-position: 0% 50%; }
+  .dai-anh span:nth-child(2) { background-position: 25% 50%; }
+  .dai-anh span:nth-child(3) { background-position: 50% 50%; }
+  .dai-anh span:nth-child(4) { background-position: 75% 50%; }
+  .dai-anh span:nth-child(5) { background-position: 100% 50%; }
+  .js .dai-anh span { opacity: 0; transform: translateY(40px) rotate(-1.5deg); transition: opacity .9s ease, transform 1.1s cubic-bezier(.16, 1, .3, 1); }
+  .js .dai-anh.is-visible span { opacity: 1; transform: none; }
+  .js .dai-anh.is-visible span:nth-child(2) { transition-delay: .15s; }
+  .js .dai-anh.is-visible span:nth-child(3) { transition-delay: .3s; }
+  .js .dai-anh.is-visible span:nth-child(4) { transition-delay: .45s; }
+  .js .dai-anh.is-visible span:nth-child(5) { transition-delay: .6s; }
+  .giay .chu-thich { color: rgba(58, 20, 8, .6); }
+  @media (max-width: 640px) { .dai-anh { height: 300px; gap: 4px; } }
+
+  /* ---------- DÒNG 5: chữ trái, ảnh dọc một bên ---------- */
+  .anh-doc .anh { aspect-ratio: 2 / 3; max-width: 400px; margin: 0 auto; box-shadow: 0 30px 70px rgba(0, 0, 0, .45); }
+
+  /* ---------- KHUNG VIDEO GRAPHIC (ô D11: brief video graphic) ---------- */
+  .vg { max-width: 960px; margin: clamp(40px, 7vh, 72px) auto 0; }
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Điều hướng chính">
+  <a class="brand" href="index.html" aria-label="Cải lương đất Bắc — Trang chủ">
+    <svg viewBox="0 0 26 40" aria-hidden="true">
+      <defs><linearGradient id="bv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset=".5" stop-color="#f3cf7a"/><stop offset="1" stop-color="#b8812e"/></linearGradient></defs>
+      <rect x="11.6" y="2" width="2.8" height="20" rx="1" fill="url(#bv)"/>
+      <rect x="7" y="5" width="5" height="1.8" rx=".9" fill="url(#bv)"/><rect x="14" y="8" width="5" height="1.8" rx=".9" fill="url(#bv)"/>
+      <circle cx="13" cy="29" r="9.6" fill="#5a1a0b" stroke="url(#bv)" stroke-width="1.6"/>
+      <circle cx="13" cy="29" r="6.4" fill="none" stroke="#f3cf7a" stroke-opacity=".5" stroke-width=".7"/>
+      <rect x="9.5" y="33.5" width="7" height="1.6" rx=".8" fill="url(#bv)"/>
+    </svg>
+    <span class="brand-chu">Cải lương đất Bắc</span>
+  </a>
+  <ul>
+    <li><a href="index.html">Trang chủ</a></li>
+    <li><a href="phan-1.html">Phần 1</a></li>
+    <li><a href="phan-2.html">Phần 2</a></li>
+    <li><a href="phan-3.html" aria-current="page">Phần 3</a></li>
+  </ul>
+</nav>
+
+<main>
+  <!-- TIÊU ĐỀ PHẦN 3 -->
+  <header class="p3-hero">
+    <div>
+      <div class="p3-hinh" aria-hidden="true">
+        <svg viewBox="0 0 500 520">
+          <defs>
+            <linearGradient id="g-net" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fff3cf"/><stop offset=".55" stop-color="#f3cf7a"/><stop offset="1" stop-color="#b8812e"/>
+            </linearGradient>
+          </defs>
+          <!-- sóng âm vọng ra từ bầu đàn -->
+          <circle class="vong" cx="250" cy="300" r="150"/>
+          <circle class="vong v2" cx="250" cy="300" r="150"/>
+          <circle class="vong v3" cx="250" cy="300" r="150"/>
+          <!-- đàn nguyệt nét sáng -->
+          <path class="net" d="M250 150 m-150 150 a150 150 0 1 0 300 0 a150 150 0 1 0 -300 0"/>
+          <path class="net mo" d="M250 168 m-132 132 a132 132 0 1 0 264 0 a132 132 0 1 0 -264 0"/>
+          <path class="net" d="M238 152 L238 40 Q238 18 250 10 Q262 18 262 40 L262 152"/>
+          <path class="net mo" d="M238 40 h-34 M238 62 h-34 M262 50 h34 M262 72 h34"/>
+          <path class="net mo" d="M232 96 h36 M232 116 h36 M232 134 h36"/>
+          <path class="net mo" d="M246 40 V152 M254 40 V152"/>
+          <!-- điểm số hóa -->
+          <g fill="#4fd8ff" opacity=".85">
+            <circle cx="96" cy="208" r="3"/><circle cx="404" cy="236" r="3"/><circle cx="420" cy="360" r="2.4"/><circle cx="82" cy="380" r="2.4"/>
+          </g>
+          <path class="net mo" d="M96 208 h-40 v-30 M404 236 h46 M420 360 h34 v26 M82 380 h-36" style="stroke:#4fd8ff"/>
+        </svg>
+        <span class="p3-so">3</span>
+      </div>
+      <h1 class="p3-h1">
+        <span class="l1">
+          <svg class="but" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M20 64 C200 30 420 26 620 34 C780 40 900 30 980 40" fill="none" stroke="rgba(184,129,46,.45)" stroke-width="46" stroke-linecap="round"/>
+          </svg>
+          Tiếng vọng không gian số
+        </span><span class="sr">: </span>
+        <span class="l2">Cải lương đất Bắc trong dòng chảy sáng tạo</span>
+      </h1>
+    </div>
+  </header>
+
+  <!-- THÁCH THỨC THỜI ĐẠI (dòng 3–5) -->
+  <section class="section thoang" aria-labelledby="h-thach-thuc" style="padding-bottom: 0">
+    <h2 class="tieu-de-but giua reveal" id="h-thach-thuc">
+      <span class="dau" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c-3.3 0-5.5 2.6-5.5 6v4.2L4.8 16.4h14.4l-1.7-3.2V9c0-3.4-2.2-6-5.5-6z" fill="#f3cf7a"/><circle cx="12" cy="19.2" r="2" fill="#f3cf7a"/></svg></span>
+      <span>Thách thức thời đại: Nguy cơ đứt gãy mạch truyền thừa trước làn sóng số</span>
+    </h2>
+    <div class="wrap prose center reveal" style="padding-top: clamp(20px, 6vh, 56px)">
+      <p>Khi thế kỷ hai mươi mốt gõ cửa mang theo sự bùng nổ của Internet, điện thoại thông minh và mạng xã hội, các loại hình nghệ thuật sân khấu truyền thống nói chung và cải lương đất Bắc nói riêng phải đối mặt với một cuộc khủng hoảng sinh tồn chưa từng có. Những hàng dài người xếp hàng chờ mua vé quanh rạp Chuông Vàng năm xưa đã trở thành ký ức xa xôi. Khán phòng rạp hát thưa vắng dần, độ tuổi trung bình của khán giả ngày càng cao, trong khi thế hệ trẻ dường như đã bị cuốn vào vòng xoáy của các video ngắn TikTok, âm nhạc điện tử và phim ảnh trực tuyến.</p>
+    </div>
+    <div class="giay" id="khoi-dai-anh">
+      <div class="dai-anh reveal-anh" role="img" aria-label="Khán phòng rạp hát với những hàng ghế đỏ thưa người"><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="hai-cot">
+      <div class="prose reveal">
+        <p>Sự mai một không chỉ dừng lại ở số lượng khán giả mà còn đe dọa trực tiếp đến đội ngũ kế cận. Thu nhập từ nghề diễn không đủ trang trải cuộc sống đắt đỏ nơi đô thị khiến nhiều diễn viên trẻ tài năng phải rời xa ánh đèn sân khấu. Các lớp đào tạo diễn viên cải lương rơi vào tình trạng khan hiếm học viên. Những ngón nghề bí truyền về nhả âm, luyến láy, kỹ nghệ thêu thùa phục trang sân khấu cổ có nguy cơ vĩnh viễn bị chôn vùi theo sự ra đi của các thế hệ nghệ nhân lão thành cuối cùng.</p>
+      </div>
+      <div class="cot-media dinh anh-doc reveal-anh">
+        <figure class="anh"><img src="assets/img/p3/hau-truong.jpg" alt="Nghệ sĩ cải lương trang điểm trong hậu trường" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- NỖ LỰC CÁCH TÂN (dòng 6–8) -->
+  <section class="section nen-do" aria-labelledby="h-cach-tan" style="padding-bottom: clamp(24px, 4vh, 40px)">
+    <h2 class="tieu-de-but giua reveal" id="h-cach-tan">
+      <span class="dau" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c-3.3 0-5.5 2.6-5.5 6v4.2L4.8 16.4h14.4l-1.7-3.2V9c0-3.4-2.2-6-5.5-6z" fill="#f3cf7a"/><circle cx="12" cy="19.2" r="2" fill="#f3cf7a"/></svg></span>
+      <span>Nỗ lực “Cách tân”: Cuộc đối thoại nghệ thuật giữa hai thế hệ</span>
+    </h2>
+    <div class="the-chu reveal">
+      <div class="prose">
+        <p>Đứng trước nguy cơ mai một giữa dòng chảy đương đại, một phong trào hồi sinh mạnh mẽ đã bùng nổ, bắt nguồn từ chính tình yêu máu thịt của những người trẻ tuổi. Họ nhận ra rằng: Cải lương không hề lỗi thời, mà cái cần thay đổi chính là phương thức tiếp cận và không gian biểu diễn để bắt nhịp với tư duy thẩm mỹ mới.</p>
+        <p>Các đạo diễn và nghệ sĩ trẻ tại Hà Nội đã dũng cảm thực hiện những cuộc cách tân táo bạo</p>
+      </div>
+    </div>
+  </section>
+  <section style="background: linear-gradient(180deg, #5e0a10, var(--nen) 320px); padding-bottom: clamp(48px, 9vh, 96px)" aria-label="Infographic: ba hướng cách tân">
+    <iframe class="embed embed-auto" src="phan-3-cach-tan/index.html"
+            title="Infographic: Hồi sinh cải lương, ba hướng cách tân"></iframe>
+  </section>
+
+  <!-- TIẾNG CHUÔNG VÀNG TIẾP NỐI (dòng 9–11) -->
+  <section class="section" aria-labelledby="h-chuong-vang" style="background: radial-gradient(ellipse 70% 40% at 50% 0%, rgba(156, 27, 22, .4), transparent 70%), var(--nen)">
+    <h2 class="tieu-de-but giua reveal" id="h-chuong-vang">
+      <span class="dau" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c-3.3 0-5.5 2.6-5.5 6v4.2L4.8 16.4h14.4l-1.7-3.2V9c0-3.4-2.2-6-5.5-6z" fill="#f3cf7a"/><circle cx="12" cy="19.2" r="2" fill="#f3cf7a"/></svg></span>
+      <span>Tiếng chuông vàng tiếp nối: Tuyên ngôn bất diệt của văn hóa Thăng Long</span>
+    </h2>
+    <div class="wrap prose reveal">
+      <p>Không chỉ hiện diện trên sân khấu, cải lương đất Bắc đang từng bước mở rộng không gian tiếp cận thông qua các nền tảng số và hoạt động trải nghiệm thực tế. Các nhóm sáng tạo trẻ đã xây dựng bản đồ số tương tác, kết nối những địa điểm gắn với lịch sử văn hóa Thủ đô. Tại các không gian di sản như rạp Chuông Vàng (72 Hàng Bạc), workshop hậu trường, triển lãm phục trang kết hợp công nghệ chiếu sáng hiện đại cũng mở ra cơ hội để người trẻ trực tiếp khám phá và trải nghiệm nghệ thuật cải lương.</p>
+      <p>Từ những đổi mới trong cách biểu diễn đến phương thức tiếp cận công chúng, cải lương đang dần vượt ra khỏi khuôn khổ của một loại hình nghệ thuật truyền thống để trở thành nguồn lực cho ngành công nghiệp văn hóa và kinh tế di sản. Những chương trình biểu diễn gắn với trải nghiệm phố cổ hay các sản phẩm mỹ thuật ứng dụng lấy cảm hứng từ phục trang cải lương đã mở ra nhiều hướng khai thác sáng tạo giá trị di sản. Bởi vậy, gìn giữ cải lương không chỉ là lưu giữ những thanh âm của quá khứ, mà còn là tiếp tục nuôi dưỡng, sáng tạo và trao truyền những giá trị ấy trong đời sống đương đại.</p>
+    </div>
+
+    <!-- VIDEO GRAPHIC (brief ô D11). Khi có file: assets/video/video-graphic-p3.mp4, thay khối .cho-video bằng <div class="video-the ngang"><video ...></div> -->
+    <div class="vg reveal">
+      <div class="video-the ngang cho-video" role="img" aria-label="Chỗ dành cho video graphic Tiếng chuông vàng tiếp nối">
+        <div>
+          <div class="nut-play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></div>
+          <b>Video graphic · Tiếng chuông vàng tiếp nối</b>
+          <span>Hành trình mở rộng không gian di sản · đang dựng</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="chuong" aria-label="Đi tới các phần">
+    <ul>
+      <li><a href="index.html"><small>Về</small>Trang chủ</a></li>
+      <li><a href="phan-1.html"><small>Phần 1</small>Hồi ức trăm năm</a></li>
+      <li><a href="phan-2.html"><small>Phần 2</small>Thanh âm, sắc màu</a></li>
+    </ul>
+  </nav>
+</main>
+
+<footer class="site-foot">
+  Megastory “Cải lương đất Bắc — Từ mạch nguồn di sản tới thanh âm thời đại” · Đồ án Thiết kế đồ họa<br>
+  Ảnh: nhóm thực hiện và sưu tầm.
+</footer>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rèm nhung — Cải lương đất Bắc</title>
+<!--
+  KHỐI MỞ ĐẦU TRANG CHỦ: rèm nhung + tiêu đề + ảnh + câu hò vọng cổ.
+  Khối độc lập: dán vào ô "Nhúng HTML" của Wix (hoặc Custom HTML của Shorthand),
+  đặt khung cao 100% màn hình.
+
+  Hai bản (đổi bằng tham số trên đường dẫn):
+    ?mode=click  (mặc định) rèm đóng, người xem bấm "Mở màn" → rèm kéo ra, nhạc vào.
+    ?mode=auto   đúng ghi chú của nhóm: rèm tự mở sau 1 giây; nhạc vào khi cuộn
+                 xuống nếu trình duyệt cho phép, không thì nút "Bật tiếng" nháy lên.
+
+  Cần thay khi có tư liệu thật (tìm "THAY"):
+    - NHAC: đoạn 38:57–39:26 "Chuyện tình Khâu Vai". nhac-tam.mp3 chỉ là nhạc tạm.
+    - ANH: ảnh sân khấu ở ô C4 tab TRANG CHỦ (../assets/img/san-khau-trang-chu.jpg).
+           Khi dán vào Wix phải đổi thành link ảnh trong Media của Wix.
+    - MÀU + FONT: biến ở :root, chờ nhóm chốt.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* THAY MÀU + FONT tại đây khi nhóm chốt bảng màu */
+    --nhung-1: #35020a;
+    --nhung-2: #640812;
+    --nhung-3: #9d121d;
+    --nhung-4: #c22a34;
+    --vang: #f3cf7a;
+    --vang-dam: #b8812e;
+    --vang-nhat: #fff3cf;
+    --kem: #f6e9cf;
+    --nen-san-khau: #140605;
+    --font-tieu-de: "Playfair Display", "Times New Roman", serif;
+    --font-chu: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+
+    --keo-rem: 2.4s;                      /* thời gian kéo rèm */
+    --diem: cubic-bezier(.68, 0, .2, 1);
+    --nep: max(34px, 5.2vw);              /* bề rộng một nếp nhung */
+    --dam-rem: clamp(64px, 12vh, 124px);  /* chiều cao diềm rèm trên cùng */
+    --so-vong: 7;                         /* số vòng võng của diềm */
+  }
+  @media (max-width: 640px) {
+    :root { --so-vong: 4; --dam-rem: clamp(56px, 9vh, 84px); }
+  }
+
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; background: var(--nen-san-khau); }
+  body { font-family: var(--font-chu); color: var(--kem); overflow: hidden; }
+  ::selection { background: rgba(243, 207, 122, .35); color: #fffbe9; }
+
+  .hero {
+    position: relative;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 480px;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+      radial-gradient(ellipse 60% 55% at 50% 38%, #3a0d0a 0%, rgba(58, 13, 10, 0) 70%),
+      radial-gradient(ellipse 120% 80% at 50% 110%, #2a0c08 0%, var(--nen-san-khau) 60%);
+  }
+
+  /* ---------- SÂN KHẤU (sau rèm) ---------- */
+  .stage { position: absolute; inset: 0; z-index: 1; }
+
+  .spot {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 26% 92% at 50% -8%, rgba(255, 228, 170, .30), rgba(255, 228, 170, 0) 72%),
+      radial-gradient(ellipse 34% 12% at 50% 93%, rgba(255, 214, 140, .28), rgba(255, 214, 140, 0) 70%);
+    opacity: 0;
+    transition: opacity 1.6s ease .9s;
+    mix-blend-mode: screen;
+  }
+  .floor {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 17%;
+    background:
+      repeating-linear-gradient(90deg, rgba(0, 0, 0, .22) 0 1px, transparent 1px 9%),
+      linear-gradient(180deg, #2b120b, #120604);
+    transform: perspective(500px) rotateX(38deg);
+    transform-origin: bottom;
+    opacity: .9;
+  }
+  /* THAY ANH: ảnh sân khấu hiện sau tiêu đề (ô C4, tab TRANG CHỦ).
+     Trên Wix đổi đường dẫn thành link ảnh trong Media của Wix. */
+  .stage-photo {
+    position: absolute; left: 0; right: 0; top: 33%; bottom: 0;
+    background: url("../assets/img/san-khau-trang-chu.jpg") center 18% / cover no-repeat;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 30%, #000 84%, transparent 100%);
+            mask-image: linear-gradient(180deg, transparent 0, #000 30%, #000 84%, transparent 100%);
+    opacity: 0;
+    transform: scale(1.08);
+    transition: opacity 2s ease 2.1s, transform 9s cubic-bezier(.2, .6, .2, 1) 2.1s;
+  }
+  .stage-photo::after { /* hắt bóng đỏ ấm ra mép cho hợp màu rèm */
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 95% at 50% 42%, transparent 42%, rgba(50, 4, 8, .8) 100%);
+  }
+
+  .dust { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 2s ease 2s; }
+  .dust i {
+    position: absolute; width: var(--s); height: var(--s); border-radius: 50%;
+    background: var(--vang-nhat); opacity: .55; filter: blur(.4px);
+    animation: bui var(--t) linear var(--d) infinite;
+  }
+  @keyframes bui {
+    0%   { transform: translate3d(0, 0, 0); opacity: 0; }
+    15%  { opacity: .6; }
+    100% { transform: translate3d(var(--x), -42vh, 0); opacity: 0; }
+  }
+
+  .title-block {
+    position: absolute; left: 0; right: 0;
+    top: calc(var(--dam-rem) + 18px + 1.6vh);   /* chừa chỗ cho tua rủ xuống */
+    z-index: 3;
+    text-align: center;
+    padding: 0 16px;
+    pointer-events: none;
+  }
+  .title {
+    font-family: var(--font-tieu-de);
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: min(12vw, 12.5vh, 7rem);
+    line-height: 1.08;
+    letter-spacing: .04em;
+  }
+  .title .line {
+    display: block;
+    /* nới vùng nền lên trên để chữ gradient không cắt mất dấu (Ấ, Ắ, Ả) */
+    padding-top: .32em;
+    margin-top: -.32em;
+    background: linear-gradient(180deg, var(--vang-nhat) 8%, var(--vang) 42%, var(--vang-dam) 72%, #f7dc96 96%);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 4px 18px rgba(255, 190, 90, .32)) drop-shadow(0 2px 2px rgba(0, 0, 0, .6));
+    opacity: 0;
+    transform: translateY(28px);
+    letter-spacing: .22em;
+    transition: opacity 1.2s ease, transform 1.4s var(--diem), letter-spacing 1.8s var(--diem), filter 1.2s ease;
+  }
+  .title .line:nth-child(1) { transition-delay: 1.15s; }
+  .title .line:nth-child(2) { transition-delay: 1.45s; }
+
+  .subtitle {
+    margin-top: 1.4vh;
+    display: inline-flex; align-items: center; gap: 14px;
+    font-size: clamp(.68rem, 1.35vw, 1rem);
+    font-weight: 500;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--kem);
+    text-shadow: 0 1px 10px rgba(0, 0, 0, .9);
+    opacity: 0;
+    transition: opacity 1.2s ease 2s;
+  }
+  .subtitle::before, .subtitle::after {
+    content: ""; width: clamp(18px, 5vw, 64px); height: 1px;
+    background: linear-gradient(90deg, transparent, var(--vang));
+  }
+  .subtitle::after { transform: scaleX(-1); }
+
+
+  /* ---------- RÈM NHUNG ----------
+     Mỗi cánh rèm là một dãy nếp vải (JS dựng). Khi kéo: nếp ở mép giữa đi trước và đi xa nhất,
+     nếp sát cánh gà đi sau; các nếp dồn lại thành bó ở hai cánh gà, vạt dưới lắc theo như vải treo. */
+  .curtain {
+    position: absolute; top: 0; bottom: -2px;
+    width: 51%;
+    z-index: 5;
+    pointer-events: none;
+  }
+  .curtain.left  { left: 0; }
+  .curtain.right { right: 0; }
+  .nep {
+    position: absolute; top: 0; bottom: 0;
+    left: calc(var(--i) * 100% / var(--so-nep));
+    width: calc(100% / var(--so-nep) + 1.5px);   /* chồng nhẹ để không hở khe giữa các nếp */
+  }
+  .curtain.left .nep  { transform-origin: 0 0; }
+  .curtain.right .nep { transform-origin: 100% 0; }
+  .vai {
+    position: absolute; inset: 0;
+    transform-origin: 50% 0;   /* vải treo từ mép trên */
+    background:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .28 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"),
+      linear-gradient(rgba(0, 0, 0, var(--toi, 0)), rgba(0, 0, 0, var(--toi, 0))),
+      linear-gradient(180deg, rgba(0, 0, 0, .5) 0, rgba(0, 0, 0, 0) 24%, rgba(255, 80, 80, .04) 56%, rgba(0, 0, 0, .55) 100%),
+      linear-gradient(90deg,
+        var(--nhung-1) 0, var(--nhung-2) 16%, var(--nhung-3) 40%, var(--nhung-4) 54%,
+        var(--nhung-3) 66%, var(--nhung-2) 86%, var(--nhung-1) 100%);
+    background-color: var(--nhung-2);
+  }
+  /* gấu rèm viền vàng */
+  .vai::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 10px;
+    background: linear-gradient(180deg, var(--vang-dam), var(--vang) 45%, #7a4e14);
+    opacity: .85;
+  }
+  /* nếp ở mép giữa: bóng đổ sâu chỗ hai cánh rèm gặp nhau */
+  .curtain.left .nep.mep .vai  { box-shadow: inset -30px 0 40px -22px rgba(0, 0, 0, .85); }
+  .curtain.right .nep.mep .vai { box-shadow: inset 30px 0 40px -22px rgba(0, 0, 0, .85); }
+
+  /* diềm rèm (lambrequin) trên cùng, có viền vàng và tua */
+  .valance {
+    position: absolute; left: 0; right: 0; top: 0;
+    height: var(--dam-rem);
+    z-index: 6;
+    pointer-events: none;
+    filter: drop-shadow(0 12px 14px rgba(0, 0, 0, .6));
+  }
+  .valance > div {
+    position: absolute; left: 0; right: 0; top: 0; height: 100%;
+    --vong: calc(100% / var(--so-vong));
+    -webkit-mask:
+      linear-gradient(#000 0 0) top / 100% calc(100% - 26px) no-repeat,
+      radial-gradient(ellipse 50% 26px at 50% 0, #000 98%, transparent 100%) bottom / var(--vong) 26px repeat-x;
+            mask:
+      linear-gradient(#000 0 0) top / 100% calc(100% - 26px) no-repeat,
+      radial-gradient(ellipse 50% 26px at 50% 0, #000 98%, transparent 100%) bottom / var(--vong) 26px repeat-x;
+  }
+  .valance .fringe {
+    transform: translateY(15px);
+    background:
+      linear-gradient(180deg, transparent 70%, rgba(0, 0, 0, .35)),
+      repeating-linear-gradient(90deg, var(--vang) 0 1.5px, #8a5a1a 1.5px 3px, transparent 3px 5px);
+  }
+  .valance .trim {
+    transform: translateY(5px);
+    background: linear-gradient(180deg, var(--vang-nhat), var(--vang) 40%, var(--vang-dam));
+  }
+  .valance .cloth {
+    background:
+      linear-gradient(180deg, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, .35)),
+      repeating-linear-gradient(90deg,
+        var(--nhung-1) 0, var(--nhung-3) 14px, var(--nhung-4) 20px, var(--nhung-2) 30px, var(--nhung-1) 38px);
+  }
+  .tassel {
+    position: absolute; top: calc(100% - 30px); width: 14px; height: 52px;
+    transform: translateX(-50%);
+    z-index: 7;
+  }
+  .tassel::before { /* nút thắt */
+    content: ""; position: absolute; left: 3px; top: 0; width: 8px; height: 10px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, var(--vang-nhat), var(--vang-dam));
+  }
+  .tassel::after { /* chùm tua */
+    content: ""; position: absolute; left: 0; top: 9px; width: 14px; height: 40px;
+    background: repeating-linear-gradient(90deg, var(--vang) 0 1.4px, var(--vang-dam) 1.4px 2.8px);
+    clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%);
+    border-radius: 0 0 4px 4px;
+  }
+
+  /* ---------- NÚT MỞ MÀN (bản click) ---------- */
+  .gate {
+    position: absolute; left: 50%; top: 56%;
+    transform: translate(-50%, -50%);
+    z-index: 8;
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+    text-align: center;
+    transition: opacity .5s ease, transform .6s ease;
+  }
+  .hero[data-mode="auto"] .gate { display: none; }
+  .hero[data-state="open"] .gate { opacity: 0; transform: translate(-50%, -46%); pointer-events: none; }
+  .open-btn {
+    position: relative;
+    width: clamp(112px, 15vh, 148px); aspect-ratio: 1;
+    border-radius: 50%;
+    border: 2px solid var(--vang);
+    background:
+      radial-gradient(circle at 50% 35%, rgba(255, 220, 150, .25), transparent 60%),
+      radial-gradient(circle, #5a0610, #2a0207);
+    color: var(--vang-nhat);
+    font-family: var(--font-tieu-de);
+    font-weight: 800;
+    font-size: clamp(1.15rem, 2.4vh, 1.45rem);
+    letter-spacing: .04em;
+    cursor: pointer;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, .7), inset 0 0 18px rgba(243, 207, 122, .25);
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .open-btn::before { /* vành kép như đồng tiền cổ */
+    content: ""; position: absolute; inset: -7px; border-radius: 50%;
+    border: 1px solid rgba(243, 207, 122, .4);
+  }
+  .open-btn::after {
+    content: ""; position: absolute; inset: -12px; border-radius: 50%;
+    border: 1px solid rgba(243, 207, 122, .55);
+    animation: vong-song 2.4s ease-out infinite;
+  }
+  .open-btn:hover { transform: scale(1.05); box-shadow: 0 14px 44px rgba(0, 0, 0, .75), inset 0 0 24px rgba(243, 207, 122, .4); }
+  .open-btn:focus-visible, .quiet-btn:focus-visible, .sound-btn:focus-visible, .scroll-hint:focus-visible {
+    outline: 2px solid var(--vang-nhat); outline-offset: 4px;
+  }
+  @keyframes vong-song {
+    0%   { transform: scale(.92); opacity: .9; }
+    100% { transform: scale(1.35); opacity: 0; }
+  }
+  .gate .hint { font-size: .82rem; color: var(--kem); opacity: .85; text-shadow: 0 1px 8px #000; }
+  .quiet-btn {
+    background: none; border: 0; padding: 4px 6px;
+    color: var(--vang); opacity: .8; font: 500 .76rem/1 var(--font-chu);
+    letter-spacing: .06em; text-decoration: underline; text-underline-offset: 4px; cursor: pointer;
+  }
+  .quiet-btn:hover { opacity: 1; }
+
+  /* ---------- NÚT ÂM THANH + GỢI Ý CUỘN ---------- */
+  .sound-btn {
+    position: absolute; right: clamp(14px, 3vw, 36px); bottom: clamp(14px, 3.4vh, 32px);
+    z-index: 9;
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 9px 16px 9px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(243, 207, 122, .5);
+    background: rgba(26, 6, 6, .72);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    color: var(--kem);
+    font: 500 .78rem/1 var(--font-chu);
+    cursor: pointer;
+    opacity: 0; transform: translateY(8px);
+    transition: opacity .8s ease 3s, transform .8s ease 3s, border-color .3s;
+  }
+  .hero[data-state="open"] .sound-btn { opacity: 1; transform: none; }
+  .sound-btn:hover { border-color: var(--vang); }
+  .sound-btn.nhac-nhe { animation: nhac-nhe 1.4s ease-in-out 3; }
+  @keyframes nhac-nhe {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(243, 207, 122, 0); }
+    50%      { box-shadow: 0 0 0 8px rgba(243, 207, 122, .28); }
+  }
+  .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+  .eq i { width: 3px; height: 30%; background: var(--vang); border-radius: 1px; }
+  .sound-btn[aria-pressed="true"] .eq i { animation: eq .9s ease-in-out infinite alternate; }
+  .sound-btn[aria-pressed="true"] .eq i:nth-child(2) { animation-delay: -.3s; }
+  .sound-btn[aria-pressed="true"] .eq i:nth-child(3) { animation-delay: -.6s; }
+  .sound-btn[aria-pressed="true"] .eq i:nth-child(4) { animation-delay: -.15s; }
+  @keyframes eq { from { height: 20%; } to { height: 100%; } }
+
+  .scroll-hint {
+    position: absolute; left: 50%; bottom: clamp(8px, 1.6vh, 18px);
+    transform: translateX(-50%);
+    z-index: 9;
+    display: none;
+    background: none; border: 0; cursor: pointer;
+    color: var(--kem); font: 500 .7rem/1 var(--font-chu); letter-spacing: .3em; text-transform: uppercase;
+    flex-direction: column; align-items: center; gap: 8px;
+    opacity: 0; transition: opacity 1s ease 3.4s;
+    text-shadow: 0 1px 8px #000;
+  }
+  .scroll-hint::after {
+    content: ""; width: 10px; height: 10px;
+    border-right: 1.5px solid var(--vang); border-bottom: 1.5px solid var(--vang);
+    transform: rotate(45deg);
+    animation: nhun 1.8s ease-in-out infinite;
+  }
+  @keyframes nhun { 0%, 100% { transform: translateY(0) rotate(45deg); } 50% { transform: translateY(6px) rotate(45deg); } }
+  @media (min-width: 641px) { .scroll-hint { display: inline-flex; } }
+
+  /* ---------- KHI MỞ ---------- */
+  .hero[data-state="open"] .spot,
+  .hero[data-state="open"] .dust,
+  .hero[data-state="open"] .subtitle,
+  .hero[data-state="open"] .scroll-hint { opacity: 1; }
+  .hero[data-state="open"] .title .line { opacity: 1; transform: none; letter-spacing: .04em; }
+  .hero[data-state="open"] .stage-photo { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero[data-state="open"] .curtain { opacity: 0; transition: opacity .8s ease .1s; }
+    .title .line { transform: none; letter-spacing: .04em; }
+    .stage-photo { transform: none; transition: opacity 1s ease; }
+    .dust, .open-btn::after, .scroll-hint::after { animation: none !important; display: none; }
+  }
+</style>
+</head>
+<body>
+<main class="hero" data-state="closed" data-mode="click" aria-label="Cải lương đất Bắc — Từ mạch nguồn di sản tới thanh âm thời đại">
+  <div class="stage">
+    <div class="floor"></div>
+    <div class="stage-photo" role="img" aria-label="Nghệ sĩ cải lương trên sân khấu, ánh đèn xanh"></div>
+    <div class="spot"></div>
+    <div class="dust" aria-hidden="true"></div>
+
+    <header class="title-block">
+      <h1 class="title"><span class="line">Cải lương</span><span class="line">đất Bắc</span></h1>
+      <p class="subtitle">Từ mạch nguồn di sản tới thanh âm thời đại</p>
+    </header>
+  </div>
+
+  <div class="curtain left" aria-hidden="true"></div>
+  <div class="curtain right" aria-hidden="true"></div>
+  <div class="valance" aria-hidden="true">
+    <div class="fringe"></div>
+    <div class="trim"></div>
+    <div class="cloth"></div>
+  </div>
+
+  <div class="gate">
+    <button class="open-btn" type="button">Mở màn</button>
+    <p class="hint">Bấm để kéo rèm · có câu hò vọng cổ</p>
+    <button class="quiet-btn" type="button">Vào xem không tiếng</button>
+  </div>
+
+  <button class="sound-btn" type="button" aria-pressed="false" aria-label="Bật câu hò vọng cổ">
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="sound-label">Bật tiếng</span>
+  </button>
+  <button class="scroll-hint" type="button">Cuộn xuống</button>
+
+  <!-- THAY NHAC: đoạn 38:57–39:26 "Chuyện tình Khâu Vai" (ghi nguồn khi đăng) -->
+  <audio src="nhac-tam.mp3" preload="auto"></audio>
+</main>
+
+<script>
+(() => {
+  const hero = document.querySelector('.hero');
+  const audio = hero.querySelector('audio');
+  const soundBtn = hero.querySelector('.sound-btn');
+  const soundLabel = hero.querySelector('.sound-label');
+  const mode = new URLSearchParams(location.search).get('mode') === 'auto' ? 'auto' : 'click';
+  const inIframe = window.self !== window.top;
+  const AM_LUONG = 0.9;
+
+  hero.dataset.mode = mode;
+  let userMuted = false;   // người xem đã chủ động tắt
+  let fadeRaf = 0;
+
+  // ----- diềm rèm: đặt tua ở chỗ nối các vòng võng -----
+  const valance = hero.querySelector('.valance');
+  function placeTassels() {
+    valance.querySelectorAll('.tassel').forEach((t) => t.remove());
+    const n = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--so-vong'), 10) || 7;
+    for (let i = 1; i < n; i++) {
+      const t = document.createElement('span');
+      t.className = 'tassel';
+      t.style.left = (i * 100 / n) + '%';
+      valance.appendChild(t);
+    }
+  }
+  placeTassels();
+  window.addEventListener('resize', placeTassels);
+
+  // ----- bụi sáng trong luồng đèn -----
+  const dust = hero.querySelector('.dust');
+  for (let i = 0; i < 26; i++) {
+    const p = document.createElement('i');
+    p.style.left = (34 + Math.random() * 32) + '%';
+    p.style.top = (40 + Math.random() * 50) + '%';
+    p.style.setProperty('--s', (1 + Math.random() * 2.2).toFixed(1) + 'px');
+    p.style.setProperty('--t', (7 + Math.random() * 8).toFixed(1) + 's');
+    p.style.setProperty('--d', (-Math.random() * 12).toFixed(1) + 's');
+    p.style.setProperty('--x', ((Math.random() - .5) * 60).toFixed(0) + 'px');
+    dust.appendChild(p);
+  }
+
+  // ----- âm thanh -----
+  function setSoundUi(playing) {
+    soundBtn.setAttribute('aria-pressed', String(playing));
+    soundLabel.textContent = playing ? 'Câu hò vọng cổ' : (audio.ended ? 'Nghe lại' : 'Bật tiếng');
+    soundBtn.setAttribute('aria-label', playing ? 'Tắt câu hò vọng cổ' : 'Bật câu hò vọng cổ');
+  }
+  function fadeTo(target, ms, done) {
+    cancelAnimationFrame(fadeRaf);
+    const from = audio.volume;
+    const t0 = performance.now();
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / ms);
+      audio.volume = from + (target - from) * k;   // iOS bỏ qua volume: nhạc vẫn phát, chỉ không có fade
+      if (k < 1) fadeRaf = requestAnimationFrame(step); else if (done) done();
+    };
+    fadeRaf = requestAnimationFrame(step);
+  }
+  function playMusic() {
+    if (audio.ended) audio.currentTime = 0;
+    audio.volume = 0;
+    const p = audio.play();
+    return Promise.resolve(p).then(() => {
+      setSoundUi(true);
+      fadeTo(AM_LUONG, 1400);
+    });
+  }
+  function stopMusic() {
+    fadeTo(0, 500, () => audio.pause());
+    setSoundUi(false);
+  }
+  audio.addEventListener('ended', () => setSoundUi(false));
+
+  soundBtn.addEventListener('click', () => {
+    soundBtn.classList.remove('nhac-nhe');
+    if (soundBtn.getAttribute('aria-pressed') === 'true') {
+      userMuted = true;
+      stopMusic();
+    } else {
+      userMuted = false;
+      playMusic().catch(() => {});
+    }
+  });
+
+  // ----- rèm: dựng các nếp vải -----
+  const curtains = Array.from(hero.querySelectorAll('.curtain'));
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const soNep = Math.max(6, Math.min(12, Math.round(hero.clientWidth * 0.51 / 64)));
+  const S_DON = 0.17;   // bề rộng còn lại của cánh rèm khi đã dồn về cánh gà
+  curtains.forEach((c) => {
+    const trai = c.classList.contains('left');
+    c.style.setProperty('--so-nep', soNep);
+    for (let i = 0; i < soNep; i++) {
+      const k = trai ? i : soNep - 1 - i;            // thứ tự tính từ cánh gà ra mép giữa
+      const nep = document.createElement('div');
+      nep.className = 'nep' + (k === soNep - 1 ? ' mep' : '');
+      nep.style.setProperty('--i', i);
+      nep.dataset.k = k;
+      const vai = document.createElement('div');
+      vai.className = 'vai';
+      vai.style.setProperty('--toi', (Math.random() * 0.22).toFixed(2));   // nếp sáng tối không đều như vải thật
+      nep.appendChild(vai);
+      c.appendChild(nep);
+    }
+  });
+
+  // Kéo rèm: nếp ở mép giữa đi trước và xa nhất, nếp ngoài đi sau và dồn lại;
+  // vạt dưới trễ sau mép trên rồi lắc nhẹ khi dừng.
+  function keoRem() {
+    if (calm || !Element.prototype.animate) return;
+    const D = 2100;
+    curtains.forEach((c) => {
+      const dau = c.classList.contains('left') ? -1 : 1;
+      c.querySelectorAll('.nep').forEach((nep) => {
+        const k = Number(nep.dataset.k);
+        const t = k / (soNep - 1);                     // 0 ở cánh gà, 1 ở mép giữa
+        const tre = 150 + (1 - t) * 420;
+        const dx = dau * k * (1 - S_DON) * 100;
+        nep.animate([
+          { transform: 'translateX(0) scaleX(1)' },
+          { transform: `translateX(${dx.toFixed(2)}%) scaleX(${S_DON})` }
+        ], { duration: D - (1 - t) * 300, delay: tre, easing: 'cubic-bezier(.6, .02, .24, 1)', fill: 'forwards' });
+        const lac = dau * (0.35 + 0.85 * t);
+        nep.firstChild.animate([
+          { transform: 'rotate(0deg)', easing: 'ease-in-out' },
+          { transform: `rotate(${lac.toFixed(2)}deg)`, offset: 0.32, easing: 'ease-in-out' },
+          { transform: `rotate(${(-lac * 0.55).toFixed(2)}deg)`, offset: 0.74, easing: 'ease-in-out' },
+          { transform: `rotate(${(lac * 0.2).toFixed(2)}deg)`, offset: 0.9, easing: 'ease-in-out' },
+          { transform: 'rotate(0deg)' }
+        ], { duration: D + 700, delay: tre, fill: 'forwards' });
+      });
+    });
+  }
+
+  // ----- mở màn -----
+  function openCurtain() {
+    if (hero.dataset.state === 'open') return;
+    keoRem();
+    hero.dataset.state = 'open';
+    post({ type: 'megastory:curtain-open', mode });
+  }
+
+  if (mode === 'click') {
+    hero.querySelector('.open-btn').addEventListener('click', () => {
+      playMusic().catch(() => {});   // cú bấm này là "giấy phép" phát nhạc của trình duyệt
+      openCurtain();
+    });
+    hero.querySelector('.quiet-btn').addEventListener('click', () => {
+      userMuted = true;
+      openCurtain();
+    });
+  } else {
+    const start = () => setTimeout(openCurtain, 1000);   // ghi chú của nhóm: 1 giây sau rèm kéo ra
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(start);
+
+    // ghi chú của nhóm: lăn chuột xuống thì nhạc phát.
+    // Trình duyệt chỉ cho phát khi người xem đã bấm/chạm; nếu bị chặn thì nháy nút "Bật tiếng".
+    let tried = false;
+    const io = new IntersectionObserver((entries) => {
+      const e = entries[0];
+      if (tried || userMuted || hero.dataset.state !== 'open') return;
+      if (e.isIntersecting && e.intersectionRatio < 0.88) {
+        tried = true;
+        playMusic().catch(() => soundBtn.classList.add('nhac-nhe'));
+      }
+    }, { threshold: [0, .5, .7, .88, 1] });
+    io.observe(hero);
+  }
+
+  // ----- gợi ý cuộn: trong khung nhúng thì nhờ trang mẹ cuộn -----
+  hero.querySelector('.scroll-hint').addEventListener('click', () => {
+    if (inIframe) post({ type: 'megastory:scroll-next' });
+    else window.scrollBy({ top: window.innerHeight, behavior: 'smooth' });
+  });
+  function post(msg) {
+    if (inIframe) window.parent.postMessage(msg, '*');
+  }
+})();
+</script>
+</body>
+</html>

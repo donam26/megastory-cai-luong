@@ -1,0 +1,16 @@
+# Repo này chỉ để đăng bản web lên GitHub Pages: chỉ theo dõi file của trang.
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/phan-1.html
+!/phan-2.html
+!/phan-3.html
+!/assets/
+!/khoi/
+!/trang-chu-rem-nhung/
+!/trang-chu-quat/
+!/phan-1-timeline/
+!/phan-2-nhac-cu/
+!/phan-3-cach-tan/
+.DS_Store

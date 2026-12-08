@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ba hướng cách tân — Cải lương đất Bắc</title>
+<!--
+  KHỐI INFOGRAPHIC PHẦN 3: "Nỗ lực cách tân" (sheet PHẦN 3, ô B7 + dòng 8).
+  Đề xuất của nhóm: infographic dạng dọc, một mạch kể chuyện, 3 khu vực:
+    - Mở màn: tiêu đề lớn trên nền sân khấu, màn nhung đỏ hé mở, đèn rọi giữa, ảnh nghệ sĩ trong trang phục truyền thống.
+    - Ba hướng cách tân: mỗi cụm có hình minh họa chủ đạo, tiêu đề ngắn (TEXT HIỂN THỊ) và phần diễn giải.
+    - Kết: sân khấu truyền thống chuyển sang sân khấu công nghệ, kết bằng thông điệp về sức sống mới.
+  Tiêu đề mở màn và câu kết lấy theo ảnh ref nhóm dán ở ô E8 ("Hồi sinh Cải lương", "Giữ hồn cốt xưa, mở lối tương lai").
+  Diễn giải dưới mỗi cụm là nguyên văn dòng 8.
+  Ảnh: nghệ sĩ (thay cho nghesi.jpg chưa có) = ảnh trong "bộ ảnh cải lương" đã tách nền; đàn kìm; ledcailuong.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --nen: #140605;
+    --do: #8f0d18;
+    --do-dam: #4a050b;
+    --vang: #f3cf7a;
+    --vang-dam: #b8812e;
+    --vang-nhat: #fff3cf;
+    --kem: #f6e9cf;
+    --giay: #f3e4c4;
+    --giay-chu: #3a1408;
+    --chu-nhat: rgba(246, 233, 207, .82);
+    --tim: #7c5cff;
+    --lam: #4fd8ff;
+    --font-tieu-de: "Playfair Display", "Times New Roman", serif;
+    --font-chu: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { background: transparent; }
+  html.nhung, html.nhung body { overflow: hidden; }
+  body { font-family: var(--font-chu); color: var(--kem); -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+
+  .ig { max-width: 1000px; margin: 0 auto; padding: 12px 16px 28px; }
+  .ig-khung {
+    position: relative; overflow: hidden; border-radius: 28px;
+    background:
+      radial-gradient(ellipse 90% 30% at 50% 0%, rgba(255, 150, 90, .14), transparent 70%),
+      linear-gradient(180deg, #5c0a10, #3a0609 60%, #1d0610);
+    border: 1px solid rgba(255, 210, 150, .18);
+    box-shadow: 0 40px 90px rgba(0, 0, 0, .45);
+  }
+
+  /* hiện dần khi cuộn (chỉ khi JS chạy) */
+  .js .hien { opacity: 0; transform: translateY(18px); transition: opacity .9s cubic-bezier(.16, 1, .3, 1), transform .9s cubic-bezier(.16, 1, .3, 1); }
+  .js .hien.ro { opacity: 1; transform: none; }
+
+  /* ================= MỞ MÀN ================= */
+  .mo-man { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 16 / 10; min-height: 420px; }
+  .mo-man .nen-sk {
+    position: absolute; inset: 0; z-index: -3;
+    background:
+      radial-gradient(ellipse 34% 70% at 50% 18%, rgba(255, 232, 180, .34), transparent 70%),
+      radial-gradient(ellipse 70% 40% at 50% 100%, rgba(255, 150, 70, .25), transparent 70%),
+      linear-gradient(180deg, #2a0508, #120204 70%, #2a0a06);
+  }
+  .mo-man .den {               /* luồng đèn rọi */
+    position: absolute; left: 50%; top: -10%; width: 70%; height: 120%; z-index: -2; transform: translateX(-50%);
+    background: conic-gradient(from 168deg at 50% 0%, transparent 0deg, rgba(255, 236, 190, .22) 8deg, rgba(255, 236, 190, .1) 16deg, transparent 24deg);
+    filter: blur(6px); opacity: 0; transition: opacity 1.4s ease .5s;
+  }
+  .mo-man.ro .den { opacity: 1; }
+  .man { position: absolute; top: 0; bottom: 0; width: 52%; z-index: 2;
+         background:
+           linear-gradient(90deg, rgba(0,0,0,.35), transparent 30%, rgba(0,0,0,.25) 60%, transparent 80%, rgba(0,0,0,.3)) 0 0 / 70px 100%,
+           linear-gradient(180deg, #a3161e, #6a0a10 70%, #3f0509);
+         box-shadow: inset 0 -30px 50px rgba(0,0,0,.4);
+         transition: transform 1.8s cubic-bezier(.65, 0, .25, 1); }
+  .man.trai { left: 0; transform-origin: left; }
+  .man.phai { right: 0; transform-origin: right; }
+  .mo-man.ro .man.trai { transform: translateX(-62%) scaleX(.82); }
+  .mo-man.ro .man.phai { transform: translateX(62%) scaleX(.82); }
+  .dieu {                       /* diềm màn phía trên */
+    position: absolute; left: 0; right: 0; top: 0; height: 13%; z-index: 3;
+    background:
+      radial-gradient(ellipse 50% 100% at 50% 0%, #a3161e 60%, transparent 61%) 0 0 / 120px 100%,
+      linear-gradient(180deg, #7a0d14, #5a0a0f);
+    border-bottom: 3px solid var(--vang-dam);
+    box-shadow: 0 10px 24px rgba(0,0,0,.45);
+  }
+  .nghe-si {
+    position: absolute; left: 6%; bottom: 0; height: 92%; z-index: 1;
+    filter: drop-shadow(0 0 30px rgba(255, 210, 140, .35)) drop-shadow(0 20px 30px rgba(0,0,0,.6));
+    opacity: 0; transform: translateY(20px); transition: opacity 1.2s ease .9s, transform 1.4s cubic-bezier(.16, 1, .3, 1) .9s;
+  }
+  .mo-man.ro .nghe-si { opacity: 1; transform: none; }
+  .mo-man-chu { position: absolute; right: 6%; top: 50%; transform: translateY(-46%); width: 52%; z-index: 1; text-align: center; }
+  .mo-man-chu .hoi { display: block; font-family: var(--font-tieu-de); font-style: italic; font-weight: 700; font-size: clamp(1.8rem, 5vw, 3.4rem); line-height: 1; color: var(--vang-nhat); }
+  .mo-man-chu .cl {
+    display: block; padding-top: .2em; font-family: var(--font-tieu-de); font-weight: 900; font-style: italic;
+    font-size: clamp(2.6rem, 8vw, 5.6rem); line-height: 1.02;
+    background: linear-gradient(180deg, var(--vang-nhat) 8%, var(--vang) 45%, var(--vang-dam) 78%, #f7dc96);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 4px 18px rgba(255, 170, 70, .4)) drop-shadow(0 2px 2px rgba(0,0,0,.6));
+  }
+  .ruy-bang {
+    display: inline-block; margin-top: 14px; padding: 10px 22px;
+    border: 1px solid var(--vang); border-radius: 4px;
+    background: linear-gradient(180deg, rgba(122, 13, 20, .9), rgba(74, 5, 11, .9));
+    font-family: var(--font-tieu-de); font-style: italic; font-weight: 600; font-size: clamp(.95rem, 1.8vw, 1.25rem); color: var(--kem);
+    box-shadow: 0 8px 24px rgba(0,0,0,.4);
+  }
+  .mo-man-chu > * { opacity: 0; transform: translateY(14px); transition: opacity 1s ease, transform 1s cubic-bezier(.16, 1, .3, 1); }
+  .mo-man.ro .mo-man-chu > * { opacity: 1; transform: none; }
+  .mo-man.ro .mo-man-chu > :nth-child(1) { transition-delay: 1.1s; }
+  .mo-man.ro .mo-man-chu > :nth-child(2) { transition-delay: 1.3s; }
+  .mo-man.ro .mo-man-chu > :nth-child(3) { transition-delay: 1.6s; }
+
+  /* ================= BA CỤM ================= */
+  .cum-list { padding: clamp(28px, 5vw, 56px) clamp(16px, 4vw, 48px) 8px; display: grid; gap: clamp(28px, 5vw, 52px); }
+  .cum {
+    position: relative; display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(18px, 3.5vw, 40px); align-items: center;
+    padding: clamp(20px, 3vw, 34px);
+    border-radius: 26px 26px 26px 26px;
+    background:
+      radial-gradient(ellipse 60% 80% at 100% 0%, rgba(255, 255, 255, .35), transparent 70%),
+      linear-gradient(135deg, #f7ead0, #ecd5a8);
+    color: var(--giay-chu);
+    box-shadow: 0 24px 50px rgba(0, 0, 0, .35), inset 0 0 0 1px rgba(122, 62, 10, .18);
+  }
+  .cum::before, .cum::after {     /* hai đầu cuộn giấy */
+    content: ""; position: absolute; top: 12px; bottom: 12px; width: 12px; border-radius: 6px;
+    background: linear-gradient(90deg, #8a5418, #d9a441 45%, #6a400c);
+    box-shadow: 0 6px 14px rgba(0,0,0,.35);
+  }
+  .cum::before { left: -6px; } .cum::after { right: -6px; }
+  .cum.dao .cum-hinh { order: 2; }
+  .cum-so {
+    display: inline-flex; align-items: center; gap: 10px; margin-bottom: 10px;
+    font-family: var(--font-chu); font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #8f0d18;
+  }
+  .cum-so b { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #8f0d18; color: var(--vang-nhat); font-family: var(--font-tieu-de); font-size: 1.05rem; letter-spacing: 0; }
+  .cum h3 { font-family: var(--font-tieu-de); font-weight: 900; font-size: clamp(1.35rem, 2.6vw, 1.95rem); line-height: 1.2; color: #5a0a0f; text-wrap: balance; }
+  .cum .ngan { margin-top: 10px; font-size: clamp(1rem, 1.3vw, 1.1rem); font-weight: 600; line-height: 1.6; color: #6a2a0c; }
+  .cum .dai { margin-top: 12px; padding-top: 12px; border-top: 1px dashed rgba(122, 62, 10, .35); font-size: .93rem; line-height: 1.75; color: rgba(58, 20, 8, .86); }
+  .cum .dai strong { color: #5a0a0f; }
+  .cum-hinh { position: relative; min-height: 260px; display: grid; place-items: center; }
+
+  /* --- 01: đồng hồ 90 phút + kịch bản dày → mỏng --- */
+  .dong-ho { width: min(200px, 56%); aspect-ratio: 1; position: relative; z-index: 2; }
+  .dong-ho svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 12px 20px rgba(60, 10, 0, .35)); }
+  .kim-quay { transform-box: view-box; transform-origin: 100px 100px; transform: rotate(0deg); transition: transform 2.6s cubic-bezier(.65, 0, .25, 1) .3s; }
+  .cung-90 { stroke-dasharray: 0 999; transition: stroke-dasharray 2.2s cubic-bezier(.65, 0, .25, 1) .3s; }
+  .ro .kim-quay { transform: rotate(540deg); }   /* 1 vòng rưỡi = 90 phút */
+  .ro .cung-90 { stroke-dasharray: 235.6 999; }
+  .hinh-01 { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .rut-gon { width: min(360px, 100%); height: auto; }
+  .rut-gon .mt { stroke-dasharray: 120; stroke-dashoffset: 120; transition: stroke-dashoffset 1.2s ease 1.4s; }
+  .ro .rut-gon .mt { stroke-dashoffset: 0; }
+
+  /* --- 02: đàn kìm nửa cổ điển, nửa số --- */
+  .hai-nua { position: relative; width: min(300px, 90%); aspect-ratio: 1; }
+  .hai-nua img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .hai-nua .co { clip-path: inset(0 50% 0 0); filter: drop-shadow(0 12px 16px rgba(60, 10, 0, .35)); }
+  .hai-nua .so { clip-path: inset(0 0 0 50%);
+    filter: grayscale(1) invert(1) sepia(1) hue-rotate(160deg) saturate(5) brightness(1.15) drop-shadow(0 0 10px rgba(79, 216, 255, .9)); }
+  .hai-nua .vach { position: absolute; left: 50%; top: 4%; bottom: 4%; width: 2px; background: linear-gradient(180deg, transparent, #7c5cff, #4fd8ff, transparent); box-shadow: 0 0 12px #4fd8ff; }
+  .song-am { position: absolute; right: -4%; top: 50%; transform: translateY(-50%); width: 42%; height: 60%; display: flex; align-items: center; gap: 3px; }
+  .song-am i { flex: 1; border-radius: 2px; background: linear-gradient(180deg, #4fd8ff, #7c5cff); height: 20%; animation: nhay 1.1s ease-in-out infinite; animation-play-state: paused; }
+  .ro .song-am i { animation-play-state: running; }
+  @keyframes nhay { 0%, 100% { height: 14%; } 50% { height: var(--h, 70%); } }
+  .not-nhac { position: absolute; left: -2%; top: 50%; transform: translateY(-50%); width: 44%; height: 50%; }
+
+  /* --- 03: sân khấu LED + lớp số --- */
+  .led { position: relative; width: 100%; border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 3; box-shadow: 0 16px 30px rgba(20, 0, 30, .45); }
+  .led img { width: 100%; height: 100%; object-fit: cover; }
+  .led::before {                 /* lưới điểm ảnh LED */
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background:
+      repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 4px),
+      repeating-linear-gradient(90deg, rgba(0,0,0,.12) 0 1px, transparent 1px 4px);
+    mix-blend-mode: multiply;
+  }
+  .led::after {                  /* vệt quét sáng */
+    content: ""; position: absolute; left: 0; right: 0; height: 34%; top: -40%; z-index: 2; pointer-events: none;
+    background: linear-gradient(180deg, transparent, rgba(124, 92, 255, .28), rgba(79, 216, 255, .32), transparent);
+    animation: quet 4.5s linear infinite; animation-play-state: paused;
+  }
+  .ro .led::after { animation-play-state: running; }
+  @keyframes quet { to { top: 110%; } }
+  .led .khung-so { position: absolute; z-index: 3; border: 1.5px solid rgba(79, 216, 255, .85); border-radius: 6px; box-shadow: 0 0 14px rgba(79, 216, 255, .6), inset 0 0 14px rgba(124, 92, 255, .35); }
+  .led .k1 { left: 6%; top: 10%; width: 26%; height: 30%; }
+  .led .k2 { right: 7%; top: 16%; width: 22%; height: 24%; }
+  .led .k3 { right: 18%; bottom: 10%; width: 18%; height: 18%; }
+
+  /* ================= KẾT ================= */
+  .ket {
+    position: relative; overflow: hidden; margin-top: clamp(28px, 5vw, 52px);
+    padding: clamp(44px, 8vw, 88px) 20px clamp(40px, 7vw, 72px); text-align: center;
+    background:
+      radial-gradient(ellipse 50% 60% at 50% 100%, rgba(124, 92, 255, .45), transparent 70%),
+      linear-gradient(90deg, #6a0a10 0%, #4a0a22 38%, #241146 70%, #0e1a46 100%);
+  }
+  .ket::before {                /* chuyển: màn nhung bên trái → lưới LED bên phải */
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      linear-gradient(90deg, rgba(0,0,0,.3), transparent 20%) 0 0 / 54px 100%,
+      repeating-linear-gradient(90deg, rgba(79, 216, 255, .14) 0 1px, transparent 1px 22px),
+      repeating-linear-gradient(0deg, rgba(79, 216, 255, .1) 0 1px, transparent 1px 22px);
+    -webkit-mask-image: linear-gradient(90deg, #000 0 30%, transparent 46%, transparent 54%, #000 70%);
+            mask-image: linear-gradient(90deg, #000 0 30%, transparent 46%, transparent 54%, #000 70%);
+  }
+  .ket p { position: relative; font-family: var(--font-tieu-de); font-style: italic; font-weight: 700; font-size: clamp(1.8rem, 5vw, 3.2rem); line-height: 1.25; color: var(--vang-nhat); text-shadow: 0 4px 30px rgba(255, 190, 90, .35); }
+  .ket p span { display: block; }
+  .ket small { position: relative; display: block; margin-top: 16px; font-size: .74rem; letter-spacing: .22em; text-transform: uppercase; color: rgba(246, 233, 207, .7); }
+  .nguon { padding: 14px 20px 18px; text-align: center; font-size: .72rem; font-style: italic; color: rgba(246, 233, 207, .55); }
+  .nguon a { color: inherit; }
+
+  @media (max-width: 760px) {
+    .mo-man { aspect-ratio: auto; min-height: 560px; }
+    .nghe-si { left: 50%; transform: translateX(-50%); height: 58%; }
+    .mo-man.ro .nghe-si { transform: translateX(-50%); }
+    .mo-man-chu { left: 6%; right: 6%; width: auto; top: 18%; transform: none; }
+    .cum, .cum.dao { grid-template-columns: 1fr; }
+    .cum.dao .cum-hinh { order: 0; }
+    .cum-hinh { min-height: 220px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .man, .nghe-si, .mo-man-chu > *, .kim-quay, .cung-90, .rut-gon .mt, .js .hien { transition: none !important; }
+    .song-am i, .led::after { animation: none; }
+  }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<div class="ig">
+  <div class="ig-khung">
+
+    <!-- MỞ MÀN -->
+    <section class="mo-man" aria-label="Hồi sinh cải lương: khi truyền thống gặp gỡ tư duy mới">
+      <div class="nen-sk"></div>
+      <div class="den"></div>
+      <img class="nghe-si" src="../assets/img/p3/nghe-si.webp" alt="Nghệ sĩ cải lương trong trang phục nữ tướng truyền thống">
+      <div class="mo-man-chu">
+        <span class="hoi">Hồi sinh</span>
+        <span class="cl">Cải lương</span>
+        <span class="ruy-bang">Khi truyền thống gặp gỡ tư duy mới</span>
+      </div>
+      <div class="man trai" aria-hidden="true"></div>
+      <div class="man phai" aria-hidden="true"></div>
+      <div class="dieu" aria-hidden="true"></div>
+    </section>
+
+    <div class="cum-list">
+      <!-- 01 -->
+      <article class="cum hien">
+        <div class="cum-hinh hinh-01" aria-hidden="true">
+          <div class="dong-ho">
+            <svg viewBox="0 0 200 200">
+              <circle cx="100" cy="100" r="92" fill="#fffaf0" stroke="#8f0d18" stroke-width="8"/>
+              <circle cx="100" cy="100" r="80" fill="none" stroke="#d9a441" stroke-width="1.5" stroke-dasharray="2 10.57"/>
+              <circle class="cung-90" cx="100" cy="100" r="75" fill="none" stroke="rgba(143,13,24,.18)" stroke-width="20" transform="rotate(-90 100 100)"/>
+              <g class="kim-quay"><line x1="100" y1="100" x2="100" y2="30" stroke="#b8812e" stroke-width="3" stroke-linecap="round" opacity=".75"/></g>
+              <circle cx="100" cy="100" r="5" fill="#b8812e"/>
+              <text x="100" y="108" text-anchor="middle" font-family="Playfair Display, serif" font-weight="900" font-size="66" fill="#8f0d18" stroke="#fffaf0" stroke-width="5" paint-order="stroke">90</text>
+              <text x="100" y="140" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="15" letter-spacing="4" fill="#5a0a0f">PHÚT</text>
+            </svg>
+          </div>
+          <svg class="rut-gon" viewBox="0 0 360 120">
+            <!-- tập kịch bản dày -->
+            <g transform="translate(10 18)">
+              <g fill="#fffaf0" stroke="#8a5418" stroke-width="1.2">
+                <rect x="6" y="54" width="96" height="12" rx="2"/><rect x="4" y="44" width="96" height="12" rx="2"/><rect x="7" y="34" width="96" height="12" rx="2"/>
+                <rect x="3" y="24" width="96" height="12" rx="2"/><rect x="6" y="14" width="96" height="12" rx="2"/>
+              </g>
+              <rect x="2" y="0" width="100" height="16" rx="3" fill="#8f0d18" stroke="#5a0a0f"/>
+              <text x="52" y="12" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="8.5" letter-spacing="1.5" fill="#fff3cf">KỊCH BẢN</text>
+              <text x="52" y="88" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="10" letter-spacing="1" fill="#8f0d18">VỞ TRƯỜNG THIÊN</text>
+            </g>
+            <!-- mũi tên rút gọn -->
+            <path class="mt" d="M128 52 C160 30 196 30 226 50" fill="none" stroke="#8f0d18" stroke-width="3" stroke-linecap="round"/>
+            <path class="mt" d="M214 40 L228 51 L212 58" fill="none" stroke="#8f0d18" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- tập kịch bản mỏng -->
+            <g transform="translate(244 44)">
+              <rect x="4" y="14" width="96" height="10" rx="2" fill="#fffaf0" stroke="#8a5418" stroke-width="1.2"/>
+              <rect x="2" y="0" width="100" height="16" rx="3" fill="#8f0d18" stroke="#5a0a0f"/>
+              <text x="52" y="12" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="8.5" letter-spacing="1.5" fill="#fff3cf">KỊCH BẢN</text>
+              <text x="52" y="44" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="10" letter-spacing="1" fill="#8f0d18">≈ 90 PHÚT</text>
+            </g>
+          </svg>
+        </div>
+        <div class="cum-chu">
+          <p class="cum-so"><b>01</b>Tái cấu trúc thời lượng kịch bản</p>
+          <h3>90 phút - Gọn thời lượng, giữ hồn cốt</h3>
+          <p class="ngan">Rút ngắn các vở diễn trường thiên, tăng nhịp độ kịch tính nhưng vẫn bảo tồn tinh thần tự sự.</p>
+          <p class="dai"><strong>Tái cấu trúc thời lượng kịch bản:</strong> Rút ngắn các vở diễn trường thiên xuống còn khoảng 90 phút cô đọng, đẩy nhanh nhịp độ xung đột kịch tính nhằm đáp ứng thói quen thưởng thức nhanh, gọn của khán giả ngày nay nhưng vẫn giữ được hồn cốt tự sự.</p>
+        </div>
+      </article>
+
+      <!-- 02 -->
+      <article class="cum dao hien">
+        <div class="cum-hinh" aria-hidden="true">
+          <svg class="not-nhac" viewBox="0 0 160 90">
+            <g stroke="#8a5418" stroke-opacity=".55" stroke-width="1"><line x1="0" y1="20" x2="160" y2="20"/><line x1="0" y1="34" x2="160" y2="34"/><line x1="0" y1="48" x2="160" y2="48"/><line x1="0" y1="62" x2="160" y2="62"/><line x1="0" y1="76" x2="160" y2="76"/></g>
+            <g fill="#5a0a0f"><ellipse cx="22" cy="55" rx="6" ry="4.5" transform="rotate(-20 22 55)"/><rect x="27" y="22" width="1.8" height="33"/><ellipse cx="58" cy="41" rx="6" ry="4.5" transform="rotate(-20 58 41)"/><rect x="63" y="10" width="1.8" height="31"/><ellipse cx="92" cy="62" rx="6" ry="4.5" transform="rotate(-20 92 62)"/><rect x="97" y="30" width="1.8" height="32"/></g>
+          </svg>
+          <div class="hai-nua">
+            <img class="co" src="../assets/img/p2/dan-kim.webp" alt="">
+            <img class="so" src="../assets/img/p2/dan-kim.webp" alt="">
+            <span class="vach"></span>
+          </div>
+          <div class="song-am"><i style="--h:40%"></i><i style="--h:70%;animation-delay:-.2s"></i><i style="--h:95%;animation-delay:-.4s"></i><i style="--h:60%;animation-delay:-.1s"></i><i style="--h:85%;animation-delay:-.5s"></i><i style="--h:50%;animation-delay:-.3s"></i><i style="--h:75%;animation-delay:-.7s"></i><i style="--h:35%;animation-delay:-.6s"></i><i style="--h:65%;animation-delay:-.9s"></i><i style="--h:45%;animation-delay:-.15s"></i></div>
+        </div>
+        <div class="cum-chu">
+          <p class="cum-so"><b>02</b>Giao thoa không gian âm nhạc</p>
+          <h3>Âm nhạc truyền thống, hòa âm hiện đại</h3>
+          <p class="ngan">Kết hợp nhạc ngũ cung với hòa âm mới, giữ trọn nét luyến láy đặc trưng của cải lương Bắc.</p>
+          <p class="dai"><strong>Giao thoa không gian âm nhạc:</strong> Khéo léo kết hợp âm hưởng của dàn nhạc ngũ cung truyền thống với một số thủ pháp hòa âm hiện đại, tạo nên những lớp âm thanh giàu cảm xúc mà vẫn bảo lưu trọn vẹn nét luyến láy, ngâm ngợi đặc trưng của đào kép đất Bắc.</p>
+        </div>
+      </article>
+
+      <!-- 03 -->
+      <article class="cum hien">
+        <div class="cum-hinh">
+          <div class="led">
+            <img src="../assets/img/p3/san-khau-led.jpg" alt="Sân khấu cải lương dùng màn hình LED làm phông nền: thuyền buồm trên sông lúc hoàng hôn" loading="lazy">
+            <span class="khung-so k1" aria-hidden="true"></span><span class="khung-so k2" aria-hidden="true"></span><span class="khung-so k3" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="cum-chu">
+          <p class="cum-so"><b>03</b>Sân khấu số hóa: mở rộng trải nghiệm thị giác</p>
+          <h3>Công nghệ mở rộng không gian sân khấu</h3>
+          <p class="ngan">Ứng dụng trình chiếu đa điểm, màn hình tương tác và không gian ảo để tái hiện sinh động bối cảnh lịch sử.</p>
+          <p class="dai"><strong>Ứng dụng công nghệ thị giác đa chiều:</strong> Thay thế dần các phông màn vẽ tay truyền thống bằng công nghệ trình chiếu đa điểm, màn hình tương tác và các hiệu ứng không gian ảo, tái hiện sinh động bối cảnh lịch sử ngay trên sân khấu thực.</p>
+        </div>
+      </article>
+    </div>
+
+    <!-- KẾT -->
+    <div class="ket hien">
+      <p><span>Giữ hồn cốt xưa,</span><span>mở lối tương lai</span></p>
+      <small>Sức sống mới của cải lương đất Bắc</small>
+    </div>
+    <p class="nguon">Nguồn thông tin: <a href="https://thanhnien.vn/cai-luong-rut-ngan-18540966.htm" target="_blank" rel="noopener">Thanh Niên</a>, <a href="https://adammuzic.vn/am-nhac-trong-cai-luong/" target="_blank" rel="noopener">adammuzic.vn</a>. Ảnh: sưu tầm.</p>
+  </div>
+</div>
+
+<script>
+(() => {
+  const els = document.querySelectorAll('.mo-man, .hien');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('ro'); io.unobserve(e.target); }
+    }), { threshold: .12 });
+    els.forEach((el) => io.observe(el));
+  } else els.forEach((el) => el.classList.add('ro'));
+
+  if (window.self !== window.top) {
+    document.documentElement.classList.add('nhung');
+    let last = 0;
+    const bao = () => {
+      const h = Math.ceil(document.body.getBoundingClientRect().height);
+      if (h && h !== last) { last = h; window.parent.postMessage({ type: 'megastory:height', height: h }, '*'); }
+    };
+    new ResizeObserver(bao).observe(document.body);
+  // trang mẹ hỏi lại chiều cao (phòng khi tin báo đầu tiên đến trước lúc trang mẹ sẵn sàng)
+  window.addEventListener('message', (e) => { if (e.data && e.data.type === 'megastory:ask-height') { last = 0; bao(); } });
+    window.addEventListener('load', bao);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(bao);
+  }
+})();
+</script>
+</body>
+</html>

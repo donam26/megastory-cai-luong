@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nghe các nhạc cụ cải lương — Cải lương đất Bắc</title>
+<!--
+  KHỐI TƯƠNG TÁC PHẦN 2: "Mỗi nhạc cụ một vai trò" (sheet PHẦN 2, dòng 9).
+  Yêu cầu của nhóm: mô hình đồ họa các nhạc cụ, bấm cây nào thì phát tiếng và phát sáng cây đó;
+  bố cục 2 hàng, 4 đàn; ảnh xóa phông. Ref: "interactive âm thanh.MOV".
+
+  Khối độc lập: nhúng bằng iframe (trang xem thử) hoặc dùng bản đã đóng gói trong thư mục shorthand/
+  để dán vào Custom HTML của Shorthand.
+
+  TIẾNG ĐÀN — mảng DAN bên dưới:
+    - Đàn tranh: tiếng thật, cắt từ clip nhóm quay ở nhà hát (thư mục "Nhạc công", IMG_6640, giây 4–12).
+    - Đàn kìm, đàn bầu, nhị hồ: nhóm chưa có bản ghi riêng từng cây, nên tạm dùng tiếng mô phỏng
+      (trình duyệt tự tổng hợp). Khi có file thật: đặt vào ../assets/audio/ rồi điền tên file vào "tep".
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --nen: #140605;
+    --vang: #f3cf7a;
+    --vang-dam: #b8812e;
+    --vang-nhat: #fff3cf;
+    --kem: #f6e9cf;
+    --chu-nhat: rgba(246, 233, 207, .8);
+    --font-tieu-de: "Playfair Display", "Times New Roman", serif;
+    --font-chu: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { background: transparent; }
+  html.nhung, html.nhung body { overflow: hidden; }
+  body { font-family: var(--font-chu); color: var(--kem); -webkit-font-smoothing: antialiased; }
+
+  .nc { max-width: 1120px; margin: 0 auto; padding: 18px 16px 24px; }
+  .nc-luoi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2vw, 22px); }
+
+  .dan {
+    --sang: 0;                         /* độ sáng theo âm lượng, JS cập nhật khi đang phát */
+    position: relative; isolation: isolate; overflow: hidden;
+    display: grid; grid-template-rows: auto auto 1fr; gap: 10px;
+    padding: 18px clamp(16px, 2.4vw, 26px) 22px; border-radius: 22px;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 30%, rgba(176, 40, 28, .55), transparent 72%),
+      linear-gradient(180deg, rgba(122, 15, 22, .55), rgba(40, 6, 6, .55));
+    border: 1px solid rgba(255, 210, 150, .16);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 230, 190, .08);
+    transition: border-color .35s, box-shadow .35s, transform .35s cubic-bezier(.2, .7, .2, 1);
+  }
+  .dan:hover { border-color: rgba(243, 207, 122, .45); transform: translateY(-2px); }
+  .dan.dang-phat {
+    border-color: var(--vang);
+    box-shadow: 0 0 0 1px rgba(243, 207, 122, .5), 0 0 calc(30px + var(--sang) * 70px) rgba(255, 196, 90, calc(.25 + var(--sang) * .45)), 0 24px 60px rgba(0, 0, 0, .35);
+  }
+
+  /* vùng ảnh: bấm được, có quầng sáng và vòng sóng khi phát */
+  .dan-anh {
+    position: relative; display: grid; place-items: center;
+    height: clamp(170px, 24vw, 240px); width: 100%;
+    border: 0; padding: 0; background: none; cursor: pointer; color: inherit;
+    border-radius: 16px;
+  }
+  .dan-anh::before {               /* quầng sáng sau cây đàn */
+    content: ""; position: absolute; inset: 8% 14%; z-index: -1; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(255, 214, 140, .55), rgba(255, 170, 80, .18) 55%, transparent 100%);
+    opacity: .18; transform: scale(.85);
+    transition: opacity .4s, transform .6s cubic-bezier(.16, 1, .3, 1);
+  }
+  .dan.dang-phat .dan-anh::before { opacity: calc(.55 + var(--sang) * .45); transform: scale(calc(1 + var(--sang) * .18)); }
+  .dan-anh img {
+    position: absolute; left: 4%; top: 5%; width: 92%; height: 90%; object-fit: contain;
+    filter: drop-shadow(0 16px 18px rgba(0, 0, 0, .5));
+    transition: filter .3s, transform .6s cubic-bezier(.16, 1, .3, 1);
+  }
+  .dan-anh:hover img { transform: scale(1.03); }
+  .dan.dang-phat .dan-anh img {
+    filter: drop-shadow(0 0 calc(8px + var(--sang) * 22px) rgba(255, 214, 140, .95)) drop-shadow(0 16px 18px rgba(0, 0, 0, .45)) brightness(calc(1.03 + var(--sang) * .18));
+  }
+  .song { position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%;
+          border: 1.5px solid rgba(255, 228, 170, .75); opacity: 0; pointer-events: none; }
+  .dan.dang-phat .song { animation: song 1.8s ease-out infinite; }
+  .dan.dang-phat .song.s2 { animation-delay: .6s; }
+  .dan.dang-phat .song.s3 { animation-delay: 1.2s; }
+  @keyframes song { 0% { opacity: .8; transform: scale(.4); } 100% { opacity: 0; transform: scale(2.8); } }
+
+  .dan-dau { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .dan h3 { font-family: var(--font-tieu-de); font-weight: 800; font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.25; color: var(--vang); }
+  .dan h3 small { display: block; font-family: var(--font-chu); font-weight: 500; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: rgba(246, 233, 207, .6); }
+  .nut {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 9px 16px 9px 12px; border-radius: 999px; border: 0; cursor: pointer;
+    background: linear-gradient(180deg, #f9dd98, #c88a34); color: #3a0d06;
+    font: 600 .8rem/1 var(--font-chu); letter-spacing: .02em;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .3);
+    transition: transform .2s, filter .2s;
+  }
+  .nut:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  .nut svg { width: 16px; height: 16px; }
+  .nut .i-dung { display: none; }
+  .dan.dang-phat .nut .i-phat { display: none; }
+  .dan.dang-phat .nut .i-dung { display: block; }
+  .dan p { font-size: clamp(.95rem, 1.1vw, 1.02rem); line-height: 1.75; color: var(--chu-nhat); text-wrap: pretty; }
+  .dan p strong { color: var(--kem); font-weight: 600; }
+
+  .ghi-chu { margin-top: 14px; text-align: center; font-size: .72rem; font-style: italic; color: rgba(246, 233, 207, .5); }
+  .ghi-chu[hidden] { display: none; }
+
+  :focus-visible { outline: 2px solid var(--vang-nhat); outline-offset: 3px; }
+  @media (max-width: 720px) {
+    .nc-luoi { grid-template-columns: 1fr; }
+    .dan-anh { height: 190px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dan.dang-phat .song { animation: none; }
+    .dan, .dan-anh img, .dan-anh::before { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="nc">
+  <div class="nc-luoi" id="luoi"></div>
+  <p class="ghi-chu" id="ghi-chu" hidden></p>
+</div>
+
+<script>
+(() => {
+  // ---- NỘI DUNG (chữ nguyên văn sheet PHẦN 2, dòng 9) ----
+  // tep: file tiếng thật (đường dẫn tính từ thư mục khối này). null = dùng tiếng mô phỏng "mo".
+  const DAN = [
+    { id: 'dan-kim', ten: 'Đàn kìm', phu: 'Đàn nguyệt', anh: '../assets/img/p2/dan-kim.webp', tep: null, mo: 'kim',
+      chu: 'Được mệnh danh là “ông vua” của dàn nhạc tài tử với âm sắc chững chạc, đanh chắc, đảm nhận vai trò định hình giai điệu và dẫn dắt hòa âm.' },
+    { id: 'dan-tranh', ten: 'Đàn tranh', phu: 'Thập lục', anh: '../assets/img/p2/dan-tranh.webp', tep: '../assets/audio/dan-tranh.mp3', mo: 'tranh',
+      chu: 'Với mười sáu đến mười chín dây kim loại, mang lại những âm thanh lấp lánh như hạt ngọc rơi trên mâm bạc, dùng để diễn tả tâm trạng bồi hồi, xao xuyến của người thiếu nữ.' },
+    { id: 'dan-bau', ten: 'Đàn bầu', phu: 'Độc huyền cầm', anh: '../assets/img/p2/dan-bau.webp', tep: null, mo: 'bau',
+      chu: 'Cây đàn một dây kỳ diệu có khả năng phát ra những âm bồi u tịch, ai oán như tiếng khóc thầm giữa đêm vắng, thường được sử dụng trong các phân đoạn tuyệt vọng chia ly.' },
+    { id: 'nhi-ho', ten: 'Nhị hồ', phu: 'Đàn cò', anh: '../assets/img/p2/nhi-ho.webp', tep: null, mo: 'nhi',
+      chu: 'Tiếng vĩ miết trên dây tơ tạo ra độ khàn đục, nấc nghẹn, làm tăng thêm tính kịch và sự thê lương tột bậc cho các cảnh ngộ oan khuất.' },
+  ];
+
+  const luoi = document.getElementById('luoi');
+  const ICON = '<svg class="i-phat" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>' +
+               '<svg class="i-dung" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>';
+  DAN.forEach((d) => {
+    const el = document.createElement('article');
+    el.className = 'dan'; el.id = d.id;
+    el.innerHTML =
+      '<button class="dan-anh" type="button" tabindex="-1" aria-hidden="true">' +
+        '<span class="song"></span><span class="song s2"></span><span class="song s3"></span>' +
+        '<img src="' + d.anh + '" alt="" loading="lazy">' +
+      '</button>' +
+      '<div class="dan-dau"><h3><small>' + d.phu + '</small>' + d.ten + '</h3>' +
+      '<button class="nut" type="button" aria-pressed="false">' + ICON + '<span>Nghe ' + d.ten.toLowerCase() + '</span></button></div>' +
+      '<p><strong>' + d.ten + (d.phu === 'Đàn nguyệt' ? ' (đàn nguyệt)' : '') + ':</strong> ' + d.chu + '</p>';
+    luoi.appendChild(el);
+    const bam = () => bat(d, el);
+    el.querySelector('.nut').addEventListener('click', bam);
+    el.querySelector('.dan-anh').addEventListener('click', bam);
+  });
+  const moPhong = DAN.filter((d) => !d.tep).map((d) => d.ten.toLowerCase());
+  if (moPhong.length) {
+    const g = document.getElementById('ghi-chu');
+    g.textContent = 'Tiếng ' + moPhong.join(', ') + ' hiện là bản mô phỏng; tiếng đàn tranh ghi tại nhà hát.';
+    g.hidden = false;
+  }
+
+  // ---- ÂM THANH ----
+  let ac = null, analyser = null, nguon = null, dangPhat = null, raf = 0;
+  const bo = {};          // AudioBuffer đã chuẩn bị cho từng đàn
+  const getAC = () => {
+    if (!ac) {
+      ac = new (window.AudioContext || window.webkitAudioContext)();
+      analyser = ac.createAnalyser(); analyser.fftSize = 512;
+      analyser.connect(ac.destination);
+    }
+    return ac;
+  };
+
+  // giai điệu ngũ cung (Hò Xự Xang Xê Cống ≈ G A C D E)
+  const N = (s) => 196 * Math.pow(2, s / 12);       // s: nửa cung so với G3
+  async function taoBuffer(d) {
+    if (d.tep) {
+      const r = await fetch(d.tep);
+      return await getAC().decodeAudioData(await r.arrayBuffer());
+    }
+    const sr = 44100, dai = 4.2;
+    const off = new OfflineAudioContext(1, Math.ceil(sr * dai), sr);
+    const out = off.createGain(); out.gain.value = .9; out.connect(off.destination);
+    if (d.mo === 'kim') kim(off, out); else if (d.mo === 'bau') bau(off, out); else nhi(off, out);
+    const buf = await off.startRendering();
+    // cân âm lượng cho ngang tiếng đàn tranh thật (≈ −16 LUFS): đưa RMS phần có tiếng về 0,12
+    const x = buf.getChannelData(0);
+    let tong = 0, dem = 0, dinh = 0;
+    for (let i = 0; i < x.length; i++) { const a = Math.abs(x[i]); if (a > .01) { tong += a * a; dem++; } if (a > dinh) dinh = a; }
+    const k = Math.min(.12 / Math.sqrt(tong / Math.max(dem, 1)), .89 / Math.max(dinh, 1e-6));
+    for (let i = 0; i < x.length; i++) x[i] *= k;
+    return buf;
+  }
+
+  // Đàn kìm: gảy dây (Karplus–Strong), tiếng đanh, có tiếng vê (rải nhanh) ở nốt cuối
+  function kim(off, out) {
+    const sr = off.sampleRate;
+    const pluck = (f, t, vol, bend) => {
+      const len = Math.round(sr * 1.6), b = off.createBuffer(1, len, sr), x = b.getChannelData(0);
+      const p = Math.round(sr / f); const ring = new Float32Array(p);
+      for (let i = 0; i < p; i++) ring[i] = (Math.random() * 2 - 1);
+      let j = 0;
+      for (let i = 0; i < len; i++) {
+        const a = ring[j], c = ring[(j + 1) % p];
+        x[i] = a; ring[j] = (a * .52 + c * .48) * .9965; j = (j + 1) % p;
+      }
+      const s = off.createBufferSource(); s.buffer = b;
+      if (bend) { s.playbackRate.setValueAtTime(1, t + .12); s.playbackRate.linearRampToValueAtTime(Math.pow(2, bend / 12), t + .32); }
+      const g = off.createGain(); g.gain.setValueAtTime(vol, t); g.gain.setTargetAtTime(0, t + 1.1, .25);
+      const hp = off.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 110;
+      s.connect(hp).connect(g).connect(out); s.start(t);
+    };
+    const seq = [[12, 0, .8], [14, .36, .7], [17, .66, .8, 2], [14, 1.16, .65], [12, 1.46, .7], [9, 1.86, .7]];
+    seq.forEach(([n, t, v, bend]) => pluck(N(n), t, v, bend));
+    for (let k = 0; k < 9; k++) pluck(N(7), 2.3 + k * .085, .42 - k * .02);   // vê nốt cuối
+  }
+
+  // Đàn bầu: âm bồi trong, uốn cao độ bằng cần đàn, rung nhẹ
+  function bau(off, out) {
+    const t0 = .05;
+    const o = off.createOscillator(); o.type = 'sine';
+    const o2 = off.createOscillator(); o2.type = 'sine';
+    const g2 = off.createGain(); g2.gain.value = .16;
+    const lfo = off.createOscillator(); lfo.frequency.value = 5.2;
+    const lfoG = off.createGain(); lfoG.gain.setValueAtTime(0, t0); lfoG.gain.linearRampToValueAtTime(7, t0 + 3.2);
+    lfo.connect(lfoG); lfoG.connect(o.frequency); lfoG.connect(o2.frequency);
+    const f = o.frequency, f2 = o2.frequency;
+    const tr = [[0, 12 + 12], [.9, 14 + 12], [1.25, 17 + 12], [2.0, 14 + 12], [2.45, 12 + 12], [3.0, 9 + 12]];
+    tr.forEach(([t, n], i) => {
+      const hz = N(n);
+      if (i === 0) { f.setValueAtTime(hz, t0); f2.setValueAtTime(hz * 2, t0); }
+      else { f.setTargetAtTime(hz, t0 + t, .07); f2.setTargetAtTime(hz * 2, t0 + t, .07); }
+    });
+    const g = off.createGain();
+    g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(.62, t0 + .012);
+    g.gain.setTargetAtTime(.34, t0 + .05, .4); g.gain.setTargetAtTime(0, t0 + 3.4, .28);
+    o.connect(g); o2.connect(g2).connect(g); g.connect(out);
+    // tiếng que gảy lúc đầu
+    const nb = off.createBuffer(1, 2000, off.sampleRate), nx = nb.getChannelData(0);
+    for (let i = 0; i < nx.length; i++) nx[i] = (Math.random() * 2 - 1) * Math.exp(-i / 260);
+    const ns = off.createBufferSource(); ns.buffer = nb;
+    const bp = off.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2400; bp.Q.value = 1.2;
+    const ng = off.createGain(); ng.gain.value = .35;
+    ns.connect(bp).connect(ng).connect(out); ns.start(t0);
+    [o, o2, lfo].forEach((x) => { x.start(t0); x.stop(4.1); });
+  }
+
+  // Nhị hồ: kéo vĩ — âm răng cưa qua bộ lọc thân đàn, rung, vuốt nốt
+  function nhi(off, out) {
+    const t0 = .05;
+    const o = off.createOscillator(); o.type = 'sawtooth';
+    const lfo = off.createOscillator(); lfo.frequency.value = 5.6;
+    const lfoG = off.createGain(); lfoG.gain.setValueAtTime(2, t0); lfoG.gain.linearRampToValueAtTime(9, t0 + 3);
+    lfo.connect(lfoG).connect(o.frequency);
+    const tr = [[0, 14], [.85, 17], [1.5, 19], [2.15, 17], [2.6, 14], [3.1, 12]];
+    tr.forEach(([t, n], i) => { const hz = N(n + 12); if (i === 0) o.frequency.setValueAtTime(hz * .97, t0); o.frequency.setTargetAtTime(hz, t0 + t, .06); });
+    const lp = off.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2600; lp.Q.value = .7;
+    const pk = off.createBiquadFilter(); pk.type = 'peaking'; pk.frequency.value = 1100; pk.Q.value = 2.2; pk.gain.value = 7;
+    const pk2 = off.createBiquadFilter(); pk2.type = 'peaking'; pk2.frequency.value = 520; pk2.Q.value = 1.4; pk2.gain.value = 4;
+    const g = off.createGain();
+    g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(.28, t0 + .18);
+    [[.85, .3], [1.5, .32], [2.15, .27], [2.6, .3], [3.1, .26]].forEach(([t, v]) => { g.gain.setTargetAtTime(v * .82, t0 + t - .05, .03); g.gain.setTargetAtTime(v, t0 + t + .04, .08); });
+    g.gain.setTargetAtTime(0, t0 + 3.6, .18);
+    // tiếng vĩ cọ dây
+    const nb = off.createBuffer(1, off.sampleRate * 4, off.sampleRate), nx = nb.getChannelData(0);
+    for (let i = 0; i < nx.length; i++) nx[i] = Math.random() * 2 - 1;
+    const ns = off.createBufferSource(); ns.buffer = nb;
+    const nbp = off.createBiquadFilter(); nbp.type = 'bandpass'; nbp.frequency.value = 3200; nbp.Q.value = .8;
+    const ng = off.createGain(); ng.gain.value = .025;
+    o.connect(pk2).connect(pk).connect(lp).connect(g).connect(out);
+    ns.connect(nbp).connect(ng).connect(g);
+    [o, lfo, ns].forEach((x) => { x.start(t0); x.stop(4.1); });
+  }
+
+  const tat = () => {
+    if (nguon) { try { nguon.onended = null; nguon.stop(); } catch (e) {} nguon = null; }
+    cancelAnimationFrame(raf);
+    if (dangPhat) {
+      dangPhat.classList.remove('dang-phat');
+      dangPhat.style.setProperty('--sang', 0);
+      dangPhat.querySelector('.nut').setAttribute('aria-pressed', 'false');
+    }
+    dangPhat = null;
+  };
+
+  async function bat(d, el) {
+    const dangChinhNo = dangPhat === el;
+    tat();
+    if (dangChinhNo) return;                       // bấm lần nữa = dừng
+    const ctx = getAC();
+    if (ctx.state === 'suspended') await ctx.resume();
+    dangPhat = el;
+    el.classList.add('dang-phat');
+    el.querySelector('.nut').setAttribute('aria-pressed', 'true');
+    try {
+      if (!bo[d.id]) bo[d.id] = await taoBuffer(d);
+    } catch (e) {
+      if (d.tep) { d.tep = null; bo[d.id] = await taoBuffer(d); }   // file lỗi → tiếng mô phỏng
+    }
+    if (dangPhat !== el) return;                   // đã bấm cây khác trong lúc chờ
+    const s = ctx.createBufferSource(); s.buffer = bo[d.id];
+    s.connect(analyser); s.start(); nguon = s;
+    s.onended = () => { if (nguon === s) tat(); };
+    const data = new Uint8Array(analyser.fftSize);
+    let muot = 0;
+    const ve = () => {
+      analyser.getByteTimeDomainData(data);
+      let tong = 0; for (let i = 0; i < data.length; i++) { const v = (data[i] - 128) / 128; tong += v * v; }
+      const rms = Math.min(1, Math.sqrt(tong / data.length) * 4);
+      muot += (rms - muot) * .25;
+      el.style.setProperty('--sang', muot.toFixed(3));
+      raf = requestAnimationFrame(ve);
+    };
+    raf = requestAnimationFrame(ve);
+  }
+
+  // dừng tiếng khi khối khuất khỏi màn hình
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => { if (!e.isIntersecting) tat(); }).observe(luoi);
+  }
+
+  // ---- báo chiều cao cho trang mẹ ----
+  if (window.self !== window.top) {
+    document.documentElement.classList.add('nhung');
+    let last = 0;
+    const baoCao = () => {
+      const h = Math.ceil(document.body.getBoundingClientRect().height);
+      if (h && h !== last) { last = h; window.parent.postMessage({ type: 'megastory:height', height: h }, '*'); }
+    };
+    new ResizeObserver(baoCao).observe(document.body);
+  // trang mẹ hỏi lại chiều cao (phòng khi tin báo đầu tiên đến trước lúc trang mẹ sẵn sàng)
+  window.addEventListener('message', (e) => { if (e.data && e.data.type === 'megastory:ask-height') { last = 0; baoCao(); } });
+    window.addEventListener('load', baoCao);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(baoCao);
+  }
+})();
+</script>
+</body>
+</html>

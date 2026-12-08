@@ -414,6 +414,12 @@ html,body{background:var(--nen)!important;overflow:hidden}:root{--nav-h:0px}.gia
       requestAnimationFrame(chay);
     }
   });
+  document.querySelectorAll('.video-the video').forEach((v) => {
+    const nut = v.parentElement.querySelector('.bat-tieng');
+    if (nut) nut.addEventListener('click', () => { v.muted = false; v.controls = true; v.currentTime = 0; v.play().catch(() => {}); nut.hidden = true; });
+    if (v.dataset.tuChay === undefined) return;
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) { if (v.muted) v.play().catch(() => {}); } else v.pause(); }, { threshold: .4 }).observe(v);
+  });
   document.documentElement.classList.add('nhung'); let last = 0;
   const bao = () => { const h = Math.ceil(document.body.getBoundingClientRect().height); if (h && h !== last) { last = h; parent.postMessage({ type: 'megastory:height', height: h }, '*'); } };
   new ResizeObserver(bao).observe(document.body);

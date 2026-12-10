@@ -95,9 +95,9 @@
     color: var(--chu); text-align: justify; text-align-last: left;
   }
   @media (max-width: 860px) {
-    .trich-dan { grid-template-columns: 1fr; padding-top: 0; }
-    .td-ten { position: static; padding-top: 40px; }
-    .td-ten strong { white-space: normal; }
+    .trich-dan { grid-template-columns: minmax(0, 1fr); padding-top: 0; }
+    .td-ten { position: static; padding-top: 40px; order: -2; }
+    .td-ten strong { font-size: min(7vw, 2.6rem); }
     .td-noi-dung { padding: 18px 0 8px; order: -1; }
     .td-chan-dung img { width: min(78%, 360px); }
   }

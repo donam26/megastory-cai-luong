@@ -92,11 +92,11 @@ html.nhung .site-nav { display: none; } /* trong Shorthand: thanh điều hướ
   color: var(--vang); text-wrap: balance; letter-spacing: .01em;
 }
 .h-section {
-  font-size: clamp(1.55rem, 3vw, 2.5rem); line-height: 1.2;
-  margin-bottom: clamp(18px, 3vh, 30px);
+  font-size: clamp(1.3rem, 3vw, 2.5rem); line-height: 1.2;
+  margin-bottom: clamp(16px, 3vh, 30px);
 }
 .tieu-de-phu {
-  font-size: clamp(1.2rem, 2vw, 1.7rem); line-height: 1.28;
+  font-size: clamp(1.12rem, 2vw, 1.7rem); line-height: 1.28;
   margin-bottom: clamp(14px, 2.4vh, 22px);
 }
 .tieu-de-phu.vach { border-left: 3px solid var(--vang); padding-left: 16px; }
@@ -209,6 +209,11 @@ html.nhung .site-nav { display: none; } /* trong Shorthand: thanh điều hướ
 .js .tieu-de-phan h1 span:nth-child(2) { animation-delay: .28s; }
 .js .tieu-de-phan .vien-hoa { animation-delay: .4s; }
 @keyframes td-vao { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (max-width: 640px) {
+  .tieu-de-phan { min-height: max(300px, calc(var(--vh) * 44)); padding-top: 48px; padding-bottom: 36px; }
+  .section { padding-top: 36px; padding-bottom: 36px; }
+  .the-chu { border-radius: 18px; }
+}
 
 /* ---------- THANH SANG CÁC PHẦN ---------- */
 .chuong {

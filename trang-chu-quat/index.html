@@ -5,199 +5,306 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cây quạt — Cải lương đất Bắc</title>
 <!--
-  KHỐI CÂY QUẠT (trang chủ, thay cho cuốn sách của Trống Đọi Tam).
-  Khối độc lập: dán vào ô "Nhúng HTML" của Wix (hoặc Custom HTML của Shorthand).
-  Nền trong suốt; nền tối của khu vực phía sau do trang mẹ lo.
+  KHỐI CÂY QUẠT (trang chủ). Khối độc lập, chạy trong iframe (trang mẹ có thể nằm trong Shorthand).
+  Nền trong suốt; khu vực phía sau do trang mẹ tô đỏ. Mở riêng thì tự tô đỏ để xem.
 
   Cách chạy:
-    - Ban đầu quạt gập lại như một thanh nan sơn mài, có chữ "Chạm để mở".
-    - Bấm / chạm / Enter / Space: các nếp giấy vàng xòe ra quanh đinh chốt (~150°).
-    - Màn rộng (đủ chỗ cho chữ ≥ 14px): cả đoạn văn hiện trên mặt quạt, chạy theo các
-      vòng cung từ ngoài vào trong.
-    - Màn hẹp (thường < ~980px): dùng phương án dự phòng của nhóm (cột H trong sheet):
-      trên quạt chỉ có một dòng ngắn, cả đoạn văn hiện ở khung chữ bên dưới.
-    - Nút "Gập quạt" để gập lại.
+    - Ban đầu quạt gập, nằm nghiêng ở mép trái (nan cái bên trái cố định), có nút "Chạm để mở".
+    - Bấm quạt / nút: các nan lần lượt quét sang phải theo chiều kim đồng hồ quanh đinh chốt,
+      từng nếp giấy bung ra; kèm tiếng xòe quạt tổng hợp bằng Web Audio (không tải file).
+    - Màn rộng: chữ nằm trên mặt quạt thành 3 cột chữ ngang, mỗi cột xoay theo rẻ quạt của nó,
+      tiêu đề "Cải lương đất Bắc" ở giữa phía trên. Cỡ chữ tự chọn sao cho vừa khít.
+    - Màn hẹp (≤ 640px, hoặc khi chữ trên quạt sẽ nhỏ hơn 14px): quạt chỉ để trang trí,
+      chữ hiện bên dưới thành đoạn văn căn đều hai bên.
+    - Bấm lại (nút "Gập quạt" hoặc chạm quạt ngoài vùng chữ) để gập, có tiếng gập ngắn.
+    - prefers-reduced-motion: mở/gập tức thì, mặc định tắt tiếng (bật lại bằng nút loa).
+    - ?mo=1: vẽ sẵn trạng thái mở (để chụp màn hình). ?p=0.4: dừng quạt ở 40% độ xòe (xem hoạt ảnh).
 
   Gửi chiều cao cho trang mẹ (iframe tự giãn):
     window.parent.postMessage({type:'megastory:height', height}, '*')
-
-  Cần thay khi nhóm chốt (tìm "THAY"): màu + font ở :root.
+  và trả lời tin {type:'megastory:ask-height'} bằng cách gửi lại chiều cao.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+  @font-face {
+    font-family: "Lac Tu";
+    src: url("../assets/fonts/lac-tu-2023.woff2") format("woff2");
+    font-display: swap;
+  }
+
   :root {
-    /* THAY MÀU + FONT tại đây khi nhóm chốt bảng màu (giống khối rèm nhung) */
-    --nen: #140605;
-    --vang: #f3cf7a;
-    --vang-dam: #b8812e;
-    --vang-nhat: #fff3cf;
-    --kem: #f6e9cf;
-    --do: #8f0d18;
-    --do-sang: #c22a34;
-    --chu-tren-quat: #4f080d;
-    --font-tieu-de: "Playfair Display", "Times New Roman", serif;
-    --font-chu: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+    --do: #96140a;          /* đỏ chính */
+    --do-dam: #6e0e08;
+    --do-toi: #3e0704;      /* dùng rất ít */
+    --vang-tieu-de: #ffda6a;
+    --vang: #fbd95a;
+    --chu-sang: #fff4e2;
+    --muc: #5a0a06;         /* chữ trên giấy quạt */
+    --font-tieu-de: "Lac Tu", "Rockwell", Georgia, serif;
+    --font-chu: "Quicksand", "Segoe UI", system-ui, -apple-system, sans-serif;
   }
 
   * { box-sizing: border-box; margin: 0; }
   html, body { background: transparent; }
-  /* mở riêng (không nằm trong khung nhúng) thì tự tô nền tối để xem được */
-  html.rieng, html.rieng body { background: var(--nen); }
-  /* trong khung nhúng: trang mẹ đã cho đủ chiều cao, không để nội dung tự cuộn
-     (trước đây lăn chuột qua quạt làm phần trên quạt trôi khuất) */
+  html.rieng, html.rieng body { background: var(--do); }
+  /* trong khung nhúng: trang mẹ cho đủ chiều cao, không để nội dung tự cuộn */
   html.nhung, html.nhung body { overflow: hidden; }
-  body { font-family: var(--font-chu); color: var(--kem); overflow-x: hidden; }
-  ::selection { background: rgba(243, 207, 122, .35); color: #fffbe9; }
+  body {
+    font-family: var(--font-chu); font-weight: 500;
+    color: var(--chu-sang);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: rgba(255, 218, 106, .45); color: var(--do-toi); }
 
   .quat {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 4px 16px 24px;
-    text-align: center;
+    max-width: 1360px; margin: 0 auto; padding: 6px clamp(4px, 1vw - 6px, 16px) 26px;
+    overflow: hidden;      /* phần hộp 3D chiếu ra ngoài (trống) không tạo thanh cuộn ngang */
   }
 
-  /* cả cây quạt là một nút bấm */
-  .quat-nut {
-    display: block; width: 100%;
-    padding: 0; border: 0; background: none;
+  /* ---------- sân khấu của cây quạt (phối cảnh 3D) ---------- */
+  .san {
+    position: relative;
+    height: var(--cao, 60vw);              /* JS đặt lại theo chiều rộng; không dùng vh */
+    perspective: 1500px;
+    perspective-origin: 50% 30%;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
   }
-  /* viền focus ôm theo hình quạt (không vẽ khung chữ nhật rộng cả khối) */
-  .quat-nut:focus { outline: none; }
-  .quat[data-state="open"] .quat-nut { cursor: default; }
-  .quat-nut svg { display: block; width: 100%; height: auto; overflow: visible; }
-  svg { transition: filter .4s ease; filter: drop-shadow(0 18px 26px rgba(0, 0, 0, .55)); }
-  .quat[data-state="closed"] .quat-nut:hover svg { filter: drop-shadow(0 18px 26px rgba(0, 0, 0, .55)) drop-shadow(0 0 22px rgba(243, 207, 122, .3)); }
-  .quat-nut:focus-visible svg { filter: drop-shadow(0 0 1.5px var(--vang-nhat)) drop-shadow(0 0 1.5px var(--vang-nhat)) drop-shadow(0 0 18px rgba(243, 207, 122, .55)); }
-
-  /* quạt gập: đung đưa nhẹ để mời bấm */
-  .lac { animation: lac 4.8s ease-in-out infinite; transform-box: view-box; }
-  .quat[data-state="open"] .lac, .quat.dang-chay .lac { animation: none; }
-  @keyframes lac {
-    0%, 100% { transform: rotate(-1.4deg); }
-    50%      { transform: rotate(1.4deg); }
+  .than {
+    position: absolute; inset: 0;
+    transform-origin: var(--goc-x, 50%) var(--goc-y, 85%);
+    transform: rotateX(var(--rx, 12deg)) rotateY(var(--ry, -9deg));
+    isolation: isolate;
   }
-  .tua { animation: tua 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 0; }
+  .than > svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  /* tua đung đưa một lần mỗi khi xòe / gập (không chạy liên tục: đỡ vẽ lại cả lớp SVG) */
+  .tua { transform-box: fill-box; transform-origin: 50% 0; }
+  .tua.lac { animation: tua 1.5s ease-out; }
   @keyframes tua {
-    0%, 100% { transform: rotate(4deg); }
-    50%      { transform: rotate(-4deg); }
+    0% { transform: rotate(0); } 18% { transform: rotate(10deg); } 42% { transform: rotate(-6deg); }
+    66% { transform: rotate(3deg); } 84% { transform: rotate(-1deg); } 100% { transform: rotate(0); }
   }
 
-  /* chữ trên quạt hiện dần từng vòng */
-  .dong { opacity: 0; transition: opacity .7s ease; }
-  .quat[data-state="open"] .dong.hien { opacity: 1; }
-  .chu-nan { transition: opacity .4s ease; }
-  .quat[data-state="open"] .chu-nan, .quat.dang-chay .chu-nan { opacity: 0; }
+  .goi-y { transition: opacity .35s ease; }
+  .quat[data-state="open"] .goi-y, .quat.dang-chay .goi-y { opacity: 0; }
 
-  /* phần chữ dưới quạt */
-  .nhan { margin-top: 6px; min-height: 88px; display: grid; place-items: center; }
-  .nhan-dong, .nhan-mo { grid-area: 1 / 1; transition: opacity .5s ease, transform .5s ease; }
-  .nhan-dong { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-  .quat[data-state="open"] .nhan-dong { opacity: 0; transform: translateY(-6px); pointer-events: none; }
-  .quat[data-state="closed"] .nhan-mo { opacity: 0; pointer-events: none; }
-  .kicker {
-    font-size: .72rem; font-weight: 600; letter-spacing: .42em; text-transform: uppercase;
-    color: var(--vang);
+  /* tiêu đề khi quạt còn gập (nằm sau quạt: giấy quét qua thì che nó) */
+  .bia {
+    position: absolute; left: 0; right: 0;
+    top: var(--bia-top, 30%);
+    text-align: center;
+    pointer-events: none;
+    transition: opacity .45s ease;
   }
-  .ten {
-    font-family: var(--font-tieu-de); font-weight: 800;
-    font-size: clamp(1.5rem, 3.4vw, 2.2rem); line-height: 1.25;
-    color: var(--vang-nhat);
-    text-shadow: 0 2px 8px rgba(0, 0, 0, .6);
-    padding-top: .15em; /* chừa chỗ cho dấu */
+  .bia-ten {
+    font-family: var(--font-tieu-de); font-weight: 400; text-transform: uppercase;
+    font-size: var(--bia-co, 48px); line-height: 1.12; letter-spacing: .02em;
+    color: var(--vang-tieu-de);
+    text-shadow: 0 2px 0 var(--do-dam), 0 6px 18px rgba(62, 7, 4, .45);
+    padding-top: .12em;
   }
-  .goi-y { font-size: .8rem; color: var(--kem); opacity: .75; }
-  .dong-btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 9px 16px; border-radius: 999px;
-    border: 1px solid rgba(243, 207, 122, .5);
-    background: rgba(26, 6, 6, .6);
-    color: var(--kem); font: 500 .8rem/1 var(--font-chu);
+  .bia-phu {
+    margin-top: .7em;
+    font-size: clamp(13px, calc(var(--bia-co, 48px) * .34), 17px); font-weight: 600; letter-spacing: .02em;
+    color: rgba(255, 244, 226, .86);
+  }
+  .quat[data-state="open"] .bia, .quat.dang-chay .bia { opacity: 0; }
+  .quat[data-state="open"] .san { cursor: default; }
+  .quat[data-state="open"] .lop-chu { cursor: auto; }
+
+  /* ---------- chữ trên mặt quạt ---------- */
+  .lop-chu { position: absolute; inset: 0; mix-blend-mode: multiply; pointer-events: none; color: var(--muc); }
+  .tieu-de {
+    position: absolute; left: 0; width: 100%;
+    font-family: var(--font-tieu-de); font-weight: 400; text-transform: uppercase;
+    text-align: center; line-height: 1.16; letter-spacing: .03em;
+    color: var(--do);
+    pointer-events: auto;
+  }
+  .tieu-de span { display: block; }
+  .tieu-de::after {        /* đường hoa văn nhỏ dưới tiêu đề */
+    content: ""; display: block;
+    width: 3.2em; height: .09em; min-height: 2px; margin: .2em auto 0;
+    background: linear-gradient(90deg, transparent, var(--do) 22%, var(--do) 78%, transparent);
+    opacity: .7;
+  }
+  .cot {
+    position: absolute;
+    pointer-events: auto;
+  }
+  .cot p {
+    text-align: justify;
+    font-weight: 600;
+    hyphens: none;
+    overflow-wrap: break-word;
+  }
+  .cot.noi-tiep p { text-align-last: justify; }   /* cột chưa hết đoạn: dòng cuối cũng dàn đều */
+  .dem { display: block; }               /* "bao cát": các float đỡ mép chữ theo hình rẻ quạt */
+  .dem-trai { float: left; clear: left; }
+  .dem-phai { float: right; clear: right; }
+  .moc { display: inline-block; width: 0; height: 1px; }
+
+  .lop-chu .tieu-de, .lop-chu .cot {
+    opacity: 0; visibility: hidden;
+    transition: opacity .18s ease, visibility 0s linear .18s;
+  }
+  .quat.hien-chu .lop-chu .tieu-de, .quat.hien-chu .lop-chu .cot {
+    opacity: 1; visibility: visible;
+    transition: opacity .7s ease var(--tre, 0s), visibility 0s linear 0s;
+  }
+
+  /* ---------- chế độ màn hẹp: chữ nằm dưới quạt ---------- */
+  .duoi { display: none; }
+  .quat[data-che-do="duoi"].hien-chu .duoi { display: block; animation: hien-len .6s ease both; }
+  @keyframes hien-len { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .duoi .lop-chu {
+    position: static; mix-blend-mode: normal; pointer-events: auto;
+    max-width: 640px; margin: 0 auto; padding: 6px 6px 2px;
+    color: var(--chu-sang);
+  }
+  .duoi .tieu-de {
+    position: static; width: auto; transform: none !important;
+    font-size: clamp(28px, 8.4vw, 44px) !important;
+    color: var(--vang-tieu-de);
+    text-shadow: 0 2px 0 var(--do-dam);
+    margin-bottom: 14px; padding-top: .12em;
+  }
+  .duoi .tieu-de::after { background: linear-gradient(90deg, transparent, var(--vang-tieu-de) 22%, var(--vang-tieu-de) 78%, transparent); }
+  .duoi .cot { position: static; width: auto !important; height: auto !important; transform: none !important; }
+  .duoi .cot p {
+    font-size: 16.5px !important; line-height: 1.72 !important; font-weight: 500;
+    margin-bottom: .85em;
+    color: var(--chu-sang);
+  }
+  .duoi .dem, .duoi .moc { display: none; }
+
+  /* ---------- nút ---------- */
+  .dieu-khien {
+    display: flex; justify-content: center; align-items: center; gap: 10px;
+    margin-top: 6px; min-height: 46px;
+  }
+  .nut-quat {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 11px 20px 11px 16px; border-radius: 999px;
+    border: 1px solid rgba(255, 218, 106, .7);
+    background: var(--do-dam);
+    color: var(--chu-sang);
+    font: 700 15px/1 var(--font-chu); letter-spacing: .01em;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(62, 7, 4, .35), inset 0 1px 0 rgba(255, 218, 106, .25);
+    transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
+  }
+  .nut-quat svg { width: 22px; height: 22px; flex: none; }
+  .nut-quat:hover { background: #82110a; border-color: var(--vang-tieu-de); }
+  .nut-quat:active { transform: translateY(1px); }
+  .quat[data-state="closed"] .nut-quat { animation: moi 2.8s ease-in-out infinite; }
+  @keyframes moi {
+    0%, 100% { box-shadow: 0 6px 18px rgba(62, 7, 4, .35), 0 0 0 0 rgba(255, 218, 106, .0), inset 0 1px 0 rgba(255, 218, 106, .25); }
+    50%      { box-shadow: 0 6px 18px rgba(62, 7, 4, .35), 0 0 0 6px rgba(255, 218, 106, .16), inset 0 1px 0 rgba(255, 218, 106, .25); }
+  }
+  .nut-am {
+    display: inline-grid; place-items: center;
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 1px solid rgba(255, 218, 106, .45);
+    background: rgba(110, 14, 8, .55);
+    color: var(--vang-tieu-de);
     cursor: pointer;
   }
-  .dong-btn:hover { border-color: var(--vang); }
-  .dong-btn:focus-visible { outline: 2px solid var(--vang-nhat); outline-offset: 4px; }
+  .nut-am svg { width: 20px; height: 20px; }
+  .nut-am .tat { display: none; }
+  .nut-am[aria-pressed="false"] .bat { display: none; }
+  .nut-am[aria-pressed="false"] .tat { display: inline; }
+  .nut-am[aria-pressed="false"] { color: rgba(255, 244, 226, .6); }
+  .nut-quat:focus-visible, .nut-am:focus-visible { outline: 2px solid var(--vang-tieu-de); outline-offset: 3px; }
+  .an { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
-  /* đoạn văn: luôn có cho trình đọc màn hình; màn hẹp thì hiện thành khung chữ */
-  .doan {
-    max-width: 720px; margin: 22px auto 0; padding: 26px clamp(18px, 4vw, 34px);
-    border-radius: 18px;
-    border: 1px solid rgba(243, 207, 122, .22);
-    background: rgba(20, 6, 5, .72);
-    font-size: clamp(1rem, 1.6vw, 1.1rem); line-height: 1.85;
-    color: rgba(246, 233, 207, .88);
-    text-align: left; text-wrap: pretty;
-    opacity: 0; transform: translateY(14px);
-    transition: opacity .9s ease .2s, transform .9s ease .2s;
-  }
-  .quat[data-mode="du-phong"] .doan { display: none; }
-  .quat[data-mode="du-phong"][data-state="open"] .doan { display: block; }
-  .quat[data-mode="du-phong"][data-state="open"].hien-doan .doan { opacity: 1; transform: none; }
-  /* chế độ chữ trên quạt: đoạn văn ẩn khỏi mắt nhưng vẫn đọc được bằng trình đọc màn hình */
-  .quat[data-mode="tren-quat"] .doan {
-    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
-  }
+  /* ?mo=1 (vẽ sẵn trạng thái mở): không chạy hiệu ứng chuyển */
+  .quat.tuc-thi *, .quat.tuc-thi *::after { transition: none !important; animation-duration: 0s !important; }
 
   @media (prefers-reduced-motion: reduce) {
-    .lac, .tua { animation: none !important; }
-    .dong, .doan, .nhan-dong, .nhan-mo { transition: none !important; }
+    .tua, .quat[data-state="closed"] .nut-quat { animation: none !important; }
+    .bia, .lop-chu .tieu-de, .lop-chu .cot { transition: none !important; }
+    .quat[data-che-do="duoi"].hien-chu .duoi { animation: none; }
   }
 </style>
 </head>
 <body>
-<section class="quat" data-state="closed" data-mode="tren-quat" aria-label="Cây quạt: Cải lương đất Bắc">
-  <button class="quat-nut" type="button" aria-expanded="false" aria-controls="doan" aria-label="Mở quạt: Cải lương đất Bắc">
-    <svg id="ve" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"></svg>
-  </button>
-
-  <div class="nhan">
-    <div class="nhan-dong">
-      <p class="kicker">Chạm để mở</p>
-      <p class="ten">Cải lương đất Bắc</p>
-      <p class="goi-y">Xòe quạt để đọc</p>
+<main class="quat" data-state="closed" data-che-do="tren-quat">
+  <div class="san">
+    <div class="bia" aria-hidden="true">
+      <p class="bia-ten">Cải lương<br>đất Bắc</p>
+      <p class="bia-phu">Xòe quạt để đọc lời mở đầu</p>
     </div>
-    <div class="nhan-mo">
-      <button class="dong-btn" type="button">Gập quạt</button>
+    <div class="than">
+      <svg id="lop-sau" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"></svg>
+      <div class="lop-chu" id="noi-dung">
+        <h2 class="tieu-de" style="--tre:0s"><span>Cải lương</span> <span>đất Bắc</span></h2>
+        <div class="cot" style="--tre:.12s"><p>Cải lương đất Bắc là hành trình giao thoa và tiếp biến văn hóa của một loại hình nghệ thuật sân khấu đặc sắc trong đời sống người Việt. Từ cội nguồn đờn ca tài tử Nam Bộ, cải lương vượt ra khỏi không gian miền sông nước, bén rễ trên đất Bắc và dần hình thành một diện mạo nghệ thuật riêng qua sự kết hợp giữa âm hưởng phương Nam với tinh thần văn hóa, thẩm mỹ Bắc Bộ.</p></div>
+        <div class="cot" style="--tre:.26s"><p>Không chỉ mang dấu ấn trong âm nhạc, lời ca, diễn xuất và nghệ thuật dàn dựng, cải lương đất Bắc còn phản ánh những biến chuyển của lịch sử, xã hội và tâm thức dân tộc qua từng thời kỳ.</p></div>
+        <div class="cot" style="--tre:.4s"><p>Trải qua nhiều thăng trầm, loại hình nghệ thuật này vẫn được gìn giữ bởi những nghệ sĩ, nghệ nhân và những người gắn bó với sân khấu. Đứng trước những thay đổi của đời sống đương đại, cải lương đất Bắc đang tiếp tục tìm kiếm phương thức bảo tồn, đổi mới và kết nối với công chúng, để những giá trị truyền thống không chỉ được lưu giữ mà còn có cơ hội tiếp tục phát triển trong tương lai.</p></div>
+      </div>
+      <svg id="lop-truoc" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"></svg>
     </div>
   </div>
 
-  <p class="doan" id="doan">Cải lương đất Bắc là hành trình giao thoa và tiếp biến văn hóa của một loại hình nghệ thuật sân khấu đặc sắc trong đời sống người Việt. Từ cội nguồn đờn ca tài tử Nam Bộ, cải lương vượt ra khỏi không gian miền sông nước, bén rễ trên đất Bắc và dần hình thành một diện mạo nghệ thuật riêng qua sự kết hợp giữa âm hưởng phương Nam với tinh thần văn hóa, thẩm mỹ Bắc Bộ. Không chỉ mang dấu ấn trong âm nhạc, lời ca, diễn xuất và nghệ thuật dàn dựng, cải lương đất Bắc còn phản ánh những biến chuyển của lịch sử, xã hội và tâm thức dân tộc qua từng thời kỳ. Trải qua nhiều thăng trầm, loại hình nghệ thuật này vẫn được gìn giữ bởi những nghệ sĩ, nghệ nhân và những người gắn bó với sân khấu. Đứng trước những thay đổi của đời sống đương đại, cải lương đất Bắc đang tiếp tục tìm kiếm phương thức bảo tồn, đổi mới và kết nối với công chúng, để những giá trị truyền thống không chỉ được lưu giữ mà còn có cơ hội tiếp tục phát triển trong tương lai.</p>
-</section>
+  <div class="dieu-khien">
+    <button class="nut-quat" id="nut-quat" type="button" aria-expanded="false" aria-controls="noi-dung"
+            aria-label="Chạm để mở quạt: Cải lương đất Bắc">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M12 20 L3.5 9.5 A11 11 0 0 1 20.5 9.5 Z" fill="currentColor" opacity=".9"/>
+        <path d="M12 20 L6.6 7.2 M12 20 L12 6 M12 20 L17.4 7.2" stroke="#6e0e08" stroke-width="1.1" fill="none"/>
+        <circle cx="12" cy="20" r="1.6" fill="#ffda6a"/>
+      </svg>
+      <span class="nhan-nut">Chạm để mở</span>
+    </button>
+    <button class="nut-am" id="nut-am" type="button" aria-pressed="true" title="Âm thanh xòe quạt">
+      <svg class="bat" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>
+      <svg class="tat" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <span class="an">Âm thanh xòe quạt</span>
+    </button>
+  </div>
+
+  <div class="duoi"></div>
+</main>
 
 <script>
 (() => {
+  'use strict';
   const NS = 'http://www.w3.org/2000/svg';
+  const thamSo = new URLSearchParams(location.search);
   const quat = document.querySelector('.quat');
-  const nut = quat.querySelector('.quat-nut');
-  const svg = document.getElementById('ve');
-  const doan = document.getElementById('doan');
-  const VAN_BAN = doan.textContent.trim();
-  const TIEU_DE = 'CẢI LƯƠNG ĐẤT BẮC';
-  const DONG_NGAN = 'Hành trình giao thoa và tiếp biến văn hóa';   // dòng ngắn trên quạt khi dùng dự phòng
+  const san = quat.querySelector('.san');
+  const than = quat.querySelector('.than');
+  const svgSau = document.getElementById('lop-sau');
+  const svgTruoc = document.getElementById('lop-truoc');
+  const lopChu = document.getElementById('noi-dung');
+  const tieuDe = lopChu.querySelector('.tieu-de');
+  const cots = Array.from(lopChu.querySelectorAll('.cot'));        // trái, giữa, phải
+  const duoi = quat.querySelector('.duoi');
+  const nut = document.getElementById('nut-quat');
+  const nhanNut = nut.querySelector('.nhan-nut');
+  const nutAm = document.getElementById('nut-am');
   const giamChuyenDong = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // ----- thông số quạt -----
-  const SO_NEP = 16;            // số nếp giấy
-  const GOC_XOE = 150;          // tổng góc khi xòe (độ)
-  const NUA = GOC_XOE / 2;
-  const THETA = GOC_XOE / SO_NEP;
-  const GOC_GAP = -8;           // góc nghiêng khi gập
-  const R_MAX = 500;            // bán kính lớn nhất (px)
-  const GOC_CHU = 60;           // chữ chạy trong khoảng ±60° để còn dễ đọc
-  const CO_CHU = [15, 14.5, 14]; // thử cỡ chữ từ lớn xuống; nhỏ hơn 14px thì dùng dự phòng
+  // ---------- thông số cây quạt ----------
+  const A = 70;                 // nửa góc xòe (độ): mở từ -A tới +A, đo theo chiều kim đồng hồ từ phương thẳng đứng
+  const N = 18;                 // số khoảng giữa các nan (nan 0 = nan cái trái, nan N = nan cái phải)
+  const G = (2 * A) / N;        // khoảng mở của mỗi nếp khi xòe hết
+  const C = 0.3;                // khoảng gập: các nếp hơi lệch nhau để thấy mép giấy gấp
+  const R_MAX = 600;            // bán kính lớn nhất (px)
+  const R_DUOI = 340;           // bán kính lớn nhất khi chữ nằm dưới quạt
+  const R_GIAY = 0.32;          // mép trong của giấy (tỉ lệ bán kính)
+  const CO_NHO_NHAT = 14;       // chữ trên quạt nhỏ hơn mức này thì đưa chữ xuống dưới
+  const CO_LON_NHAT = 18;
 
-  let hinh = null;              // kích thước hiện tại
-  let goc = [];                 // góc hiện tại của từng phần xoay
-  let hoatAnh = 0;
-  let daMo = false;
-
-  const rad = (d) => d * Math.PI / 180;
-  const diem = (cx, cy, r, a) => [cx + r * Math.sin(rad(a)), cy - r * Math.cos(rad(a))];
-  const f = (n) => n.toFixed(2);
+  const rad = (d) => (d * Math.PI) / 180;
+  const f = (n) => (Math.round(n * 100) / 100).toString();
+  const P = (r, a) => [r * Math.sin(rad(a)), -r * Math.cos(rad(a))];   // toạ độ quanh đinh chốt (gốc 0,0)
+  const Ps = (r, a) => P(r, a).map(f).join(' ');
   function el(tag, attrs, parent) {
     const e = document.createElementNS(NS, tag);
     for (const k in attrs) e.setAttribute(k, attrs[k]);
@@ -205,317 +312,662 @@
     return e;
   }
 
-  // ----- đo chữ bằng canvas (cùng font với SVG) -----
-  const ctx = document.createElement('canvas').getContext('2d');
-  function doRong(text, co, font) {
-    ctx.font = `500 ${co}px ${font || '"Be Vietnam Pro", system-ui, sans-serif'}`;
-    return ctx.measureText(text).width;
+  // ---------- mô hình xòe: nan cái phải kéo từng nếp ----------
+  // X đi từ 0 tới N+1; nan i bắt đầu chuyển động khi X vượt N-i (nếp ngoài cùng bung trước).
+  const S = (x) => (x <= 0 ? 0 : x < 2 ? (x * x) / 4 : x - 1);
+  function gocNan(p) {
+    const X = p * (N + 1);
+    const g = new Array(N + 1);
+    g[0] = -A;
+    for (let i = 1; i <= N; i++) g[i] = -A + C * i + (G - C) * S(X - (N - i));
+    return g;
   }
 
-  // xếp chữ lên các vòng cung, vòng ngoài trước; trả về null nếu không đủ chỗ
-  function xepChu(R, r1) {
-    const tu = VAN_BAN.split(/\s+/);
-    for (const co of CO_CHU) {
-      const gian = Math.round(co * 1.5);
-      const rDau = R - 34 - gian * 1.45;       // vòng đầu của đoạn văn (dưới dòng tiêu đề)
-      const rCuoi = r1 + 16;
-      const dong = [];
-      let i = 0;
-      for (let r = rDau; r >= rCuoi && i < tu.length; r -= gian) {
-        const dai = r * rad(GOC_CHU * 2) * 0.95;
-        let line = tu[i];
-        i++;
-        while (i < tu.length && doRong(line + ' ' + tu[i], co) <= dai) { line += ' ' + tu[i]; i++; }
-        if (doRong(line, co) > dai) break;      // một từ không vừa: bỏ
-        dong.push({ r, text: line });
-      }
-      if (i >= tu.length) return { co, dong };
-    }
-    return null;
-  }
+  // ---------- trạng thái ----------
+  let hinh = null;              // kích thước + các phần tử SVG
+  let p = 0;                    // độ xòe hiện tại 0..1
+  let daMo = false;
+  let hoatAnh = 0, hetGio = 0;
 
-  // ----- vẽ -----
+  // ================= VẼ =================
   function ve() {
-    const W = Math.max(280, Math.round(quat.clientWidth - 32));
+    const W = Math.round(san.clientWidth);
+    if (!W) return;
     if (hinh && hinh.W === W) return;
-    cancelAnimationFrame(hoatAnh);
-    quat.classList.remove('dang-chay');
-    const R = Math.min(R_MAX, (W - 24) / (2 * Math.sin(rad(NUA))));
-    const cx = W / 2;
-    const cy = 22 + R;
-    const H = Math.round(cy + 84);               // chừa chỗ cho tua đỏ dưới đinh chốt
-    const r1 = R * 0.42;                       // mép trong của giấy
-    hinh = { W, H, R, cx, cy, r1 };
-
-    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    svg.setAttribute('width', W);
-    svg.setAttribute('height', H);
-    svg.innerHTML = '';
-
-    const defs = el('defs', {}, svg);
-    defs.innerHTML = `
-      <linearGradient id="gSang" x1="0" y1="1" x2="0" y2="0">
-        <stop offset="0" stop-color="#e2b955"/><stop offset=".6" stop-color="#f5d888"/><stop offset="1" stop-color="#fbe8a6"/>
-      </linearGradient>
-      <linearGradient id="gToi" x1="0" y1="1" x2="0" y2="0">
-        <stop offset="0" stop-color="#c08a2a"/><stop offset=".6" stop-color="#d9ab48"/><stop offset="1" stop-color="#e8c066"/>
-      </linearGradient>
-      <linearGradient id="gNan" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#4a050b"/><stop offset=".45" stop-color="#c22a34"/><stop offset="1" stop-color="#5c0710"/>
-      </linearGradient>
-      <linearGradient id="gSonMai" x1="0" y1="1" x2="0" y2="0">
-        <stop offset="0" stop-color="#1e0204"/><stop offset=".55" stop-color="#4a050b"/><stop offset="1" stop-color="#6d0912"/>
-      </linearGradient>
-      <radialGradient id="gDinh" cx="38%" cy="32%" r="70%">
-        <stop offset="0" stop-color="#fff3cf"/><stop offset=".5" stop-color="#f3cf7a"/><stop offset="1" stop-color="#8a5a1a"/>
-      </radialGradient>
-      <linearGradient id="gBong" gradientUnits="userSpaceOnUse" x1="${-W}" y1="0" x2="${-W * 0.6}" y2="0">
-        <stop offset="0" stop-color="#fff" stop-opacity="0"/>
-        <stop offset=".5" stop-color="#fff" stop-opacity=".38"/>
-        <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-      </linearGradient>`;
-
-    const lac = el('g', { class: 'lac', style: `transform-origin:${f(cx)}px ${f(cy)}px` }, svg);
-    const xoay = [];   // các phần xoay quanh đinh chốt: {node, dich}
-
-    // nan tre (đỏ sơn mài) cho từng nếp — vẽ trước để giấy che phần trên
-    const lopNan = el('g', {}, lac);
-    // giấy vàng
-    const lopGiay = el('g', {}, lac);
-    for (let i = 0; i < SO_NEP; i++) {
-      const dich = -NUA + THETA * (i + 0.5);
-      const gNan = el('g', {}, lopNan);
-      const [ax, ay] = diem(cx, cy, 14, 0);
-      const rTop = r1 + 8;
-      el('path', {
-        d: `M${f(cx - 1.6)} ${f(ay)} L${f(cx - 3.2)} ${f(cy - rTop)} L${f(cx + 3.2)} ${f(cy - rTop)} L${f(cx + 1.6)} ${f(ay)} Z`,
-        fill: 'url(#gNan)', stroke: '#2a0306', 'stroke-width': '.6'
-      }, gNan);
-      xoay.push({ node: gNan, dich });
-
-      const gGiay = el('g', {}, lopGiay);
-      const h = THETA / 2;
-      const p = (r, a) => diem(cx, cy, r, a).map(f).join(' ');
-      el('path', { d: `M${p(r1, -h)} L${p(R, -h)} L${p(R, 0)} L${p(r1, 0)} Z`, fill: 'url(#gSang)' }, gGiay);
-      el('path', { d: `M${p(r1, 0)} L${p(R, 0)} L${p(R, h)} L${p(r1, h)} Z`, fill: 'url(#gToi)' }, gGiay);
-      el('path', { d: `M${p(r1, -h)} L${p(R, -h)} L${p(R, 0)} L${p(R, h)} L${p(r1, h)}`, fill: 'none', stroke: 'rgba(122,78,20,.45)', 'stroke-width': '.8', 'stroke-linejoin': 'round' }, gGiay);
-      xoay.push({ node: gGiay, dich });
-    }
-
-    // vệt sáng lướt qua mặt quạt sau khi xòe
-    const p2 = (r, a) => diem(cx, cy, r, a).map(f).join(' ');
-    const bong = el('path', {
-      d: `M${p2(r1, -NUA)} L${p2(R, -NUA)} A${f(R)} ${f(R)} 0 0 1 ${p2(R, NUA)} L${p2(r1, NUA)} A${f(r1)} ${f(r1)} 0 0 0 ${p2(r1, -NUA)} Z`,
-      fill: 'url(#gBong)', opacity: '0', 'pointer-events': 'none'
-    }, lac);
-
-    // chữ trên quạt (không xoay; hiện sau khi xòe xong)
-    const xep = xepChu(R, r1);
-    quat.dataset.mode = xep ? 'tren-quat' : 'du-phong';
-    const dongs = [];
-    if (xep) {
-      // lớp giấy sáng mờ sau vùng chữ: làm dịu vân nếp sáng/tối để chữ dễ đọc
-      el('filter', { id: 'mo', x: '-10%', y: '-10%', width: '120%', height: '120%' }, defs)
-        .appendChild(el('feGaussianBlur', { stdDeviation: '10' }));
-      const rNgoai = R - 18, rTrong = r1 + 4, phi = GOC_CHU + 9;
-      const lot = el('path', {
-        class: 'dong',
-        d: `M${p2(rTrong, -phi)} L${p2(rNgoai, -phi)} A${f(rNgoai)} ${f(rNgoai)} 0 0 1 ${p2(rNgoai, phi)} L${p2(rTrong, phi)} A${f(rTrong)} ${f(rTrong)} 0 0 0 ${p2(rTrong, -phi)} Z`,
-        fill: 'rgba(255, 246, 218, .5)', filter: 'url(#mo)', 'pointer-events': 'none'
-      }, lac);
-      dongs.push(lot);
-    }
-    const lopChu = el('g', { 'font-family': '"Be Vietnam Pro", system-ui, sans-serif' }, lac);
-    const vong = (r, phi) => {
-      const [x1, y1] = diem(cx, cy, r, -phi);
-      const [x2, y2] = diem(cx, cy, r, phi);
-      return `M${f(x1)} ${f(y1)} A${f(r)} ${f(r)} 0 0 1 ${f(x2)} ${f(y2)}`;
-    };
-    const themDong = (r, text, attrs, phi) => {
-      const id = 'v' + dongs.length;
-      el('path', { id, d: vong(r, phi || GOC_CHU + 6), fill: 'none' }, defs);
-      const t = el('text', Object.assign({ class: 'dong', 'text-anchor': 'middle' }, attrs), lopChu);
-      const tp = el('textPath', { href: '#' + id, startOffset: '50%' }, t);
-      tp.textContent = text;
-      dongs.push(t);
-    };
-    const coTieuDe = xep ? xep.co * 1.45 : Math.max(13, Math.min(21, R * 0.075));
-    themDong(R - 34, TIEU_DE, {
-      'font-family': '"Playfair Display", "Times New Roman", serif', 'font-weight': '800', 'font-size': f(coTieuDe),
-      'letter-spacing': f(coTieuDe * 0.18), fill: '#8f0d18'
-    });
-    if (xep) {
-      // viền sáng mờ quanh chữ để đọc rõ trên cả nếp sáng lẫn nếp tối
-      const vien = { stroke: 'rgba(255,244,210,.45)', 'stroke-width': '1.6', 'stroke-linejoin': 'round', 'paint-order': 'stroke' };
-      for (const d of xep.dong) themDong(d.r, d.text, Object.assign({ 'font-size': f(xep.co), 'font-weight': '500', fill: '#4f080d' }, vien));
-    } else {
-      // dòng ngắn: cỡ chữ vừa đủ nằm trong khoảng ±55° của vòng cung
-      const rNgan = R - 34 - coTieuDe * 1.9;
-      const coNgan = Math.max(10, Math.min(15, (rNgan * rad(110) * 0.9) / doRong(DONG_NGAN, 1)));
-      themDong(rNgan, DONG_NGAN, { 'font-size': f(coNgan), 'font-weight': '500', 'font-style': 'italic', fill: '#4f080d' });
-    }
-    hinh.dongs = dongs;
-
-    // hai nan cái sơn mài: khi gập thì to bản, che cả xấp nếp (giống bìa sách);
-    // khi xòe thì thu lại thành thanh nan mảnh ở hai mép quạt
-    // khi xòe, mép ngoài của nan cái trùng mép giấy (không để giấy thò ra ngoài nan)
-    const nanSau = el('g', {}, lac);
-    const nSau = veNanCai(nanSau, false);
-    xoay.push(Object.assign({ node: nanSau, dich: -NUA + nSau.hXoe }, nSau));
-    const nanTruoc = el('g', {}, lac);
-    const nTruoc = veNanCai(nanTruoc, true);
-    xoay.push(Object.assign({ node: nanTruoc, dich: NUA - nTruoc.hXoe }, nTruoc));
-
-    // đinh chốt + tua đỏ
-    const tua = el('g', { class: 'tua' }, lac);
-    el('path', { d: `M${f(cx)} ${f(cy)} C ${f(cx + 6)} ${f(cy + 16)}, ${f(cx - 4)} ${f(cy + 24)}, ${f(cx + 2)} ${f(cy + 34)}`, fill: 'none', stroke: '#c22a34', 'stroke-width': '2.4' }, tua);
-    el('circle', { cx: f(cx + 2), cy: f(cy + 36), r: '4.5', fill: 'url(#gDinh)' }, tua);
-    el('path', { d: `M${f(cx - 4)} ${f(cy + 39)} L${f(cx + 8)} ${f(cy + 39)} L${f(cx + 12)} ${f(cy + 74)} L${f(cx - 8)} ${f(cy + 74)} Z`, fill: '#b3161f' }, tua);
-    el('path', { d: `M${f(cx - 5)} ${f(cy + 46)} L${f(cx + 9)} ${f(cy + 46)}`, stroke: '#f3cf7a', 'stroke-width': '2.6' }, tua);
-    el('circle', { cx: f(cx), cy: f(cy), r: '11', fill: 'url(#gDinh)', stroke: '#6a400f', 'stroke-width': '1.2' }, lac);
-    el('circle', { cx: f(cx), cy: f(cy), r: '4', fill: '#8a5a1a' }, lac);
-
-    hinh.xoay = xoay;
-    hinh.bong = bong;
-    // đặt góc theo trạng thái hiện tại (không hoạt ảnh)
-    goc = xoay.map((x) => (daMo ? x.dich : GOC_GAP));
-    datGoc();
-    dongs.forEach((d) => d.classList.toggle('hien', daMo));
+    const R = Math.max(120, Math.min(R_MAX, (W - 26) / 2.02));   // nửa bề ngang quạt xòe ≈ 1.0R (kể cả nan cái)
+    dungHinh(W, R);
+    xepChu();
+    // chữ nằm dưới quạt: quạt chỉ để trang trí, không cần to quá khối chữ
+    if (quat.dataset.cheDo === 'duoi' && R > R_DUOI) { dungHinh(W, R_DUOI); viTriTieuDe(); }
     guiChieuCao();
-
-    function veNanCai(g, truoc) {
-      const h = (THETA / 2) * 1.12;
-      const rDuoi = 10;
-      const p = (r, a) => diem(cx, cy, r, a).map(f).join(' ');
-      const duongThan = (hh) => `M${p(rDuoi, -Math.min(hh, h) * 0.5)} L${p(R + 2, -hh)} Q${p(R + 10, 0)} ${p(R + 2, hh)} L${p(rDuoi, Math.min(hh, h) * 0.5)} Z`;
-      const than = el('path', {
-        d: duongThan(h),
-        fill: 'url(#gSonMai)', stroke: '#f3cf7a', 'stroke-width': '1.4', 'stroke-linejoin': 'round'
-      }, g);
-      const ketQua = { than, veThan: duongThan, hGap: h, hXoe: (THETA / 2) * 0.17 };
-      if (!truoc) return ketQua;
-      // viền khảm vàng + hoa văn (chỉ hiện khi gập)
-      el('path', {
-        class: 'chu-nan',
-        d: `M${p(R * 0.2, -h * 0.55)} L${p(R - 8, -h * 0.82)} Q${p(R, 0)} ${p(R - 8, h * 0.82)} L${p(R * 0.2, h * 0.55)}`,
-        fill: 'none', stroke: 'rgba(243,207,122,.5)', 'stroke-width': '.8'
-      }, g);
-      const [mx, my] = diem(cx, cy, R * 0.93, 0);
-      el('circle', { class: 'chu-nan', cx: f(mx), cy: f(my), r: f(Math.max(3, R * 0.012)), fill: '#f3cf7a' }, g);
-      // chữ dọc trên nan khi gập (chỉ khi quạt đủ lớn)
-      if (R >= 300) {
-        const [tx, ty] = diem(cx, cy, R * 0.6, 0);
-        const co = Math.min(17, 2 * R * 0.4 * Math.sin(rad(h)) * 0.55);
-        const t = el('text', {
-          class: 'chu-nan', x: f(tx), y: f(ty), 'text-anchor': 'middle', 'dominant-baseline': 'central',
-          transform: `rotate(-90 ${f(tx)} ${f(ty)})`,
-          'font-family': '"Playfair Display", "Times New Roman", serif', 'font-weight': '700', 'font-size': f(co),
-          'letter-spacing': f(co * 0.28), fill: '#f3cf7a'
-        }, g);
-        t.textContent = TIEU_DE;
-      }
-      return ketQua;
-    }
   }
 
-  function datGoc() {
-    const { xoay, cx, cy } = hinh;
-    xoay.forEach((x, i) => {
-      x.node.setAttribute('transform', `rotate(${f(goc[i])} ${f(cx)} ${f(cy)})`);
-      if (x.veThan) {
-        // nan cái thu hẹp dần theo độ xòe
-        const k = Math.min(1, Math.max(0, (goc[i] - GOC_GAP) / (x.dich - GOC_GAP)));
-        x.than.setAttribute('d', x.veThan(x.hGap + (x.hXoe - x.hGap) * k));
+  function dungHinh(W, R) {
+    const cx = W / 2;
+    const cy = Math.round(R * 1.075 + 8);
+    const H = Math.round(cy + R * 0.17 + 6);
+    const r1 = R * R_GIAY;
+    hinh = { W, H, R, cx, cy, r1 };
+    san.style.setProperty('--cao', H + 'px');
+    san.style.setProperty('--goc-y', cy + 'px');
+
+    for (const svg of [svgSau, svgTruoc]) {
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      svg.innerHTML = '';
+    }
+    veSau();
+    veTruoc();
+    datTienDo(p);
+  }
+
+  function veSau() {
+    const { R, cx, cy, r1 } = hinh;
+    const defs = el('defs', {}, svgSau);
+    // giấy: gradient tròn quanh đinh chốt → xoay theo nan mà không lệch; có viền đỏ + chỉ vàng
+    const k = (r) => f(r / R);
+    const mauGiay = (id, trong, ngoai, vien, vienNgoai) => `
+      <radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="${f(R)}">
+        <stop offset="${k(r1)}" stop-color="${vien}"/>
+        <stop offset="${k(r1 + R * 0.03)}" stop-color="${vien}"/>
+        <stop offset="${k(r1 + R * 0.0302)}" stop-color="#e8b84a"/>
+        <stop offset="${k(r1 + R * 0.037)}" stop-color="#e8b84a"/>
+        <stop offset="${k(r1 + R * 0.0372)}" stop-color="${trong}"/>
+        <stop offset=".946" stop-color="${ngoai}"/>
+        <stop offset=".9462" stop-color="#e8b84a"/>
+        <stop offset=".953" stop-color="#e8b84a"/>
+        <stop offset=".9532" stop-color="${vien}"/>
+        <stop offset=".991" stop-color="${vienNgoai}"/>
+        <stop offset=".9915" stop-color="#d9a336"/>
+        <stop offset="1" stop-color="#c58f24"/>
+      </radialGradient>`;
+    defs.innerHTML = `
+      ${mauGiay('gGiay', '#ebcd8a', '#f8e9c0', '#7e1009', '#650c07')}
+      <linearGradient id="gNanCai" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#5a0b06"/><stop offset=".35" stop-color="#a3180c"/><stop offset=".6" stop-color="#8a1209"/><stop offset="1" stop-color="#4e0905"/>
+      </linearGradient>
+      <linearGradient id="gTre" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#9c6a2a"/><stop offset=".4" stop-color="#e6bd6c"/><stop offset="1" stop-color="#a87632"/>
+      </linearGradient>
+      <linearGradient id="gBong" gradientUnits="userSpaceOnUse" x1="${f(-R)}" y1="${f(-R)}" x2="${f(R * 0.7)}" y2="${f(-R * 0.1)}">
+        <stop offset="0" stop-color="#fff8e4" stop-opacity=".38"/>
+        <stop offset=".45" stop-color="#fff8e4" stop-opacity=".0"/>
+        <stop offset="1" stop-color="#5a2a06" stop-opacity=".12"/>
+      </linearGradient>
+      <filter id="mo" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${f(R * 0.022)}"/></filter>`;
+    const goc = el('g', { transform: `translate(${f(cx)} ${f(cy)})` }, svgSau);
+    // gợi ý: cung chấm vàng chỉ đường quạt sẽ quét từ trái sang phải (ẩn khi mở)
+    const goiY = el('g', { class: 'goi-y' }, goc);
+    const rc = R * 1.075, c0 = -A + 14, c1 = A - 8;
+    el('path', {
+      d: `M${Ps(rc, c0)} A${f(rc)} ${f(rc)} 0 0 1 ${Ps(rc, c1)}`,
+      fill: 'none', stroke: '#ffda6a', 'stroke-width': f(Math.max(1.5, R * 0.005)), 'stroke-linecap': 'round',
+      'stroke-dasharray': `0.1 ${f(R * 0.035)}`, opacity: '.7',
+    }, goiY);
+    const [ex, ey] = P(rc, c1);
+    const tx = Math.cos(rad(c1)), ty = Math.sin(rad(c1)), nx = -ty, ny = tx, q = R * 0.028;
+    el('path', {
+      d: `M${f(ex + tx * q * 0.9)} ${f(ey + ty * q * 0.9)} L${f(ex - tx * q * 0.5 + nx * q * 0.6)} ${f(ey - ty * q * 0.5 + ny * q * 0.6)} L${f(ex - tx * q * 0.5 - nx * q * 0.6)} ${f(ey - ty * q * 0.5 - ny * q * 0.6)} Z`,
+      fill: '#ffda6a', opacity: '.85',
+    }, goiY);
+    // bóng đổ mềm phía sau
+    const bong = el('path', { fill: '#3e0704', opacity: '.42', filter: 'url(#mo)', transform: `translate(${f(R * 0.035)} ${f(R * 0.05)})` }, goc);
+    // nan cái trái (phía sau giấy)
+    const nanSau = el('g', {}, goc);
+    veNanCai(nanSau, false);
+    // nan tre ở giữa: chỉ lộ phần dưới giấy
+    const nanTre = [];
+    for (let i = 1; i < N; i++) {
+      const g = el('g', {}, goc);
+      const w0 = R * 0.016, w1 = R * 0.021, y0 = R * 0.045, y1 = -(r1 + R * 0.05);
+      const than = `M${f(-w0 / 2)} ${f(y0)} L${f(-w1 / 2)} ${f(y1)} L${f(w1 / 2)} ${f(y1)} L${f(w0 / 2)} ${f(y0)} Z`;
+      el('path', { d: than, fill: '#5a2e0a', transform: `translate(${f(R * 0.005)} ${f(R * 0.003)})` }, g);
+      el('path', { d: than, fill: 'url(#gTre)', stroke: '#6a3a10', 'stroke-width': f(Math.max(0.5, R * 0.0012)) }, g);
+      nanTre.push(g);
+    }
+    // giấy: mặt sáng + mặt tối (mỗi loại gộp thành một path), nếp gấp, ánh sáng
+    const giay = el('path', { fill: 'url(#gGiay)' }, goc);
+    // bóng nếp gấp: mỗi mặt nếp chia 4 dải theo góc, đậm nhạt dần (giả gradient theo góc);
+    // mỗi mức đậm nhạt gộp thành một path để mỗi khung hình chỉ cập nhật vài path
+    const MUC = [
+      'rgba(120,64,8,.13)', 'rgba(255,248,230,.0)', 'rgba(255,248,230,.13)', 'rgba(255,250,236,.27)',   // mặt sáng: lòng nếp → sống nếp
+      'rgba(112,58,6,.08)', 'rgba(112,58,6,.15)', 'rgba(112,58,6,.22)', 'rgba(112,58,6,.3)',            // mặt tối: sống nếp → lòng nếp
+    ];
+    const dai = MUC.map((m) => el('path', { fill: m }, goc));
+    const nepLoi = el('path', { fill: 'none', stroke: 'rgba(255,250,232,.55)', 'stroke-width': f(Math.max(0.6, R * 0.0016)) }, goc);
+    const nepLom = el('path', { fill: 'none', stroke: 'rgba(110,52,8,.32)', 'stroke-width': f(Math.max(0.6, R * 0.0016)) }, goc);
+    const anhSang = el('path', { fill: 'url(#gBong)' }, goc);
+    Object.assign(hinh, { bong, nanSau, nanTre, giay, dai, nepLoi, nepLom, anhSang });
+  }
+
+  function veTruoc() {
+    const { R, cx, cy } = hinh;
+    const defs = el('defs', {}, svgTruoc);
+    defs.innerHTML = `
+      <linearGradient id="gNanCai2" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#5a0b06"/><stop offset=".35" stop-color="#a3180c"/><stop offset=".6" stop-color="#8a1209"/><stop offset="1" stop-color="#4e0905"/>
+      </linearGradient>
+      <radialGradient id="gDinh" cx="36%" cy="30%" r="72%">
+        <stop offset="0" stop-color="#fff6d6"/><stop offset=".45" stop-color="#ffda6a"/><stop offset="1" stop-color="#9a6514"/>
+      </radialGradient>`;
+    const goc = el('g', { transform: `translate(${f(cx)} ${f(cy)})` }, svgTruoc);
+    const nanTruoc = el('g', {}, goc);
+    veNanCai(nanTruoc, true);
+    // tua vàng
+    const s = R / 720;
+    const tua = el('g', { class: 'tua' }, goc);
+    el('path', { d: `M0 0 C ${f(6 * s)} ${f(14 * s)}, ${f(-5 * s)} ${f(24 * s)}, ${f(1 * s)} ${f(36 * s)}`, fill: 'none', stroke: '#fbd95a', 'stroke-width': f(Math.max(1.4, 2.6 * s)) }, tua);
+    el('circle', { cx: f(1 * s), cy: f(40 * s), r: f(Math.max(3, 6 * s)), fill: '#6e0e08', stroke: '#ffda6a', 'stroke-width': f(Math.max(1, 1.6 * s)) }, tua);
+    el('path', { d: `M${f(-6 * s)} ${f(46 * s)} L${f(8 * s)} ${f(46 * s)} L${f(13 * s)} ${f(92 * s)} L${f(-11 * s)} ${f(92 * s)} Z`, fill: '#fbd95a' }, tua);
+    el('path', { d: `M${f(-6 * s)} ${f(52 * s)} L${f(8 * s)} ${f(52 * s)}`, stroke: '#c98d1c', 'stroke-width': f(Math.max(1.4, 3 * s)) }, tua);
+    for (let j = -3; j <= 3; j++) {
+      el('path', { d: `M${f(1 * s + j * 2.6 * s)} ${f(56 * s)} L${f(1 * s + j * 3.4 * s)} ${f(91 * s)}`, stroke: 'rgba(150,90,10,.45)', 'stroke-width': f(Math.max(0.5, 0.8 * s)) }, tua);
+    }
+    // đinh chốt
+    el('circle', { cx: 0, cy: 0, r: f(R * 0.034), fill: 'url(#gDinh)', stroke: '#7a4a0e', 'stroke-width': f(Math.max(0.8, R * 0.002)) }, goc);
+    el('circle', { cx: 0, cy: 0, r: f(R * 0.013), fill: '#9a6514' }, goc);
+    el('circle', { cx: f(-R * 0.009), cy: f(-R * 0.011), r: f(R * 0.007), fill: '#fff6d6', opacity: '.8' }, goc);
+    hinh.nanTruoc = nanTruoc;
+    hinh.tua = tua;
+  }
+
+  // nan cái sơn mài đỏ, có bề dày (mặt cạnh tối) và chỉ vàng khảm
+  function veNanCai(g, truoc) {
+    const { R } = hinh;
+    const rDuoi = R * 0.075, rDinh = R * 1.035;
+    const w0 = R * 0.036, w1 = R * 0.05;
+    const lech = truoc ? 0.68 : 0.32;          // nan trước nằm lệch sang phải đường nan, nan sau lệch sang trái
+    const uT0 = -w0 * (1 - lech), uP0 = w0 * lech, uT1 = -w1 * (1 - lech), uP1 = w1 * lech;
+    const giua1 = (uT1 + uP1) / 2, giua0 = (uT0 + uP0) / 2;
+    const d = `M${f(uT0)} ${f(rDuoi)} L${f(uT1)} ${f(-rDinh)} Q${f(giua1)} ${f(-rDinh - w1 * 0.55)} ${f(uP1)} ${f(-rDinh)} L${f(uP0)} ${f(rDuoi)} Q${f(giua0)} ${f(rDuoi + w0 * 0.5)} ${f(uT0)} ${f(rDuoi)} Z`;
+    const day = R * 0.011;
+    el('path', { d, fill: '#3e0704', transform: `translate(${f(truoc ? day : -day)} ${f(day * 0.55)})` }, g);
+    el('path', { d, fill: `url(#${truoc ? 'gNanCai2' : 'gNanCai'})`, stroke: '#2a0503', 'stroke-width': f(Math.max(0.6, R * 0.0015)) }, g);
+    // chỉ vàng + hoa văn
+    const ux = (t) => giua0 + (giua1 - giua0) * t;
+    const yOf = (t) => rDuoi + (-rDinh - rDuoi) * t;
+    const t0 = 0.2, t1 = 0.9;
+    el('path', { d: `M${f(ux(t0))} ${f(yOf(t0))} L${f(ux(t1))} ${f(yOf(t1))}`, stroke: '#ffda6a', 'stroke-width': f(Math.max(0.8, R * 0.0026)), opacity: '.85' }, g);
+    for (const t of [0.93, 0.965]) {
+      const yy = yOf(t), xx = ux(t), q = R * 0.008;
+      el('path', { d: `M${f(xx)} ${f(yy - q)} L${f(xx + q)} ${f(yy)} L${f(xx)} ${f(yy + q)} L${f(xx - q)} ${f(yy)} Z`, fill: '#ffda6a' }, g);
+    }
+    el('path', { d: `M${f(uT1 + w1 * 0.16)} ${f(-rDinh * 0.995)} L${f(uT0 + w0 * 0.16)} ${f(rDuoi * 0.6)}`, stroke: 'rgba(255,220,170,.28)', 'stroke-width': f(Math.max(0.6, R * 0.002)) }, g);
+  }
+
+  // ---------- đặt góc các nan theo độ xòe ----------
+  function datTienDo(pp) {
+    p = pp;
+    if (!hinh || !hinh.giay) return;
+    const { R, r1, nanSau, nanTruoc, nanTre, giay, dai, nepLoi, nepLom, anhSang, bong } = hinh;
+    const g = gocNan(pp);
+    nanSau.setAttribute('transform', `rotate(${f(g[0])})`);
+    nanTruoc.setAttribute('transform', `rotate(${f(g[N])})`);
+    for (let i = 1; i < N; i++) nanTre[i - 1].setAttribute('transform', `rotate(${f(g[i])})`);
+    let dG = '', dLoi = '', dLom = '';
+    const dD = ['', '', '', '', '', '', '', ''];
+    const rN = R * 0.993, rT = r1 * 1.012;        // nếp giữa hơi lõm: mép giấy gợn theo nếp
+    const rKem0 = r1 + R * 0.037, rKem1 = R * 0.946;
+    // một dải hình quạt mỏng giữa góc u và w; ngoài/trong nội suy theo vị trí trong mặt nếp
+    const dai4 = (u, w, rU, RU, rW, RW) => `M${Ps(rU, u)} L${Ps(RU, u)} L${Ps(RW, w)} L${Ps(rW, w)} Z`;
+    for (let i = 1; i <= N; i++) {
+      const a = g[i - 1], b = g[i], m = (a + b) / 2;
+      dG += `M${Ps(r1, a)} L${Ps(R, a)} L${Ps(rN, m)} L${Ps(R, b)} L${Ps(r1, b)} L${Ps(rT, m)} Z`;
+      for (let k = 0; k < 4; k++) {
+        // mặt sáng: a → m ; mặt tối: m → b
+        const t0 = k / 4, t1 = (k + 1) / 4;
+        const u0 = a + (m - a) * t0, u1 = a + (m - a) * t1;
+        if (k >= 2) dD[k] += dai4(u0, u1, rKem0, rKem1, rKem0, rKem1);   // ánh sáng chỉ trên phần giấy kem, không loang lên viền đỏ
+        else dD[k] += dai4(u0, u1, r1 + (rT - r1) * t0, R + (rN - R) * t0, r1 + (rT - r1) * t1, R + (rN - R) * t1);
+        const w0 = m + (b - m) * t0, w1 = m + (b - m) * t1;
+        dD[4 + k] += dai4(w0, w1, rT + (r1 - rT) * t0, rN + (R - rN) * t0, rT + (r1 - rT) * t1, rN + (R - rN) * t1);
       }
+      dLom += `M${Ps(r1 + R * 0.04, a)} L${Ps(R * 0.945, a)}`;
+      dLoi += `M${Ps(rT + R * 0.04, m)} L${Ps(rN * 0.952, m)}`;
+    }
+    giay.setAttribute('d', dG);
+    dai.forEach((d, k) => d.setAttribute('d', dD[k]));
+    nepLoi.setAttribute('d', dLoi);
+    nepLom.setAttribute('d', dLom);
+    const a0 = g[0], aN = g[N], lon = aN - a0 > 180 ? 1 : 0;
+    const k0 = r1 + R * 0.037, k1 = R * 0.946;
+    anhSang.setAttribute('d', `M${Ps(k0, a0)} L${Ps(k1, a0)} A${f(k1)} ${f(k1)} 0 ${lon} 1 ${Ps(k1, aN)} L${Ps(k0, aN)} A${f(k0)} ${f(k0)} 0 ${lon} 0 ${Ps(k0, a0)} Z`);
+    const b0 = a0 - 1.5, b1 = aN + 2.5;
+    bong.setAttribute('d', `M${Ps(r1 * 0.8, b0)} L${Ps(R * 1.02, b0)} A${f(R * 1.02)} ${f(R * 1.02)} 0 ${b1 - b0 > 180 ? 1 : 0} 1 ${Ps(R * 1.02, b1)} L${Ps(r1 * 0.8, b1)} Z`);
+  }
+
+  // ================= CHỮ TRÊN QUẠT =================
+  // Mỗi cột là một khung chữ nhật xoay quanh đinh chốt một góc θ. Trong hệ toạ độ của cột
+  // (u sang phải, v hướng ra ngoài), mỗi dòng chữ có một khoảng [a, b] nằm gọn trong rẻ quạt
+  // của cột; các float "bao cát" ở hai bên đẩy dòng chữ vào đúng khoảng đó.
+  const ctxDo = document.createElement('canvas').getContext('2d');
+  function doRong(text, font) { ctxDo.font = font; return ctxDo.measureText(text).width; }
+
+  // các từ của toàn bộ đoạn văn (rót lần lượt vào các cột từ trái sang phải)
+  const DOAN_GOC = cots.map((c) => c.querySelector('p').textContent.trim());
+  const TU = DOAN_GOC.join(' ').split(/\s+/);
+
+  // tiêu đề hai dòng, căn giữa phía trên mặt giấy; tiêu đề bìa (lúc gập) đặt cùng chỗ
+  function viTriTieuDe() {
+    const { W, R, cy } = hinh;
+    const rb = R * 0.925;                        // mép ngoài vùng chữ (trong viền đỏ)
+    const coTD = Math.round(R * 0.072);
+    const fontTD = `400 ${coTD}px "Lac Tu", Rockwell, Georgia, serif`;
+    const hw = Math.max(doRong('CẢI LƯƠNG', fontTD), doRong('ĐẤT BẮC', fontTD)) * 1.04 / 2 + coTD * 0.25;
+    const dongTD = coTD * 1.16;
+    const tdTren = Math.sqrt(rb * rb - hw * hw) - coTD * 0.2;      // mép trên tiêu đề (đo từ đinh chốt lên)
+    const tdDuoi = tdTren - dongTD * 2 - coTD * 0.32;               // dưới đường hoa văn
+    tieuDe.style.fontSize = coTD + 'px';
+    tieuDe.style.top = f(cy - tdTren) + 'px';
+    // tiêu đề lúc quạt gập (bìa) nằm đúng chỗ tiêu đề trên giấy
+    const coBia = Math.round(Math.max(26, Math.min(R * 0.1, W * 0.08)));
+    san.style.setProperty('--bia-co', coBia + 'px');
+    san.style.setProperty('--bia-top', f(cy - tdTren - coBia * 0.2) + 'px');
+    return { rb, hw, tdDuoi };
+  }
+
+  function xepChu() {
+    const { W, R, r1 } = hinh;
+    const { rb, hw, tdDuoi } = viTriTieuDe();
+    const ra = r1 + R * 0.046;                   // mép trong vùng chữ
+
+    // màn hẹp: chữ xuống dưới
+    if (W <= 640 || window.innerWidth <= 640) return datCheDo('duoi');
+
+    const vungTD = { x0: -hw - R * 0.035, x1: hw + R * 0.035, y0: tdDuoi - R * 0.03, y1: R };
+    // ba cột: cột giữa thẳng dưới tiêu đề (rẻ quạt ±19.5°); hai cột bên xoay ±22.5° theo đường gấp
+    // phía trong của chúng, nên mép chữ phía giữa quạt thẳng hàng, mép ngoài chạy theo nan cái.
+    const LE = 4.2, GIUA = 19.5, KHE = 3;
+    const cauHinh = [
+      { th: -(GIUA + KHE), p1: -A + LE, p2: -(GIUA + KHE), thang: 'phai' },
+      { th: 0, p1: -GIUA, p2: GIUA },
+      { th: GIUA + KHE, p1: GIUA + KHE, p2: A - LE, thang: 'trai' },
+    ];
+    const dung = cots;
+    datCheDo('tren-quat');
+    const o = { ra, rb, vungTD };
+    for (let co = CO_LON_NHAT; co >= CO_NHO_NHAT; co -= 0.5) {
+      const lh = Math.round(co * 1.43);
+      if (!cauHinh.every((cfg, i) => dungCot(dung[i], cfg, co, lh, o))) continue;
+      // rót chữ: mỗi cột nhận nhiều từ nhất có thể, phần còn lại sang cột sau
+      let dau = 0;
+      for (let i = 0; i < dung.length - 1; i++) {
+        let lo = dau, hi = TU.length;                 // số từ lớn nhất vừa cột i
+        while (lo < hi) {
+          const mid = Math.ceil((lo + hi) / 2);
+          if (vuaCot(dung[i], dau, mid)) lo = mid; else hi = mid - 1;
+        }
+        vuaCot(dung[i], dau, lo);
+        dau = lo;
+      }
+      const cuoi = dung[dung.length - 1];
+      if (vuaCot(cuoi, dau, TU.length)) {
+        // cột dừng giữa câu: dàn đều cả dòng cuối, trừ khi dòng đó quá ngắn (dàn ra sẽ thưa)
+        dung.forEach((c) => c.classList.remove('noi-tiep'));
+        dung.forEach((c, i) => c.classList.toggle('noi-tiep', i < dung.length - 1 && doDayDongCuoi(c) > 0.88));
+        hinh.coChu = co;
+        return;
+      }
+    }
+    datCheDo('duoi');
+  }
+
+  // vùng chữ của một cột, tính trong hệ toạ độ của cột: mảng các dòng {v, a, b}
+  function vungCot(cfg, lh, o) {
+    const { R } = hinh;
+    const th = rad(cfg.th), ct = Math.cos(th), st = Math.sin(th);
+    const { ra, rb, vungTD: t } = o;
+    const trong = (u, v) => {
+      const x = u * ct + v * st, y = -u * st + v * ct;
+      const r = Math.hypot(x, y);
+      if (r < ra || r > rb) return false;
+      const phi = (Math.atan2(x, y) * 180) / Math.PI;
+      if (phi < cfg.p1 || phi > cfg.p2) return false;
+      if (x > t.x0 && x < t.x1 && y > t.y0 && y < t.y1) return false;
+      return true;
+    };
+    const buoc = Math.max(1.5, R / 320);
+    const minW = lh * 6.4;
+    const tatCa = [];
+    for (let v = rb; v - lh > 0; v -= lh) {
+      let tot = null, dau = null;
+      for (let u = -rb; u <= rb + buoc; u += buoc) {
+        const ok = u <= rb && trong(u, v) && trong(u, v - lh * 0.5) && trong(u, v - lh);
+        if (ok && dau === null) dau = u;
+        if (!ok && dau !== null) {
+          const cuoi = u - buoc;
+          if (!tot || cuoi - dau > tot.b - tot.a) tot = { a: dau, b: cuoi };
+          dau = null;
+        }
+      }
+      // cột có mép thẳng: gần đinh chốt, dòng phải chạm đúng mép đó (không lùi vào theo vòng giấy)
+      const gan = v - lh < ra * 1.12;
+      if (tot && gan && cfg.thang === 'trai' && tot.a > buoc * 2.5) tot = null;
+      if (tot && gan && cfg.thang === 'phai' && tot.b < -buoc * 2.5) tot = null;
+      tatCa.push(tot ? { v, a: tot.a, b: tot.b } : null);
+    }
+    // bỏ các dòng quá ngắn (dàn đều sẽ thưa): ngắn hơn ~6 chữ hoặc chưa tới nửa dòng dài nhất của cột
+    const daiNhat = Math.max(0, ...tatCa.map((d) => (d ? d.b - d.a : 0)));
+    const nguong = Math.max(minW, daiNhat * 0.5);
+    for (let i = 0; i < tatCa.length; i++) if (tatCa[i] && tatCa[i].b - tatCa[i].a < nguong) tatCa[i] = null;
+    // lấy đoạn dòng liền nhau dài nhất (chữ chảy liên tục, không có dòng trống giữa cột)
+    let dong = [], chay = [];
+    for (const d of tatCa.concat([null])) {
+      if (d) chay.push(d);
+      else { if (chay.length > dong.length) dong = chay; chay = []; }
+    }
+    return dong;
+  }
+
+  // dựng khung cột (vị trí, góc xoay) và các float "bao cát" cho cỡ chữ này
+  function dungCot(cot, cfg, co, lh, o) {
+    const { cx, cy } = hinh;
+    const p = cot.querySelector('p');
+    const dong = vungCot(cfg, lh, o);
+    if (!dong.length) return false;
+    const U0 = Math.min(...dong.map((d) => d.a));
+    const U1 = Math.max(...dong.map((d) => d.b));
+    const V = dong[0].v;
+    Object.assign(cot.style, {
+      left: f(cx + U0) + 'px', top: f(cy - V) + 'px',
+      width: f(U1 - U0) + 'px', height: dong.length * lh + 'px',
+      transformOrigin: `${f(-U0)}px ${f(V)}px`,
+      transform: `rotate(${cfg.th}deg)`,
     });
+    p.style.fontSize = co + 'px';
+    p.style.lineHeight = lh + 'px';
+    p.textContent = '';
+    for (const d of dong) {
+      const t = document.createElement('span'); t.className = 'dem dem-trai';
+      t.style.width = f(d.a - U0) + 'px'; t.style.height = lh + 'px';
+      const ph = document.createElement('span'); ph.className = 'dem dem-phai';
+      ph.style.width = f(U1 - d.b) + 'px'; ph.style.height = lh + 'px';
+      p.append(t, ph);
+    }
+    const chu = document.createTextNode('');
+    const moc = document.createElement('span'); moc.className = 'moc';
+    p.append(chu, moc);
+    cot._chu = { chu, moc, lh, soDong: dong.length, dong, U0 };
+    return true;
   }
 
-  // ----- xòe / gập -----
-  const em = (t) => 1 - Math.pow(1 - t, 3);
-  const emVao = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-  function chuyen(mo) {
-    daMo = mo;
-    cancelAnimationFrame(hoatAnh);
-    const { xoay, dongs } = hinh;
-    const tu = goc.slice();
-    const den = xoay.map((x) => (mo ? x.dich : GOC_GAP));
-    if (!mo) dongs.forEach((d) => d.classList.remove('hien'));
-    if (giamChuyenDong) {
-      goc = den; datGoc(); xong(); return;
+  // dòng cuối của cột đầy bao nhiêu phần (0..1) khi chưa dàn đều
+  function doDayDongCuoi(cot) {
+    const { moc, lh, dong } = cot._chu;
+    const i = Math.min(dong.length - 1, Math.floor((moc.offsetTop + 1) / lh));
+    const d = dong[i], U0 = cot._chu.U0;
+    return (moc.offsetLeft - (d.a - U0)) / (d.b - d.a);
+  }
+
+  // đặt các từ [dau, cuoi) vào cột; trả về true nếu vừa khung
+  function vuaCot(cot, dau, cuoi) {
+    const { chu, moc, lh, soDong } = cot._chu;
+    chu.data = TU.slice(dau, cuoi).join(' ');
+    if (cuoi <= dau) return true;
+    return Math.floor((moc.offsetTop + 1) / lh) < soDong;
+  }
+
+  function datCheDo(m) {
+    quat.dataset.cheDo = m;
+    if (m === 'duoi') {
+      if (lopChu.parentNode !== duoi) duoi.appendChild(lopChu);
+      tieuDe.style.top = '';
+      cots.forEach((c, i) => {
+        c.removeAttribute('style');
+        c.classList.remove('noi-tiep');
+        const p = c.querySelector('p');
+        p.removeAttribute('style');
+        p.textContent = DOAN_GOC[i];
+      });
+    } else if (lopChu.parentNode !== than) {
+      than.insertBefore(lopChu, svgTruoc);
     }
-    quat.classList.add('dang-chay');
-    const THOI_GIAN = mo ? 1250 : 800;
+  }
+
+  // ================= XÒE / GẬP =================
+  const emRa = (t) => 1 - Math.pow(1 - t, 2.4);
+  const emVaoRa = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+  function chay(den, thoiGian, em, khiXong, moiKhung) {
+    cancelAnimationFrame(hoatAnh);
+    clearTimeout(hetGio);
+    const tu = p;
+    if (giamChuyenDong || thoiGian <= 0 || tu === den) { datTienDo(den); if (khiXong) khiXong(); return; }
     const t0 = performance.now();
-    const n = xoay.length;
+    let xong = false;
+    const ketThuc = () => { if (xong) return; xong = true; cancelAnimationFrame(hoatAnh); clearTimeout(hetGio); datTienDo(den); if (khiXong) khiXong(); };
     const buoc = (now) => {
-      let conChay = false;
-      for (let i = 0; i < n; i++) {
-        // nếp ngoài đi xa hơn, khởi động trễ một chút cho tự nhiên
-        const tre = mo ? (i / n) * 140 : ((n - i) / n) * 80;
-        const k = Math.min(1, Math.max(0, (now - t0 - tre) / THOI_GIAN));
-        if (k < 1) conChay = true;
-        goc[i] = tu[i] + (den[i] - tu[i]) * (mo ? em(k) : emVao(k));
-      }
-      datGoc();
-      if (conChay) hoatAnh = requestAnimationFrame(buoc); else ketThuc();
+      const k = Math.min(1, Math.max(0, (now - t0) / thoiGian));
+      datTienDo(tu + (den - tu) * em(k));
+      if (moiKhung) moiKhung(k);
+      if (k < 1) hoatAnh = requestAnimationFrame(buoc); else ketThuc();
     };
     hoatAnh = requestAnimationFrame(buoc);
-    // phòng khi trình duyệt hãm requestAnimationFrame (khung nhúng bị che, tab nền): vẫn về đúng trạng thái
-    const hetGio = setTimeout(() => { cancelAnimationFrame(hoatAnh); goc = den; datGoc(); ketThuc(); }, THOI_GIAN + 900);
-    let daXong = false;
-    function ketThuc() {
-      if (daXong) return;
-      daXong = true;
-      clearTimeout(hetGio);
-      xong();
-    }
-
-    function xong() {
-      quat.classList.remove('dang-chay');
-      if (!mo) return;
-      dongs.forEach((d, i) => setTimeout(() => d.classList.add('hien'), giamChuyenDong ? 0 : 90 * i));
-      lotBong();
-      setTimeout(() => quat.classList.add('hien-doan'), giamChuyenDong ? 0 : 200);
-    }
+    // phòng khi trình duyệt hãm requestAnimationFrame (khung nhúng bị che, tab nền)
+    hetGio = setTimeout(ketThuc, thoiGian + 700);
   }
 
-  // vệt sáng lướt qua giấy vàng một lần
-  function lotBong() {
-    if (giamChuyenDong) return;
-    const { bong, W } = hinh;
-    const grad = document.getElementById('gBong');
-    bong.setAttribute('opacity', '1');
-    const t0 = performance.now();
-    const step = (now) => {
-      const k = Math.min(1, (now - t0) / 1400);
-      const x = -W * 0.4 + k * W * 1.8;
-      grad.setAttribute('x1', f(x - W * 0.25));
-      grad.setAttribute('x2', f(x + W * 0.25));
-      if (k < 1) requestAnimationFrame(step); else bong.setAttribute('opacity', '0');
-    };
-    requestAnimationFrame(step);
+  // thời điểm (giây) nan i "bật" ra, để gõ tiếng tách cho từng nan
+  function thoiDiemNan(tu, den, thoiGian, em, mo) {
+    const ds = [];
+    for (let i = N; i >= 1; i--) {
+      const Xi = N - i + (mo ? 1 : 1.6);
+      const pi = Xi / (N + 1);
+      // tìm t sao cho tu + (den-tu)*em(t) qua pi
+      let truoc = tu;
+      for (let s = 1; s <= 200; s++) {
+        const t = s / 200, pt = tu + (den - tu) * em(t);
+        if ((pt - pi) * (truoc - pi) <= 0 && pt !== truoc) { ds.push({ t: (t * thoiGian) / 1000, i }); break; }
+        truoc = pt;
+      }
+    }
+    return ds.sort((a, b) => a.t - b.t);
   }
 
-  function mo() {
+  const THOI_GIAN_MO = 880, THOI_GIAN_GAP = 620;
+
+  function mo(tuDong) {
     if (daMo) return;
+    daMo = true;
     quat.dataset.state = 'open';
-    nut.setAttribute('aria-expanded', 'true');
-    nut.setAttribute('aria-label', 'Quạt đã mở: Cải lương đất Bắc');
-    chuyen(true);
+    quat.classList.add('dang-chay');
+    capNhatNut();
+    if (!tuDong) lacTua();
+    if (!tuDong) phatXoe(true, thoiDiemNan(p, 1, THOI_GIAN_MO, emRa, true), THOI_GIAN_MO / 1000);
+    let daHien = false;
+    const hienChu = () => { if (daHien) return; daHien = true; quat.classList.add('hien-chu'); guiChieuCao(); };
+    chay(1, tuDong ? 0 : THOI_GIAN_MO, emRa, () => { quat.classList.remove('dang-chay'); hienChu(); },
+      (k) => { if (k > 0.78) hienChu(); });
   }
+
   function gap() {
     if (!daMo) return;
+    daMo = false;
     quat.dataset.state = 'closed';
-    quat.classList.remove('hien-doan');
-    nut.setAttribute('aria-expanded', 'false');
-    nut.setAttribute('aria-label', 'Mở quạt: Cải lương đất Bắc');
-    chuyen(false);
-    nut.focus({ preventScroll: true });
+    quat.classList.remove('hien-chu');
+    quat.classList.add('dang-chay');             // tiêu đề bìa chỉ hiện lại khi quạt đã gập xong
+    capNhatNut();
+    lacTua();
+    phatXoe(false, thoiDiemNan(p, 0, THOI_GIAN_GAP, emVaoRa, false).filter((x) => x.i % 2 === 0), THOI_GIAN_GAP / 1000);
+    chay(0, THOI_GIAN_GAP, emVaoRa, () => { quat.classList.remove('dang-chay'); guiChieuCao(); });
+    guiChieuCao();
   }
-  nut.addEventListener('click', mo);   // button tự xử lý Enter / Space
-  quat.querySelector('.dong-btn').addEventListener('click', gap);
 
-  // ----- chiều cao cho trang mẹ -----
+  function lacTua() {
+    const t = hinh && hinh.tua;
+    if (!t || giamChuyenDong) return;
+    t.classList.remove('lac');
+    void t.getBoundingClientRect();              // chạy lại hoạt ảnh từ đầu
+    t.classList.add('lac');
+  }
+
+  function capNhatNut() {
+    nut.setAttribute('aria-expanded', String(daMo));
+    nhanNut.textContent = daMo ? 'Gập quạt' : 'Chạm để mở';
+    nut.setAttribute('aria-label', daMo ? 'Gập quạt' : 'Chạm để mở quạt: Cải lương đất Bắc');
+  }
+
+  const doiTrangThai = () => (daMo ? gap() : mo(false));
+  nut.addEventListener('click', doiTrangThai);
+  san.addEventListener('click', (e) => {
+    // chạm quạt để mở; khi đã mở, chạm vào chữ không gập (để đọc / bôi đen chữ)
+    if (daMo && e.target.closest('.lop-chu')) return;
+    if (daMo && String(window.getSelection && window.getSelection()).length) return;
+    doiTrangThai();
+  });
+
+  // hé quạt khi rê chuột vào (mời bấm)
+  let dangHe = false;
+  san.addEventListener('pointerenter', (e) => {
+    if (e.pointerType !== 'mouse' || daMo || giamChuyenDong || quat.classList.contains('dang-chay')) return;
+    dangHe = true;
+    chay(0.075, 380, emVaoRa);
+  });
+  san.addEventListener('pointerleave', () => {
+    if (!dangHe) return;
+    dangHe = false;
+    if (!daMo && !quat.classList.contains('dang-chay')) chay(0, 420, emVaoRa);
+  });
+
+  // nghiêng nhẹ theo con trỏ (thị sai)
+  const RX = 12, RY = -9;
+  let rxDich = RX, ryDich = RY, rx = RX, ry = RY, nghieng = 0;
+  function datNghieng() {
+    rx += (rxDich - rx) * 0.12; ry += (ryDich - ry) * 0.12;
+    than.style.setProperty('--rx', f(rx) + 'deg');
+    than.style.setProperty('--ry', f(ry) + 'deg');
+    if (Math.abs(rxDich - rx) > 0.02 || Math.abs(ryDich - ry) > 0.02) nghieng = requestAnimationFrame(datNghieng);
+    else nghieng = 0;
+  }
+  if (!giamChuyenDong && matchMedia('(pointer: fine)').matches) {
+    san.addEventListener('pointermove', (e) => {
+      const b = san.getBoundingClientRect();
+      const x = (e.clientX - b.left) / b.width - 0.5, y = (e.clientY - b.top) / b.height - 0.5;
+      rxDich = RX - y * 4; ryDich = RY + x * 6;
+      if (!nghieng) nghieng = requestAnimationFrame(datNghieng);
+    });
+    san.addEventListener('pointerleave', () => { rxDich = RX; ryDich = RY; if (!nghieng) nghieng = requestAnimationFrame(datNghieng); });
+  }
+
+  // ================= ÂM THANH (Web Audio, tổng hợp tại chỗ) =================
+  let amBat = !giamChuyenDong;
+  try { const luu = localStorage.getItem('quat-am'); if (luu === '0' || luu === '1') amBat = luu === '1'; } catch (e) { /* khung nhúng chặn storage */ }
+  const capNhatNutAm = () => {
+    nutAm.setAttribute('aria-pressed', String(amBat));
+    nutAm.title = amBat ? 'Tắt tiếng xòe quạt' : 'Bật tiếng xòe quạt';
+  };
+  capNhatNutAm();
+  nutAm.addEventListener('click', () => {
+    amBat = !amBat;
+    capNhatNutAm();
+    try { localStorage.setItem('quat-am', amBat ? '1' : '0'); } catch (e) { /* bỏ qua */ }
+    if (amBat) layAudio();
+  });
+
+  let actx = null;
+  function layAudio() {
+    if (!actx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      try { actx = new AC(); } catch (e) { return null; }
+    }
+    if (actx.state === 'suspended' && actx.resume) actx.resume().catch(() => {});
+    return actx;
+  }
+  function phatXoe(moRa, nhip, dai) {
+    if (!amBat) return;
+    const ctx = layAudio();
+    if (!ctx) return;
+    try { tiengQuat(ctx, ctx.destination, ctx.currentTime + 0.012, moRa, nhip, dai); } catch (e) { /* không có tiếng cũng không sao */ }
+  }
+
+  // --- BẮT ĐẦU TIẾNG QUẠT --- (dùng được với OfflineAudioContext để đo mức)
+  const boDem = new WeakMap();
+  function tiengNhieu(ctx) {               // nhiễu hồng 2 giây, tạo một lần
+    if (boDem.has(ctx)) return boDem.get(ctx);
+    const len = Math.floor(ctx.sampleRate * 2);
+    const b = ctx.createBuffer(1, len, ctx.sampleRate);
+    const d = b.getChannelData(0);
+    let b0 = 0, b1 = 0, b2 = 0;
+    for (let i = 0; i < len; i++) {
+      const w = Math.random() * 2 - 1;
+      b0 = 0.99765 * b0 + w * 0.099046;
+      b1 = 0.963 * b1 + w * 0.2965164;
+      b2 = 0.57 * b2 + w * 1.0526913;
+      d[i] = (b0 + b1 + b2 + w * 0.1848) * 0.11;
+    }
+    boDem.set(ctx, b);
+    return b;
+  }
+  function tiengQuat(ctx, dich, t0, moRa, nhip, dai) {
+    const nhieu = tiengNhieu(ctx);
+    const ra = ctx.createGain(); ra.gain.value = 0.5;      // tổng thể nhỏ: đỉnh khoảng -12 dBFS
+    const nen = ctx.createDynamicsCompressor();
+    nen.threshold.value = -18; nen.knee.value = 8; nen.ratio.value = 6; nen.attack.value = 0.002; nen.release.value = 0.1;
+    ra.connect(nen); nen.connect(dich);
+    const nguon = (bat, tat) => {
+      const s = ctx.createBufferSource(); s.buffer = nhieu;
+      s.start(bat, Math.random() * 1.2); s.stop(tat);
+      return s;
+    };
+    // 1) tiếng "xoạt": nhiễu qua lọc dải quét lên (mở) / quét xuống (gập)
+    const s1 = nguon(t0, t0 + dai + 0.08);
+    const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 380;
+    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 0.85;
+    bp.frequency.setValueAtTime(moRa ? 850 : 3000, t0);
+    bp.frequency.exponentialRampToValueAtTime(moRa ? 3400 : 900, t0 + dai);
+    const g1 = ctx.createGain();
+    const dinh = moRa ? 0.5 : 0.36;
+    g1.gain.setValueAtTime(0.0001, t0);
+    g1.gain.exponentialRampToValueAtTime(dinh, t0 + 0.05);
+    g1.gain.exponentialRampToValueAtTime(dinh * 0.55, t0 + dai * 0.55);
+    g1.gain.exponentialRampToValueAtTime(0.0001, t0 + dai + 0.06);
+    s1.connect(hp); hp.connect(bp); bp.connect(g1); g1.connect(ra);
+    // 2) tiếng giấy sột soạt: nhiễu cao, biên độ lắc ngẫu nhiên
+    const s2 = nguon(t0, t0 + dai + 0.05);
+    const hp2 = ctx.createBiquadFilter(); hp2.type = 'highpass'; hp2.frequency.value = 3800;
+    const g2 = ctx.createGain();
+    g2.gain.setValueAtTime(0.0001, t0);
+    for (let t = 0.02; t < dai; t += 0.018 + Math.random() * 0.025) {
+      const v = (0.05 + Math.random() * 0.11) * (1 - t / dai * 0.6);
+      g2.gain.setValueAtTime(v, t0 + t);
+      g2.gain.exponentialRampToValueAtTime(0.004, t0 + t + 0.014);
+    }
+    g2.gain.setValueAtTime(0.0001, t0 + dai);
+    s2.connect(hp2); hp2.connect(g2); g2.connect(ra);
+    // 3) một tiếng tách nhẹ cho mỗi nan
+    nhip.forEach(({ t }, j) => {
+      const tt = t0 + t;
+      const s = nguon(tt, tt + 0.05);
+      const b = ctx.createBiquadFilter(); b.type = 'bandpass'; b.Q.value = 2.2;
+      b.frequency.value = (moRa ? 2300 : 1900) + Math.random() * 1500;
+      const g = ctx.createGain();
+      const v = (moRa ? 0.55 : 0.4) * (0.75 + Math.random() * 0.25);
+      g.gain.setValueAtTime(0.0001, tt);
+      g.gain.exponentialRampToValueAtTime(v, tt + 0.0015);
+      g.gain.exponentialRampToValueAtTime(0.0001, tt + 0.026);
+      s.connect(b); b.connect(g); g.connect(ra);
+    });
+    // 4) cuối cùng: giấy căng "phựt" (mở) hoặc hai nan cái chạm nhau "cạch" (gập)
+    const tc = t0 + (moRa ? dai * 0.8 : dai - 0.02);
+    const s4 = nguon(tc, tc + 0.12);
+    const b4 = ctx.createBiquadFilter(); b4.type = 'bandpass'; b4.Q.value = 1.4; b4.frequency.value = moRa ? 1500 : 1100;
+    const g4 = ctx.createGain();
+    g4.gain.setValueAtTime(0.0001, tc);
+    g4.gain.exponentialRampToValueAtTime(moRa ? 0.5 : 0.55, tc + 0.003);
+    g4.gain.exponentialRampToValueAtTime(0.0001, tc + 0.09);
+    s4.connect(b4); b4.connect(g4); g4.connect(ra);
+    const o = ctx.createOscillator(); o.type = 'sine';
+    o.frequency.setValueAtTime(moRa ? 190 : 240, tc);
+    o.frequency.exponentialRampToValueAtTime(moRa ? 110 : 150, tc + 0.08);
+    const go = ctx.createGain();
+    go.gain.setValueAtTime(0.0001, tc);
+    go.gain.exponentialRampToValueAtTime(0.16, tc + 0.004);
+    go.gain.exponentialRampToValueAtTime(0.0001, tc + 0.09);
+    o.connect(go); go.connect(ra); o.start(tc); o.stop(tc + 0.1);
+  }
+  // --- HẾT TIẾNG QUẠT ---
+
+  // ================= CHIỀU CAO CHO TRANG MẸ =================
   const trongKhung = window.self !== window.top;
   document.documentElement.classList.add(trongKhung ? 'nhung' : 'rieng');
   let caoCu = 0;
@@ -528,28 +980,49 @@
     window.parent.postMessage({ type: 'megastory:height', height: h }, '*');
   }
   if (trongKhung && 'ResizeObserver' in window) new ResizeObserver(guiChieuCao).observe(document.body);
-  quat.addEventListener('transitionend', guiChieuCao);
-  // trang mẹ hỏi lại chiều cao (phòng khi tin báo đầu tiên đến trước lúc trang mẹ sẵn sàng)
+  quat.addEventListener('animationend', guiChieuCao);
   window.addEventListener('message', (e) => { if (e.data && e.data.type === 'megastory:ask-height') { caoCu = 0; guiChieuCao(); } });
 
-  // ----- khởi động: chờ font để đo chữ cho đúng -----
+  // ================= KHỞI ĐỘNG =================
   const choFont = document.fonts
     ? Promise.race([
         Promise.all([
-          document.fonts.load('500 14px "Be Vietnam Pro"'),
-          document.fonts.load('800 20px "Playfair Display"'),
-          document.fonts.load('700 16px "Playfair Display"'),
+          document.fonts.load('600 16px "Quicksand"'),
+          document.fonts.load('400 40px "Lac Tu"'),
         ]),
         new Promise((r) => setTimeout(r, 2500)),
       ])
     : Promise.resolve();
-  choFont.then(() => { ve(); });
+
+  function batDau() {
+    hinh = null;
+    ve();
+    const pThu = parseFloat(thamSo.get('p'));
+    if (thamSo.get('mo') === '1') {
+      quat.classList.add('tuc-thi');
+      mo(true);
+      setTimeout(() => quat.classList.remove('tuc-thi'), 400);
+    }
+    else if (pThu > 0 && pThu < 1) { datTienDo(pThu); quat.classList.add('dang-chay'); }
+  }
+  choFont.then(batDau);
+  // font về muộn: đo lại chữ cho đúng
+  if (document.fonts && document.fonts.addEventListener) {
+    document.fonts.addEventListener('loadingdone', () => { if (hinh) { hinh.W = -1; ve(); } });
+  }
   let hen = 0;
-  window.addEventListener('resize', () => {
-    clearTimeout(hen);
-    hen = setTimeout(() => { ve(); }, 150);
-  });
+  window.addEventListener('resize', () => { clearTimeout(hen); hen = setTimeout(ve, 150); });
   window.addEventListener('load', guiChieuCao);
+
+  // lần đầu khối hiện ra: hé quạt một chút rồi khép lại, gợi ý có thể mở
+  if (!giamChuyenDong && 'IntersectionObserver' in window && thamSo.get('mo') !== '1' && !thamSo.get('p')) {
+    const io = new IntersectionObserver((ds) => {
+      if (!ds.some((d) => d.isIntersecting && d.intersectionRatio > 0.5)) return;
+      io.disconnect();
+      setTimeout(() => { if (!daMo && p === 0) chay(0.09, 520, emVaoRa, () => { if (!daMo) chay(0, 560, emVaoRa); }); }, 600);
+    }, { threshold: [0, 0.5, 0.75] });
+    io.observe(san);
+  }
 })();
 </script>
 </body>

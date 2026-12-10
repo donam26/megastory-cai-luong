@@ -19,17 +19,18 @@
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
+  @font-face { font-family: "Lac Tu"; src: url("../assets/fonts/lac-tu-2023.woff2") format("woff2"); font-display: swap; }
   :root {
-    --nen: #140605;
-    --vang: #f3cf7a;
+    --nen: #96140a;
+    --vang: #ffda6a;
     --vang-dam: #b8812e;
     --vang-nhat: #fff3cf;
-    --kem: #f6e9cf;
-    --chu-nhat: rgba(246, 233, 207, .8);
-    --font-tieu-de: "Playfair Display", "Times New Roman", serif;
-    --font-chu: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+    --kem: #fff4e2;
+    --chu-nhat: rgba(255, 244, 226, .92);
+    --font-tieu-de: "Lac Tu", "Rockwell", Georgia, serif;
+    --font-chu: "Quicksand", system-ui, -apple-system, sans-serif;
   }
   * { box-sizing: border-box; margin: 0; }
   html, body { background: transparent; }
@@ -45,10 +46,10 @@
     display: grid; grid-template-rows: auto auto 1fr; gap: 10px;
     padding: 18px clamp(16px, 2.4vw, 26px) 22px; border-radius: 22px;
     background:
-      radial-gradient(ellipse 80% 60% at 50% 30%, rgba(176, 40, 28, .55), transparent 72%),
-      linear-gradient(180deg, rgba(122, 15, 22, .55), rgba(40, 6, 6, .55));
-    border: 1px solid rgba(255, 210, 150, .16);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 230, 190, .08);
+      radial-gradient(ellipse 80% 60% at 50% 30%, rgba(255, 120, 60, .16), transparent 72%),
+      linear-gradient(180deg, rgba(70, 6, 3, .34), rgba(50, 4, 2, .44));
+    border: 1px solid rgba(255, 218, 106, .24);
+    box-shadow: 0 24px 60px rgba(50, 0, 0, .28), inset 0 1px 0 rgba(255, 230, 190, .08);
     transition: border-color .35s, box-shadow .35s, transform .35s cubic-bezier(.2, .7, .2, 1);
   }
   .dan:hover { border-color: rgba(243, 207, 122, .45); transform: translateY(-2px); }
@@ -88,13 +89,13 @@
   @keyframes song { 0% { opacity: .8; transform: scale(.4); } 100% { opacity: 0; transform: scale(2.8); } }
 
   .dan-dau { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-  .dan h3 { font-family: var(--font-tieu-de); font-weight: 800; font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.25; color: var(--vang); }
-  .dan h3 small { display: block; font-family: var(--font-chu); font-weight: 500; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: rgba(246, 233, 207, .6); }
+  .dan h3 { font-family: var(--font-tieu-de); font-weight: 400; font-size: clamp(1.15rem, 1.9vw, 1.45rem); line-height: 1.25; color: var(--vang); }
+  .dan h3 small { display: block; font-family: var(--font-chu); font-weight: 500; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: rgba(255, 244, 226, .7); }
   .nut {
     display: inline-flex; align-items: center; gap: 8px;
     padding: 9px 16px 9px 12px; border-radius: 999px; border: 0; cursor: pointer;
-    background: linear-gradient(180deg, #f9dd98, #c88a34); color: #3a0d06;
-    font: 600 .8rem/1 var(--font-chu); letter-spacing: .02em;
+    background: var(--vang); color: #5a0a06;
+    font: 700 .8rem/1 var(--font-chu); letter-spacing: .02em;
     box-shadow: 0 6px 18px rgba(0, 0, 0, .3);
     transition: transform .2s, filter .2s;
   }
@@ -103,8 +104,8 @@
   .nut .i-dung { display: none; }
   .dan.dang-phat .nut .i-phat { display: none; }
   .dan.dang-phat .nut .i-dung { display: block; }
-  .dan p { font-size: clamp(.95rem, 1.1vw, 1.02rem); line-height: 1.75; color: var(--chu-nhat); text-wrap: pretty; }
-  .dan p strong { color: var(--kem); font-weight: 600; }
+  .dan p { font-size: clamp(.97rem, 1.1vw, 1.04rem); line-height: 1.75; color: var(--chu-nhat); text-align: justify; text-align-last: left; }
+  .dan p strong { color: var(--vang); font-weight: 700; }
 
   .ghi-chu { margin-top: 14px; text-align: center; font-size: .72rem; font-style: italic; color: rgba(246, 233, 207, .5); }
   .ghi-chu[hidden] { display: none; }

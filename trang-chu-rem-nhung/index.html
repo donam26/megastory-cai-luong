@@ -5,47 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rèm nhung — Cải lương đất Bắc</title>
 <!--
-  KHỐI MỞ ĐẦU TRANG CHỦ: rèm nhung + tiêu đề + ảnh + câu hò vọng cổ.
-  Khối độc lập: dán vào ô "Nhúng HTML" của Wix (hoặc Custom HTML của Shorthand),
-  đặt khung cao 100% màn hình.
-
-  Hai bản (đổi bằng tham số trên đường dẫn):
-    ?mode=click  (mặc định) rèm đóng, người xem bấm "Mở màn" → rèm kéo ra, nhạc vào.
-    ?mode=auto   đúng ghi chú của nhóm: rèm tự mở sau 1 giây; nhạc vào khi cuộn
-                 xuống nếu trình duyệt cho phép, không thì nút "Bật tiếng" nháy lên.
-
-  Cần thay khi có tư liệu thật (tìm "THAY"):
-    - NHAC: đoạn 38:57–39:26 "Chuyện tình Khâu Vai". nhac-tam.mp3 chỉ là nhạc tạm.
-    - ANH: ảnh sân khấu ở ô C4 tab TRANG CHỦ (../assets/img/san-khau-trang-chu.jpg).
-           Khi dán vào Wix phải đổi thành link ảnh trong Media của Wix.
-    - MÀU + FONT: biến ở :root, chờ nhóm chốt.
+  KHỐI MỞ ĐẦU TRANG CHỦ: rèm nhung + tiêu đề + ảnh sân khấu + câu hát cải lương.
+  Theo góp ý của nhóm (09/12): vào trang 1 giây sau rèm tự kéo ra và câu hát cất lên, không còn nút "Mở màn".
+  Trình duyệt chỉ cho phát tiếng khi người xem đã chạm/bấm vào trang: nếu bị chặn, nút "Bật tiếng" nháy lên
+  và câu hát phát ngay ở lần chạm/bấm đầu tiên (trang mẹ gửi tin "megastory:unlock").
+  Nhạc: trích đoạn 38:57–39:26 vở cải lương Bắc "Chuyện tình Khâu Vai" (../assets/audio/mo-man-khau-vai.mp3).
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
+  @font-face { font-family: "Lac Tu"; src: url("../assets/fonts/lac-tu-2023.woff2") format("woff2"); font-display: swap; }
   :root {
-    /* THAY MÀU + FONT tại đây khi nhóm chốt bảng màu */
     --nhung-1: #35020a;
     --nhung-2: #640812;
     --nhung-3: #9d121d;
     --nhung-4: #c22a34;
-    --vang: #f3cf7a;
+    --vang: #ffda6a;
     --vang-dam: #b8812e;
     --vang-nhat: #fff3cf;
-    --kem: #f6e9cf;
-    --nen-san-khau: #140605;
-    --font-tieu-de: "Playfair Display", "Times New Roman", serif;
-    --font-chu: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+    --kem: #fff4e2;
+    --nen-san-khau: #3a0704;
+    --font-tieu-de: "Lac Tu", "Rockwell", Georgia, serif;
+    --font-chu: "Quicksand", system-ui, -apple-system, sans-serif;
 
     --keo-rem: 2.4s;                      /* thời gian kéo rèm */
     --diem: cubic-bezier(.68, 0, .2, 1);
     --nep: max(34px, 5.2vw);              /* bề rộng một nếp nhung */
-    --dam-rem: clamp(64px, 12vh, 124px);  /* chiều cao diềm rèm trên cùng */
+    --dam-rem: clamp(46px, 7.5vh, 76px);  /* chiều cao diềm rèm trên cùng (nhóm: ngắn lại) */
     --so-vong: 7;                         /* số vòng võng của diềm */
   }
   @media (max-width: 640px) {
-    :root { --so-vong: 4; --dam-rem: clamp(56px, 9vh, 84px); }
+    :root { --so-vong: 4; --dam-rem: clamp(42px, 6.5vh, 60px); }
   }
 
   * { box-sizing: border-box; margin: 0; }
@@ -89,10 +80,10 @@
   /* THAY ANH: ảnh sân khấu hiện sau tiêu đề (ô C4, tab TRANG CHỦ).
      Trên Wix đổi đường dẫn thành link ảnh trong Media của Wix. */
   .stage-photo {
-    position: absolute; left: 0; right: 0; top: 33%; bottom: 0;
-    background: url("../assets/img/san-khau-trang-chu.jpg") center 18% / cover no-repeat;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 30%, #000 84%, transparent 100%);
-            mask-image: linear-gradient(180deg, transparent 0, #000 30%, #000 84%, transparent 100%);
+    position: absolute; left: 0; right: 0; top: var(--anh-tren, 22%); bottom: 0;
+    background: url("../assets/img/san-khau-trang-chu.jpg") center 16% / cover no-repeat;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+            mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%);
     opacity: 0;
     transform: scale(1.08);
     transition: opacity 2s ease 2.1s, transform 9s cubic-bezier(.2, .6, .2, 1) 2.1s;
@@ -124,21 +115,19 @@
   }
   .title {
     font-family: var(--font-tieu-de);
-    font-weight: 900;
+    font-weight: 400;
     text-transform: uppercase;
-    font-size: min(12vw, 12.5vh, 7rem);
+    font-size: min(10.5vw, 11.5vh, 6.4rem);
     line-height: 1.08;
-    letter-spacing: .04em;
+    letter-spacing: .03em;
   }
   .title .line {
     display: block;
     /* nới vùng nền lên trên để chữ gradient không cắt mất dấu (Ấ, Ắ, Ả) */
     padding-top: .32em;
     margin-top: -.32em;
-    background: linear-gradient(180deg, var(--vang-nhat) 8%, var(--vang) 42%, var(--vang-dam) 72%, #f7dc96 96%);
-    -webkit-background-clip: text; background-clip: text;
-    color: transparent;
-    filter: drop-shadow(0 4px 18px rgba(255, 190, 90, .32)) drop-shadow(0 2px 2px rgba(0, 0, 0, .6));
+    color: var(--vang);
+    text-shadow: 0 3px 0 rgba(90, 10, 4, .65), 0 10px 34px rgba(255, 170, 70, .28), 0 2px 12px rgba(0, 0, 0, .55);
     opacity: 0;
     transform: translateY(28px);
     letter-spacing: .22em;
@@ -150,11 +139,12 @@
   .subtitle {
     margin-top: 1.4vh;
     display: inline-flex; align-items: center; gap: 14px;
-    font-size: clamp(.68rem, 1.35vw, 1rem);
-    font-weight: 500;
-    letter-spacing: .28em;
+    font-family: var(--font-tieu-de);
+    font-size: clamp(.78rem, 1.6vw, 1.22rem);
+    font-weight: 400;
+    letter-spacing: .12em;
     text-transform: uppercase;
-    color: var(--kem);
+    color: var(--vang);
     text-shadow: 0 1px 10px rgba(0, 0, 0, .9);
     opacity: 0;
     transition: opacity 1.2s ease 2s;
@@ -256,58 +246,7 @@
     border-radius: 0 0 4px 4px;
   }
 
-  /* ---------- NÚT MỞ MÀN (bản click) ---------- */
-  .gate {
-    position: absolute; left: 50%; top: 56%;
-    transform: translate(-50%, -50%);
-    z-index: 8;
-    display: flex; flex-direction: column; align-items: center; gap: 16px;
-    text-align: center;
-    transition: opacity .5s ease, transform .6s ease;
-  }
-  .hero[data-mode="auto"] .gate { display: none; }
-  .hero[data-state="open"] .gate { opacity: 0; transform: translate(-50%, -46%); pointer-events: none; }
-  .open-btn {
-    position: relative;
-    width: clamp(112px, 15vh, 148px); aspect-ratio: 1;
-    border-radius: 50%;
-    border: 2px solid var(--vang);
-    background:
-      radial-gradient(circle at 50% 35%, rgba(255, 220, 150, .25), transparent 60%),
-      radial-gradient(circle, #5a0610, #2a0207);
-    color: var(--vang-nhat);
-    font-family: var(--font-tieu-de);
-    font-weight: 800;
-    font-size: clamp(1.15rem, 2.4vh, 1.45rem);
-    letter-spacing: .04em;
-    cursor: pointer;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, .7), inset 0 0 18px rgba(243, 207, 122, .25);
-    transition: transform .25s ease, box-shadow .25s ease;
-  }
-  .open-btn::before { /* vành kép như đồng tiền cổ */
-    content: ""; position: absolute; inset: -7px; border-radius: 50%;
-    border: 1px solid rgba(243, 207, 122, .4);
-  }
-  .open-btn::after {
-    content: ""; position: absolute; inset: -12px; border-radius: 50%;
-    border: 1px solid rgba(243, 207, 122, .55);
-    animation: vong-song 2.4s ease-out infinite;
-  }
-  .open-btn:hover { transform: scale(1.05); box-shadow: 0 14px 44px rgba(0, 0, 0, .75), inset 0 0 24px rgba(243, 207, 122, .4); }
-  .open-btn:focus-visible, .quiet-btn:focus-visible, .sound-btn:focus-visible, .scroll-hint:focus-visible {
-    outline: 2px solid var(--vang-nhat); outline-offset: 4px;
-  }
-  @keyframes vong-song {
-    0%   { transform: scale(.92); opacity: .9; }
-    100% { transform: scale(1.35); opacity: 0; }
-  }
-  .gate .hint { font-size: .82rem; color: var(--kem); opacity: .85; text-shadow: 0 1px 8px #000; }
-  .quiet-btn {
-    background: none; border: 0; padding: 4px 6px;
-    color: var(--vang); opacity: .8; font: 500 .76rem/1 var(--font-chu);
-    letter-spacing: .06em; text-decoration: underline; text-underline-offset: 4px; cursor: pointer;
-  }
-  .quiet-btn:hover { opacity: 1; }
+  .sound-btn:focus-visible, .scroll-hint:focus-visible { outline: 2px solid var(--vang-nhat); outline-offset: 4px; }
 
   /* ---------- NÚT ÂM THANH + GỢI Ý CUỘN ---------- */
   .sound-btn {
@@ -323,7 +262,7 @@
     font: 500 .78rem/1 var(--font-chu);
     cursor: pointer;
     opacity: 0; transform: translateY(8px);
-    transition: opacity .8s ease 3s, transform .8s ease 3s, border-color .3s;
+    transition: opacity .8s ease 2.4s, transform .8s ease 2.4s, border-color .3s;
   }
   .hero[data-state="open"] .sound-btn { opacity: 1; transform: none; }
   .sound-btn:hover { border-color: var(--vang); }
@@ -365,19 +304,19 @@
   .hero[data-state="open"] .dust,
   .hero[data-state="open"] .subtitle,
   .hero[data-state="open"] .scroll-hint { opacity: 1; }
-  .hero[data-state="open"] .title .line { opacity: 1; transform: none; letter-spacing: .04em; }
+  .hero[data-state="open"] .title .line { opacity: 1; transform: none; letter-spacing: .03em; }
   .hero[data-state="open"] .stage-photo { opacity: 1; transform: none; }
 
   @media (prefers-reduced-motion: reduce) {
     .hero[data-state="open"] .curtain { opacity: 0; transition: opacity .8s ease .1s; }
-    .title .line { transform: none; letter-spacing: .04em; }
+    .title .line { transform: none; letter-spacing: .03em; }
     .stage-photo { transform: none; transition: opacity 1s ease; }
-    .dust, .open-btn::after, .scroll-hint::after { animation: none !important; display: none; }
+    .dust, .scroll-hint::after { animation: none !important; display: none; }
   }
 </style>
 </head>
 <body>
-<main class="hero" data-state="closed" data-mode="click" aria-label="Cải lương đất Bắc — Từ mạch nguồn di sản tới thanh âm thời đại">
+<main class="hero" data-state="closed" data-mode="auto" aria-label="Cải lương đất Bắc — Từ mạch nguồn di sản tới thanh âm thời đại">
   <div class="stage">
     <div class="floor"></div>
     <div class="stage-photo" role="img" aria-label="Nghệ sĩ cải lương trên sân khấu, ánh đèn xanh"></div>
@@ -398,20 +337,15 @@
     <div class="cloth"></div>
   </div>
 
-  <div class="gate">
-    <button class="open-btn" type="button">Mở màn</button>
-    <p class="hint">Bấm để kéo rèm · có câu hò vọng cổ</p>
-    <button class="quiet-btn" type="button">Vào xem không tiếng</button>
-  </div>
 
-  <button class="sound-btn" type="button" aria-pressed="false" aria-label="Bật câu hò vọng cổ">
+  <button class="sound-btn" type="button" aria-pressed="false" aria-label="Bật câu hát cải lương">
     <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
     <span class="sound-label">Bật tiếng</span>
   </button>
   <button class="scroll-hint" type="button">Cuộn xuống</button>
 
-  <!-- THAY NHAC: đoạn 38:57–39:26 "Chuyện tình Khâu Vai" (ghi nguồn khi đăng) -->
-  <audio src="nhac-tam.mp3" preload="auto"></audio>
+  <!-- Trích đoạn 38:57–39:26 vở cải lương Bắc "Chuyện tình Khâu Vai" -->
+  <audio src="../assets/audio/mo-man-khau-vai.mp3" preload="auto"></audio>
 </main>
 
 <script>
@@ -420,12 +354,11 @@
   const audio = hero.querySelector('audio');
   const soundBtn = hero.querySelector('.sound-btn');
   const soundLabel = hero.querySelector('.sound-label');
-  const mode = new URLSearchParams(location.search).get('mode') === 'auto' ? 'auto' : 'click';
   const inIframe = window.self !== window.top;
   const AM_LUONG = 0.9;
-
-  hero.dataset.mode = mode;
   let userMuted = false;   // người xem đã chủ động tắt
+  let daPhat = false;      // câu hát đã từng phát
+  let moLuc = 0;           // lúc rèm mở
   let fadeRaf = 0;
 
   // ----- diềm rèm: đặt tua ở chỗ nối các vòng võng -----
@@ -459,8 +392,8 @@
   // ----- âm thanh -----
   function setSoundUi(playing) {
     soundBtn.setAttribute('aria-pressed', String(playing));
-    soundLabel.textContent = playing ? 'Câu hò vọng cổ' : (audio.ended ? 'Nghe lại' : 'Bật tiếng');
-    soundBtn.setAttribute('aria-label', playing ? 'Tắt câu hò vọng cổ' : 'Bật câu hò vọng cổ');
+    soundLabel.textContent = playing ? 'Câu hát cải lương' : (audio.ended ? 'Nghe lại' : 'Bật tiếng');
+    soundBtn.setAttribute('aria-label', playing ? 'Tắt câu hát cải lương' : 'Bật câu hát cải lương');
   }
   function fadeTo(target, ms, done) {
     cancelAnimationFrame(fadeRaf);
@@ -476,10 +409,11 @@
   function playMusic() {
     if (audio.ended) audio.currentTime = 0;
     audio.volume = 0;
-    const p = audio.play();
-    return Promise.resolve(p).then(() => {
+    return Promise.resolve(audio.play()).then(() => {
+      daPhat = true;
+      soundBtn.classList.remove('nhac-nhe');
       setSoundUi(true);
-      fadeTo(AM_LUONG, 1400);
+      fadeTo(AM_LUONG, 1200);
     });
   }
   function stopMusic() {
@@ -487,16 +421,24 @@
     setSoundUi(false);
   }
   audio.addEventListener('ended', () => setSoundUi(false));
-
   soundBtn.addEventListener('click', () => {
     soundBtn.classList.remove('nhac-nhe');
-    if (soundBtn.getAttribute('aria-pressed') === 'true') {
-      userMuted = true;
-      stopMusic();
-    } else {
-      userMuted = false;
-      playMusic().catch(() => {});
-    }
+    if (soundBtn.getAttribute('aria-pressed') === 'true') { userMuted = true; stopMusic(); }
+    else { userMuted = false; playMusic().catch(() => {}); }
+  });
+  // Lần chạm/bấm đầu tiên của người xem (ở khối này hoặc ở trang mẹ) mở khoá tiếng:
+  // nếu câu hát chưa phát và rèm mới mở chưa lâu thì phát luôn.
+  function thuPhatSau() {
+    if (daPhat || userMuted || hero.dataset.state !== 'open') return;
+    if (performance.now() - moLuc > 60000) return;
+    playMusic().catch(() => {});
+  }
+  ['pointerdown', 'keydown', 'touchstart'].forEach((ev) => window.addEventListener(ev, (e) => {
+    if (e.target && e.target.closest && e.target.closest('.sound-btn')) return;
+    thuPhatSau();
+  }, { passive: true }));
+  window.addEventListener('message', (e) => {
+    if (e.data && e.data.type === 'megastory:unlock') thuPhatSau();
   });
 
   // ----- rèm: dựng các nếp vải -----
@@ -549,40 +491,18 @@
     });
   }
 
-  // ----- mở màn -----
+  // ----- mở màn: 1 giây sau khi vào trang rèm tự kéo ra, câu hát cất lên -----
   function openCurtain() {
     if (hero.dataset.state === 'open') return;
     keoRem();
     hero.dataset.state = 'open';
-    post({ type: 'megastory:curtain-open', mode });
+    moLuc = performance.now();
+    post({ type: 'megastory:curtain-open' });
+    // trình duyệt chặn tiếng khi chưa có cú chạm/bấm: nháy nút "Bật tiếng", chờ lần chạm đầu tiên
+    playMusic().catch(() => { setTimeout(() => soundBtn.classList.add('nhac-nhe'), 1800); });
   }
-
-  if (mode === 'click') {
-    hero.querySelector('.open-btn').addEventListener('click', () => {
-      playMusic().catch(() => {});   // cú bấm này là "giấy phép" phát nhạc của trình duyệt
-      openCurtain();
-    });
-    hero.querySelector('.quiet-btn').addEventListener('click', () => {
-      userMuted = true;
-      openCurtain();
-    });
-  } else {
-    const start = () => setTimeout(openCurtain, 1000);   // ghi chú của nhóm: 1 giây sau rèm kéo ra
-    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(start);
-
-    // ghi chú của nhóm: lăn chuột xuống thì nhạc phát.
-    // Trình duyệt chỉ cho phát khi người xem đã bấm/chạm; nếu bị chặn thì nháy nút "Bật tiếng".
-    let tried = false;
-    const io = new IntersectionObserver((entries) => {
-      const e = entries[0];
-      if (tried || userMuted || hero.dataset.state !== 'open') return;
-      if (e.isIntersecting && e.intersectionRatio < 0.88) {
-        tried = true;
-        playMusic().catch(() => soundBtn.classList.add('nhac-nhe'));
-      }
-    }, { threshold: [0, .5, .7, .88, 1] });
-    io.observe(hero);
-  }
+  const start = () => setTimeout(openCurtain, 1000);
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(start);
 
   // ----- gợi ý cuộn: trong khung nhúng thì nhờ trang mẹ cuộn -----
   hero.querySelector('.scroll-hint').addEventListener('click', () => {

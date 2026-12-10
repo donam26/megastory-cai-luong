@@ -7,238 +7,113 @@
 <meta name="description" content="Phần 1 của megastory Cải lương đất Bắc: rạp Chuông Vàng, những gánh hát ra Bắc và phong vị tao nhã của cải lương phương Bắc.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,600&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('js')</script>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/lac-tu-2023.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(d){d.classList.add('js');var n=/[?&]nhung/.test(location.search);try{n=n||window.self!==window.top}catch(e){n=true}if(n)d.classList.add('nhung')})(document.documentElement)</script>
 <link rel="stylesheet" href="assets/css/site.css">
 <style>
-  /* ---------- TIÊU ĐỀ PHẦN 1: đàn nguyệt 3D thay trống đồng, bỏ bàn tay ---------- */
-  .p1-hero {
-    position: relative; overflow: hidden; isolation: isolate;
-    min-height: calc(100vh - var(--nav-h)); min-height: calc(100svh - var(--nav-h));
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 4vh var(--le) 7vh;
-    background:
-      radial-gradient(ellipse 55% 60% at 50% 42%, #b0281c 0%, rgba(160, 29, 23, 0) 70%),
-      radial-gradient(ellipse 120% 90% at 50% 50%, #8a1616, #4a070b 78%);
-  }
-  .p1-hero::before { /* tia sáng */
-    content: ""; position: absolute; inset: -20%; z-index: -1;
-    background: repeating-conic-gradient(from 0deg at 50% 46%, rgba(255, 214, 150, .07) 0deg 5deg, transparent 5deg 15deg);
-    -webkit-mask-image: radial-gradient(circle at 50% 46%, #000 0, transparent 62%);
-            mask-image: radial-gradient(circle at 50% 46%, #000 0, transparent 62%);
-    animation: xoay-tia 120s linear infinite;
-  }
-  @keyframes xoay-tia { to { transform: rotate(360deg); } }
-
-  .p1-dan {
-    position: relative;
-    height: min(62vh, 600px);
-    aspect-ratio: 440 / 540;
-    transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-    transform-style: preserve-3d;
-    transition: transform .5s cubic-bezier(.2, .7, .2, 1);
-  }
-  .p1-dan .float { position: absolute; inset: 0; animation: lo-lung 8s ease-in-out infinite; transform-style: preserve-3d; }
-  .p1-dan svg {
-    width: 100%; height: 100%; display: block; overflow: visible;
-    filter: drop-shadow(0 34px 40px rgba(30, 0, 0, .55)) drop-shadow(0 0 46px rgba(255, 190, 90, .32));
-  }
-  @keyframes lo-lung {
-    0%, 100% { transform: translateY(0) rotate(-1deg); }
-    50%      { transform: translateY(-12px) rotate(1deg); }
-  }
-  .p1-so {
-    position: absolute; left: 43.2%; top: 66.7%;
-    transform: translate(-50%, -54%) translateZ(90px);
-    font-family: var(--font-tieu-de); font-weight: 900; line-height: 1;
-    font-size: min(17vh, 10rem);
-    background: linear-gradient(180deg, #fffbe9 5%, var(--vang) 45%, var(--vang-dam) 80%, #f7dc96);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    filter: drop-shadow(0 6px 14px rgba(70, 10, 0, .85)) drop-shadow(0 0 2px rgba(70, 10, 0, .9));
-  }
-  .p1-h1 { margin-top: -6vh; text-align: center; position: relative; z-index: 2; }
-  .p1-h1 .l1 {
-    display: block; padding-top: .3em; margin-top: -.3em; /* chừa chỗ cho dấu: Ồ, Ứ */
-    font-family: var(--font-tieu-de); font-weight: 900; text-transform: uppercase;
-    font-size: clamp(2.1rem, 6vw, 5rem); line-height: 1.1; letter-spacing: .03em;
-    background: linear-gradient(180deg, var(--vang-nhat) 8%, var(--vang) 45%, var(--vang-dam) 75%, #f7dc96 96%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    filter: drop-shadow(0 4px 18px rgba(255, 170, 70, .35)) drop-shadow(0 2px 2px rgba(0, 0, 0, .55));
-  }
-  .p1-h1 .l2 {
-    display: inline-flex; align-items: center; gap: 14px; margin-top: 1.2vh;
-    font-size: clamp(.72rem, 1.5vw, 1.05rem); font-weight: 500; letter-spacing: .3em; text-transform: uppercase;
-    color: var(--kem); text-shadow: 0 1px 10px rgba(0, 0, 0, .7);
-  }
-  .p1-h1 .l2::before, .p1-h1 .l2::after { content: ""; width: clamp(18px, 5vw, 64px); height: 1px; background: linear-gradient(90deg, transparent, var(--vang)); }
-  .p1-h1 .l2::after { transform: scaleX(-1); }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
-  /* vào trang: đàn trồi lên trong ánh đèn, vệt sáng lướt qua mặt đàn, rồi số 1 và tên phần */
-  .p1-dan svg { transform-origin: 43% 67%; animation: dan-vao 1.6s cubic-bezier(.16, 1, .3, 1) both; }
-  @keyframes dan-vao {
-    from { opacity: 0; transform: translateY(48px) rotate(-7deg) scale(.94); }
-    to   { opacity: 1; transform: none; }
-  }
-  .p1-so { animation: so-vao 1.1s cubic-bezier(.16, 1, .3, 1) .75s both; }
-  @keyframes so-vao { from { opacity: 0; scale: 1.3; } to { opacity: 1; scale: 1; } }
-  .p1-h1 .l1 { animation: chu-vao 1s cubic-bezier(.16, 1, .3, 1) 1s both; }
-  .p1-h1 .l2 { animation: chu-vao 1s cubic-bezier(.16, 1, .3, 1) 1.2s both; }
-  @keyframes chu-vao { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
-  @media (prefers-reduced-motion: reduce) {
-    .p1-hero::before, .p1-dan .float { animation: none; }
-    .p1-dan svg, .p1-so, .p1-h1 .l1, .p1-h1 .l2 { animation-name: hien-nhe; animation-duration: .6s; }
-    .quet { display: none; }
-  }
-  @keyframes hien-nhe { from { opacity: 0; } to { opacity: 1; } }
-  @media (max-width: 640px) {
-    .p1-dan { height: min(50vh, 440px); }
-    .p1-h1 { margin-top: -3vh; }
-    .p1-h1 .l2 { letter-spacing: .18em; }
-  }
-
-  /* ---------- HÀNG ẢNH (ref: 3 ảnh bo góc) ---------- */
+  /* ---------- 3 ẢNH RẠP CHUÔNG VÀNG ---------- */
   .hang-anh {
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
-    margin: clamp(36px, 6vh, 64px) auto;
+    margin: clamp(22px, 4vh, 36px) auto;
   }
-  .hang-anh .anh { aspect-ratio: 4 / 3; box-shadow: 0 18px 40px rgba(0, 0, 0, .35); }
+  .hang-anh .anh { aspect-ratio: 4 / 3; box-shadow: 0 16px 36px rgba(50, 0, 0, .35); }
+  .hang-anh .anh.bw img { filter: grayscale(1) contrast(1.05); }
   @media (max-width: 720px) { .hang-anh { grid-template-columns: 1fr; } .hang-anh .anh { aspect-ratio: 16 / 10; } }
-  /* nhóm mới gửi được một phần ảnh: dàn theo số ảnh đang có (data-so do site.js đặt) */
-  .hang-anh[data-so="1"] { grid-template-columns: minmax(0, 1fr); max-width: 820px; }
-  .hang-anh[data-so="1"] .anh { aspect-ratio: 1600 / 1080; }
-  .hang-anh[data-so="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .anh-xien[data-so="1"] { max-width: 820px; height: auto; }
-  .anh-xien[data-so="1"] .anh { transform: none; aspect-ratio: 632 / 466; }
-  .anh-xien[data-so="1"] .anh img, .anh-xien[data-so="1"] .anh:hover img { transform: none; }
-  .anh-xien[data-so="1"] .anh:hover { flex: 1; }
 
   /* ---------- 4 ẢNH XIÊN (ref: 4 khung bình hành) ---------- */
   .anh-xien {
-    display: flex; gap: 12px; height: clamp(260px, 44vh, 420px);
-    margin: clamp(36px, 6vh, 64px) auto 0; padding: 0 2%;
+    display: flex; gap: 12px; height: clamp(240px, 40vw, 420px);
+    margin: clamp(22px, 4vh, 36px) auto 0; padding: 0 2%;
   }
   .anh-xien .anh {
     flex: 1; border-radius: 12px; transform: skewX(-8deg);
     transition: flex .6s cubic-bezier(.2, .7, .2, 1);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, .35);
+    box-shadow: 0 16px 36px rgba(50, 0, 0, .35);
   }
-  .anh-xien .anh img { transform: skewX(8deg) scale(1.22); }
+  .anh-xien .anh img { transform: skewX(8deg) scale(1.24); filter: grayscale(.15); }
   .anh-xien .anh:hover { flex: 1.8; }
-  .anh-xien .anh:hover img { transform: skewX(8deg) scale(1.26); }
-  .anh-xien .anh.cho-anh::after { transform: skewX(8deg); }
+  .anh-xien .anh:hover img { transform: skewX(8deg) scale(1.28); }
   @media (max-width: 720px) {
     .anh-xien { display: grid; grid-template-columns: 1fr 1fr; height: auto; padding: 0; }
     .anh-xien .anh { transform: none; aspect-ratio: 3 / 4; }
     .anh-xien .anh img, .anh-xien .anh:hover img { transform: none; }
-    .anh-xien .anh.cho-anh::after { transform: none; }
   }
 
   /* ---------- TIMELINE ---------- */
-  .tl-wrap {
-    padding: clamp(56px, 10vh, 100px) 0;
-    background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(156, 27, 22, .35), transparent 70%), var(--nen);
-  }
+  .tl-wrap { padding: clamp(32px, 6vh, 64px) 0; }
 
-  /* ---------- PHONG VỊ TAO NHÃ (ref: chữ trái, chân dung phải) ---------- */
-  .phong-vi { background: linear-gradient(180deg, var(--nen), var(--nen-2)); }
-  .pv-grid {
-    max-width: 1120px; margin: 0 auto;
-    display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr);
-    grid-template-areas: "h anh" "p1 anh" "p2 anh" "p3 anh";
-    column-gap: clamp(32px, 6vw, 80px); align-items: start;
-  }
-  .pv-grid .h-section { grid-area: h; text-align: left; border-left: 2px solid var(--vang); padding-left: 20px; }
-  .pv-grid .p1 { grid-area: p1; } .pv-grid .p2 { grid-area: p2; margin-top: 1.15em; } .pv-grid .p3 { grid-area: p3; margin-top: 1.15em; }
-  .pv-anh { grid-area: anh; grid-row: 1 / span 4; position: sticky; top: calc(var(--nav-h) + 32px); }
-  .pv-anh .anh { aspect-ratio: 448 / 468; background: transparent; border-radius: 0; }
-  .pv-anh .anh img {
-    filter: sepia(.18) contrast(1.04);
-    -webkit-mask-image: radial-gradient(ellipse 66% 68% at 50% 46%, #000 50%, transparent 100%);
-            mask-image: radial-gradient(ellipse 66% 68% at 50% 46%, #000 50%, transparent 100%);
-  }
-  .pv-anh .anh:hover img { transform: none; }
-  /* chân dung hiện từ nhòe sang rõ, hợp với yêu cầu "ảnh blur viền" */
-  .js .pv-anh.reveal img { filter: sepia(.18) contrast(1.04) blur(14px); transition: filter 1.6s cubic-bezier(.16, 1, .3, 1) .15s; }
-  .js .pv-anh.reveal.is-visible img { filter: sepia(.18) contrast(1.04) blur(0); }
-  .pv-anh .ten { margin-top: 6px; text-align: center; font-family: var(--font-tieu-de); font-size: 1.05rem; line-height: 1.4; color: var(--vang); }
-  .pv-anh .nguon { text-align: center; margin-top: 2px; font-size: .74rem; line-height: 1.5; }
-  @media (max-width: 820px) {
-    .pv-grid { grid-template-columns: 1fr; grid-template-areas: none; }
-    .pv-grid > * { grid-area: auto !important; }
-    .pv-anh { position: static; grid-row: auto; max-width: 340px; margin: 28px auto 8px; }
-  }
+  /* ---------- PHONG VỊ TAO NHÃ: tiêu đề + đoạn 1 giữa trang; từ đoạn 2 chữ trái, ảnh phải ---------- */
+  .pv-hai { margin-top: clamp(24px, 4vh, 40px); align-items: stretch; grid-template-columns: minmax(0, 1.45fr) minmax(0, .55fr); }
+  .pv-anh { display: flex; flex-direction: column; }
+  /* ảnh không tự quyết chiều cao: cao đúng bằng khung chữ bên trái */
+  .pv-anh .anh { flex: 1; min-height: 220px; border-radius: 18px; box-shadow: 0 18px 40px rgba(50, 0, 0, .35); }
+  .pv-anh .anh img { position: absolute; inset: 0; object-position: 50% 24%; filter: sepia(.15) contrast(1.04); }
+  .pv-anh .chu-thich { margin-top: 8px; }
+  @media (max-width: 860px) { .pv-anh .anh { aspect-ratio: 4 / 5; flex: none; max-width: 420px; margin: 0 auto; width: 100%; } }
 
-  /* ---------- TRÍCH DẪN TRÀN MÀN HÌNH (ref: ảnh nghệ nhân + lời trích) ---------- */
+  /* ---------- TRÍCH DẪN NSND (ref: chân dung tách nền ghép trên ảnh nền của nhóm) ---------- */
   .trich-dan {
     position: relative; overflow: hidden; isolation: isolate;
-    min-height: 100vh; min-height: 100svh;
-    display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: end;
-    gap: clamp(24px, 4vw, 64px);
-    padding: clamp(48px, 8vh, 96px) clamp(16px, 5vw, 72px) 0;
-    /* THAY ANH: nền = back.jpg của nhóm (đặt tên assets/img/nen-trich-dan.jpg) */
+    min-height: max(560px, calc(var(--vh) * 92));
+    display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: end;
+    padding: clamp(40px, 7vh, 80px) clamp(16px, 5vw, 72px) 0;
+    background: var(--do-toi);
+  }
+  .trich-dan .nen-anh {
+    position: absolute; inset: 0; z-index: -2;
+    background: url("assets/img/nen-trich-dan.jpg") 62% 40% / cover no-repeat;
+  }
+  .trich-dan::before { /* phủ đỏ ấm + tối dần sang phải cho chữ trích dẫn dễ đọc */
+    content: ""; position: absolute; inset: 0; z-index: -1;
     background:
-      linear-gradient(90deg, rgba(20, 6, 5, .35), rgba(20, 6, 5, .92) 60%),
-      url("assets/img/nen-trich-dan.jpg") center / cover no-repeat,
-      radial-gradient(ellipse 60% 70% at 30% 60%, #5a1210, #1a0605 75%);
+      linear-gradient(90deg, rgba(80, 8, 4, .18) 0%, rgba(70, 6, 3, .5) 45%, rgba(60, 5, 3, .86) 72%),
+      linear-gradient(180deg, rgba(110, 14, 8, .55) 0%, transparent 30%, transparent 80%, rgba(110, 14, 8, .5) 100%);
   }
-  .td-chan-dung { align-self: end; }
-  .td-chan-dung .anh { aspect-ratio: 3 / 4; border-radius: 0; background: transparent; }
-  .td-chan-dung .anh img {
-    -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
-            mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+  .td-ten {
+    position: absolute; left: clamp(16px, 5vw, 72px); right: clamp(16px, 5vw, 72px); top: clamp(28px, 6vh, 64px);
+    z-index: 2;
   }
-  .td-chan-dung .anh.cho-anh { border-radius: 14px 14px 0 0; border-bottom: 0; }
-  .td-noi-dung { align-self: center; padding-bottom: clamp(32px, 8vh, 96px); }
-  .td-ten { margin-bottom: clamp(36px, 6vh, 56px); }
-  .td-ten small { display: block; font-size: .78rem; font-weight: 600; letter-spacing: .4em; color: var(--vang); text-transform: uppercase; }
+  .td-ten small { display: block; font: 700 .8rem/1.4 var(--font-chu); letter-spacing: .38em; color: var(--chu); text-transform: uppercase; }
   .td-ten strong {
-    display: block; padding-top: .25em; margin-top: -.25em;
-    font-family: var(--font-tieu-de); font-weight: 900; text-transform: uppercase;
-    font-size: clamp(2rem, 5.4vw, 4.4rem); line-height: 1.05;
-    background: linear-gradient(180deg, var(--vang-nhat), var(--vang) 50%, var(--vang-dam));
-    -webkit-background-clip: text; background-clip: text; color: transparent;
+    display: block; margin-top: 6px; white-space: nowrap;
+    font-family: var(--font-tieu-de); font-weight: 400;
+    font-size: clamp(1.9rem, 5.6vw, 4.8rem); line-height: 1.05;
+    color: var(--vang);
+    text-shadow: 0 3px 0 rgba(90, 10, 4, .6), 0 12px 34px rgba(40, 0, 0, .5);
   }
+  .td-chan-dung { align-self: end; position: relative; z-index: 1; }
+  .td-chan-dung img {
+    width: min(100%, 520px); margin: 0 auto; display: block;
+    filter: drop-shadow(0 20px 40px rgba(30, 0, 0, .55));
+  }
+  .td-noi-dung { align-self: center; padding: clamp(110px, 18vh, 170px) 0 clamp(32px, 7vh, 80px); position: relative; z-index: 1; }
   .trich-dan blockquote {
-    position: relative; padding-left: clamp(18px, 3vw, 34px);
-    border-left: 1px solid rgba(243, 207, 122, .45);
-    font-family: var(--font-tieu-de); font-style: italic; font-weight: 600;
-    font-size: clamp(1.12rem, 1.9vw, 1.6rem); line-height: 1.6; color: var(--kem);
-    text-wrap: pretty;
+    position: relative; padding-left: clamp(18px, 3vw, 32px);
+    border-left: 2px solid rgba(255, 218, 106, .6);
+    font: italic 500 clamp(1.08rem, 1.7vw, 1.4rem)/1.75 var(--font-chu);
+    color: var(--chu); text-align: justify; text-align-last: left;
   }
-  .trich-dan blockquote::before {
-    content: "“"; position: absolute; left: -.08em; top: -.42em;
-    font-size: 4em; line-height: 1; color: rgba(243, 207, 122, .22); font-style: normal;
-  }
-  @media (max-width: 820px) {
-    .trich-dan { grid-template-columns: 1fr; padding-top: 56px; }
-    .td-noi-dung { padding-bottom: 0; order: -1; }
-    .td-chan-dung { max-width: 320px; margin: 0 auto; width: 100%; }
+  @media (max-width: 860px) {
+    .trich-dan { grid-template-columns: 1fr; padding-top: 0; }
+    .td-ten { position: static; padding-top: 40px; }
+    .td-ten strong { white-space: normal; }
+    .td-noi-dung { padding: 18px 0 8px; order: -1; }
+    .td-chan-dung img { width: min(78%, 360px); }
   }
 
   /* ---------- CHIẾC NÔI YÊU NƯỚC ---------- */
   .chiec-noi { overflow: hidden; }
   .chiec-noi .nam {
     position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-    font-family: var(--font-tieu-de); font-weight: 900; font-size: clamp(7rem, 26vw, 22rem); line-height: 1;
-    color: transparent; -webkit-text-stroke: 1px rgba(243, 207, 122, .14);
+    font-family: var(--font-tieu-de); font-size: clamp(7rem, 24vw, 20rem); line-height: 1;
+    color: transparent; -webkit-text-stroke: 1px rgba(255, 218, 106, .16);
     pointer-events: none; user-select: none; white-space: nowrap;
   }
 </style>
 </head>
 <body>
 <nav class="site-nav" aria-label="Điều hướng chính">
-  <a class="brand" href="index.html" aria-label="Cải lương đất Bắc — Trang chủ">
-    <svg viewBox="0 0 26 40" aria-hidden="true">
-      <defs><linearGradient id="bv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset=".5" stop-color="#f3cf7a"/><stop offset="1" stop-color="#b8812e"/></linearGradient></defs>
-      <rect x="11.6" y="2" width="2.8" height="20" rx="1" fill="url(#bv)"/>
-      <rect x="7" y="5" width="5" height="1.8" rx=".9" fill="url(#bv)"/><rect x="14" y="8" width="5" height="1.8" rx=".9" fill="url(#bv)"/>
-      <circle cx="13" cy="29" r="9.6" fill="#5a1a0b" stroke="url(#bv)" stroke-width="1.6"/>
-      <circle cx="13" cy="29" r="6.4" fill="none" stroke="#f3cf7a" stroke-opacity=".5" stroke-width=".7"/>
-      <rect x="9.5" y="33.5" width="7" height="1.6" rx=".8" fill="url(#bv)"/>
-    </svg>
-    <span class="brand-chu">Cải lương đất Bắc</span>
-  </a>
   <ul>
     <li><a href="index.html">Trang chủ</a></li>
     <li><a href="phan-1.html" aria-current="page">Phần 1</a></li>
@@ -248,105 +123,14 @@
 </nav>
 
 <main>
-  <!-- TIÊU ĐỀ PHẦN 1 (trên Wix: có thể xuất thành ảnh/video nền, hoặc nhúng HTML phần này) -->
-  <header class="p1-hero">
-    <div class="p1-dan" data-tilt>
-      <div class="float">
-        <svg viewBox="110 40 440 540" role="img" aria-label="Đàn nguyệt, cây đàn của sân khấu cải lương">
-          <defs>
-            <radialGradient id="mat" cx="36%" cy="30%" r="78%">
-              <stop offset="0" stop-color="#fff1c4"/>
-              <stop offset=".26" stop-color="#f0c66a"/>
-              <stop offset=".6" stop-color="#b07a26"/>
-              <stop offset="1" stop-color="#5a3608"/>
-            </radialGradient>
-            <linearGradient id="vien" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#fff3cf"/>
-              <stop offset=".38" stop-color="#d9a441"/>
-              <stop offset=".7" stop-color="#7a4e14"/>
-              <stop offset="1" stop-color="#f3cf7a"/>
-            </linearGradient>
-            <linearGradient id="can" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="#6b3a0c"/>
-              <stop offset=".5" stop-color="#e8b85a"/>
-              <stop offset="1" stop-color="#6b3a0c"/>
-            </linearGradient>
-            <linearGradient id="phim" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#fff3cf"/>
-              <stop offset="1" stop-color="#b8812e"/>
-            </linearGradient>
-            <radialGradient id="bong">
-              <stop offset="0" stop-color="#fff" stop-opacity=".6"/>
-              <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-            </radialGradient>
-            <!-- vệt sáng lướt qua bầu đàn một lần khi vào trang -->
-            <linearGradient id="quet" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="150" y2="0" gradientTransform="translate(-400 0)">
-              <stop offset="0" stop-color="#fff" stop-opacity="0"/>
-              <stop offset=".5" stop-color="#fffbe9" stop-opacity=".5"/>
-              <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-              <animateTransform attributeName="gradientTransform" type="translate" from="-400 0" to="820 0" begin="1.2s" dur="1.7s" fill="freeze"/>
-            </linearGradient>
-          </defs>
-          <g transform="rotate(32 300 400)">
-            <!-- tua đỏ -->
-            <path d="M330 36 C360 70 366 122 354 172" fill="none" stroke="#e02a2a" stroke-width="3.5"/>
-            <circle cx="354" cy="176" r="7" fill="url(#phim)"/>
-            <path d="M346 182 L362 182 L370 238 L338 238 Z" fill="#c8161f"/>
-            <rect x="342" y="190" width="24" height="4" fill="url(#phim)"/>
-            <!-- đầu đàn -->
-            <path d="M287 92 C280 60 286 30 310 16 C332 4 356 14 350 34 C345 50 324 50 320 38 C324 62 316 80 313 92 Z"
-                  fill="url(#can)" stroke="#fff3cf" stroke-opacity=".7" stroke-width="2.5" stroke-linejoin="round"/>
-            <!-- trục lên dây -->
-            <g fill="url(#phim)" stroke="#6a400f" stroke-width="1">
-              <rect x="246" y="48" width="44" height="10" rx="5"/><circle cx="246" cy="53" r="9"/>
-              <rect x="246" y="70" width="44" height="10" rx="5"/><circle cx="246" cy="75" r="9"/>
-              <rect x="310" y="58" width="44" height="10" rx="5"/><circle cx="354" cy="63" r="9"/>
-              <rect x="310" y="80" width="44" height="10" rx="5"/><circle cx="354" cy="85" r="9"/>
-            </g>
-            <!-- cần đàn + phím cao -->
-            <rect x="286" y="88" width="28" height="172" rx="6" fill="url(#can)" stroke="#fff3cf" stroke-opacity=".5" stroke-width="1.5"/>
-            <g fill="url(#phim)" stroke="#6a400f" stroke-width="1">
-              <rect x="278" y="112" width="44" height="10" rx="3"/>
-              <rect x="278" y="136" width="44" height="10" rx="3"/>
-              <rect x="278" y="158" width="44" height="10" rx="3"/>
-              <rect x="278" y="178" width="44" height="10" rx="3"/>
-              <rect x="278" y="196" width="44" height="10" rx="3"/>
-              <rect x="278" y="212" width="44" height="10" rx="3"/>
-              <rect x="278" y="226" width="44" height="10" rx="3"/>
-              <rect x="278" y="240" width="44" height="10" rx="3"/>
-            </g>
-            <!-- bầu đàn tròn như mặt trăng (thay đĩa trống đồng của ref) -->
-            <circle cx="300" cy="400" r="165" fill="url(#mat)"/>
-            <circle cx="300" cy="400" r="160" fill="none" stroke="url(#vien)" stroke-width="13"/>
-            <circle cx="300" cy="400" r="143" fill="none" stroke="#5a3608" stroke-opacity=".55" stroke-width="2"/>
-            <circle cx="300" cy="400" r="135" fill="none" stroke="#fff3cf" stroke-opacity=".55" stroke-width="1.6" stroke-dasharray="3 7"/>
-            <circle cx="300" cy="400" r="118" fill="none" stroke="#5a3608" stroke-opacity=".45" stroke-width="10" stroke-dasharray="4 26.9"/>
-            <circle cx="300" cy="400" r="100" fill="none" stroke="#5a3608" stroke-opacity=".4" stroke-width="1.6"/>
-            <g transform="translate(300 400)" fill="none" stroke="#5a3608" stroke-opacity=".35" stroke-width="5" stroke-linecap="square">
-              <circle r="64"/>
-              <path d="M-38 -38 H38 V38 H-22 V-22 H22 V22 H-6"/>
-              <path d="M-52 0 H-40 M52 0 H40 M0 -52 V-40 M0 52 V40"/>
-            </g>
-            <!-- phím trên bầu, ngựa đàn, dây -->
-            <g fill="url(#phim)" stroke="#6a400f" stroke-width="1">
-              <rect x="280" y="264" width="40" height="9" rx="3"/>
-              <rect x="281" y="286" width="38" height="9" rx="3"/>
-              <rect x="260" y="510" width="80" height="13" rx="4"/>
-            </g>
-            <line x1="295" y1="96" x2="295" y2="516" stroke="#fffbe9" stroke-width="1.4" stroke-opacity=".9"/>
-            <line x1="305" y1="96" x2="305" y2="516" stroke="#fffbe9" stroke-width="1.4" stroke-opacity=".9"/>
-            <!-- ánh phản chiếu -->
-            <ellipse cx="236" cy="326" rx="96" ry="52" fill="url(#bong)" transform="rotate(-34 236 326)"/>
-            <circle class="quet" cx="300" cy="400" r="162" fill="url(#quet)"/>
-          </g>
-        </svg>
-      </div>
-      <span class="p1-so" aria-hidden="true">1</span>
+  <!-- TIÊU ĐỀ PHẦN 1: nửa màn hình, số 1, ảnh rạp Chuông Vàng chìm dưới nền đỏ -->
+  <header class="tieu-de-phan">
+    <div class="nen" style="background-image:url('assets/img/chuong-vang.jpg')" aria-hidden="true"></div>
+    <div>
+      <span class="so" aria-hidden="true">1</span>
+      <h1><span>Hồi ức trăm năm</span><span class="sr">: </span><span>Hành trình cải lương đất Bắc</span></h1>
+      <span class="vien-hoa" aria-hidden="true"></span>
     </div>
-    <h1 class="p1-h1">
-      <span class="l1">Hồi ức trăm năm</span><span class="sr">: </span>
-      <span class="l2">Hành trình cải lương đất Bắc</span>
-    </h1>
   </header>
 
   <!-- NHỊP CHÂN CỦA NHỮNG GÁNH HÁT -->
@@ -358,11 +142,10 @@
       </div>
     </div>
 
-    <!-- THAY ANH: đặt file đúng tên dưới đây vào assets/img/ -->
     <div class="hang-anh wrap-wide reveal-anh an-neu-thieu">
-      <figure class="anh" data-ten="chuông vàng.png"><img src="assets/img/chuong-vang.jpg" alt="Rạp Chuông Vàng, 72 Hàng Bạc" loading="lazy"></figure>
-      <figure class="anh" data-ten="chuông vàng 2.jpg"><img src="assets/img/chuong-vang-2.jpg" alt="Rạp Chuông Vàng" loading="lazy"></figure>
-      <figure class="anh" data-ten="xem ca ngạc.jpg"><img src="assets/img/xem-ca-ngac.jpg" alt="Khán giả xem ca ngạc" loading="lazy"></figure>
+      <figure class="anh bw" data-ten="chuông vàng.png"><img src="assets/img/chuong-vang.jpg" alt="Rạp Chuông Vàng, 72 Hàng Bạc, ảnh xưa" loading="lazy"></figure>
+      <figure class="anh" data-ten="chuông vàng 2.jpg"><img src="assets/img/chuong-vang-2.jpg" alt="Mặt tiền rạp Chuông Vàng, Nhà hát Cải lương Hà Nội" loading="lazy"></figure>
+      <figure class="anh" data-ten="xem ca ngạc.jpg"><img src="assets/img/xem-ca-ngac.jpg" alt="Khán giả xem diễn ca ngạc" loading="lazy"></figure>
     </div>
 
     <div class="the-chu reveal">
@@ -372,43 +155,56 @@
     </div>
 
     <div class="anh-xien wrap-wide reveal-anh an-neu-thieu">
-      <figure class="anh" data-ten="sân khấu cải lương 1.jpg"><img src="assets/img/san-khau-cai-luong-1.jpg" alt="Sân khấu cải lương" loading="lazy"></figure>
-      <figure class="anh" data-ten="sân khấu cải lương 2.jpg"><img src="assets/img/san-khau-cai-luong-2.jpg" alt="Sân khấu cải lương" loading="lazy"></figure>
-      <figure class="anh" data-ten="sân khấu cải lương 3.jpg"><img src="assets/img/san-khau-cai-luong-3.jpg" alt="Sân khấu cải lương" loading="lazy"></figure>
-      <figure class="anh" data-ten="sân khấu cải lương 4.jpg"><img src="assets/img/san-khau-cai-luong-4.jpg" alt="Sân khấu cải lương" loading="lazy"></figure>
+      <figure class="anh" data-ten="sân khấu cải lương 1.jpg"><img src="assets/img/san-khau-cai-luong-1.jpg" alt="Đôi nghệ sĩ trên sân khấu cải lương xưa" loading="lazy"></figure>
+      <figure class="anh" data-ten="sân khấu cải lương 2.jpg"><img src="assets/img/san-khau-cai-luong-2.jpg" alt="Một lớp diễn cải lương với nhiều diễn viên" loading="lazy"></figure>
+      <figure class="anh" data-ten="sân khấu cải lương 3.jpg"><img src="assets/img/san-khau-cai-luong-3.jpg" alt="Ba nghệ sĩ trong trang phục cổ trước phông cảnh" loading="lazy"></figure>
+      <figure class="anh" data-ten="sân khấu cải lương 4.jpg"><img src="assets/img/san-khau-cai-luong-4.jpg" alt="Ba nghệ sĩ cải lương trên sân khấu thời kỳ đầu" loading="lazy"></figure>
     </div>
-    <p class="nguon center wrap-wide">Ảnh: sưu tầm</p>
+    <p class="chu-thich wrap-wide">Ảnh: sưu tầm</p>
   </section>
 
-  <!-- Khối nhúng 3: timeline "Theo dấu chân gánh hát" (trên Wix: Embed HTML, chiều cao cố định) -->
-  <section class="tl-wrap" aria-label="Theo dấu chân gánh hát">
+  <!-- Timeline "Theo dấu chân gánh hát" -->
+  <section class="tl-wrap nen-do-dam" aria-label="Theo dấu chân gánh hát">
     <iframe class="embed embed-auto" src="phan-1-timeline/index.html"
             title="Theo dấu chân gánh hát: các mốc 1920 đến 1976"></iframe>
   </section>
 
   <!-- PHONG VỊ TAO NHÃ -->
-  <section class="section phong-vi">
-    <div class="pv-grid prose">
-      <h2 class="h-section reveal">Phong vị tao nhã của cải lương phương Bắc</h2>
-      <p class="p1">Khi cải lương theo chân các gánh hát ra Bắc, những nghệ sĩ Nam kỳ đã chinh phục khán giả đất Bắc kỳ và lấn sân cả hát bội lẫn hát chèo. Đó là cuộc gặp gỡ giữa tiếng hát Nam Bộ với thẩm mỹ của người Tràng An, vốn trọng sự thanh nhã, tiết chế và tinh tế. Từ cuộc gặp ấy, cải lương đất Bắc dần hình thành một sắc thái riêng. Nếu cải lương Nam Bộ thường được nhắc đến với chất mộc mạc, phóng khoáng và những câu ca ngân dài mùi mẫn, thì trên sân khấu Hà Nội, người nghệ sĩ có xu hướng chú trọng hơn đến sự kín đáo, chỉn chu và chiều sâu trong cảm xúc.</p>
-      <p class="p2">Sau năm 1954, những nghệ sĩ miền Nam tập kết ra Bắc, như NSƯT Nguyễn Ngọc Bạch, tiếp tục đưa cải lương đến gần hơn với khán giả Thủ đô. Về sau, sân khấu cải lương phía Bắc ngày càng hướng đến những đề tài lịch sử và các nhân vật danh nhân, như vua Trần Nhân Tông, Mai Hắc Đế hay các vị vua triều Lê, mang không khí trang trọng và giàu chất sử thi. Sự khác biệt thẩm mỹ giữa hai miền cũng được giới chuyên môn nhận ra mỗi khi cùng một đề tài được dựng theo hai cách.</p>
+  <section class="section nen-do">
+    <div class="the-chu reveal">
+      <h2 class="h-section center">Phong vị tao nhã của cải lương phương Bắc</h2>
+      <div class="prose">
+        <p>Khi cải lương theo chân các gánh hát ra Bắc, những nghệ sĩ Nam kỳ đã chinh phục khán giả đất Bắc kỳ và lấn sân cả hát bội lẫn hát chèo. Đó là cuộc gặp gỡ giữa tiếng hát Nam Bộ với thẩm mỹ của người Tràng An, vốn trọng sự thanh nhã, tiết chế và tinh tế. Từ cuộc gặp ấy, cải lương đất Bắc dần hình thành một sắc thái riêng. Nếu cải lương Nam Bộ thường được nhắc đến với chất mộc mạc, phóng khoáng và những câu ca ngân dài mùi mẫn, thì trên sân khấu Hà Nội, người nghệ sĩ có xu hướng chú trọng hơn đến sự kín đáo, chỉn chu và chiều sâu trong cảm xúc.</p>
+      </div>
+    </div>
+
+    <div class="hai-cot pv-hai">
+      <div class="the-chu reveal">
+        <div class="prose">
+          <p>Sau năm 1954, những nghệ sĩ miền Nam tập kết ra Bắc, như NSƯT Nguyễn Ngọc Bạch, tiếp tục đưa cải lương đến gần hơn với khán giả Thủ đô. Về sau, sân khấu cải lương phía Bắc ngày càng hướng đến những đề tài lịch sử và các nhân vật danh nhân, như vua Trần Nhân Tông, Mai Hắc Đế hay các vị vua triều Lê, mang không khí trang trọng và giàu chất sử thi. Sự khác biệt thẩm mỹ giữa hai miền cũng được giới chuyên môn nhận ra mỗi khi cùng một đề tài được dựng theo hai cách.</p>
+        </div>
+      </div>
       <div class="pv-anh reveal" data-delay="1">
         <figure class="anh" data-ten="NSUT Nguyễn Ngọc Bạch.jpg"><img src="assets/img/nsut-nguyen-ngoc-bach.jpg" alt="Chân dung NSƯT Nguyễn Ngọc Bạch" loading="lazy"></figure>
-        <p class="ten">NSƯT Nguyễn Ngọc Bạch</p>
-        <p class="nguon">Ảnh: sưu tầm</p>
+        <p class="chu-thich">NSƯT Nguyễn Ngọc Bạch · Ảnh: sưu tầm</p>
       </div>
-      <p class="p3">Tiếng Hà Nội với hệ thanh điệu rõ ràng, sắc nét cũng đặt ra yêu cầu riêng cho nghệ sĩ khi nhả chữ trong câu ca, để lời ca tròn vành, rõ nghĩa và không sai lệch dấu giọng. Cách diễn xuất vì thế thường được nhìn nhận là tiết chế hơn, khi nỗi đau được gửi vào ánh mắt, nét môi, hơn là những cử chỉ ồn ào. Chính sự tiết chế ấy tạo nên phong vị tao nhã mà khán giả Hà Nội xưa tìm thấy ở cải lương phương Bắc.</p>
+    </div>
+
+    <div class="the-chu reveal" style="margin-top: clamp(24px, 4vh, 40px)">
+      <div class="prose">
+        <p>Tiếng Hà Nội với hệ thanh điệu rõ ràng, sắc nét cũng đặt ra yêu cầu riêng cho nghệ sĩ khi nhả chữ trong câu ca, để lời ca tròn vành, rõ nghĩa và không sai lệch dấu giọng. Cách diễn xuất vì thế thường được nhìn nhận là tiết chế hơn, khi nỗi đau được gửi vào ánh mắt, nét môi, hơn là những cử chỉ ồn ào. Chính sự tiết chế ấy tạo nên phong vị tao nhã mà khán giả Hà Nội xưa tìm thấy ở cải lương phương Bắc.</p>
+      </div>
     </div>
   </section>
 
-  <!-- TRÍCH DẪN NSND HOÀNG QUỲNH MAI: ảnh trích dẫn cả màn hình, cắt lấy chân dung -->
+  <!-- TRÍCH DẪN NSND HOÀNG QUỲNH MAI: chân dung tách nền ghép trên ảnh nền back.jpg của nhóm -->
   <section class="trich-dan" id="khoi-trich-dan" aria-label="Trích dẫn NSND Hoàng Quỳnh Mai">
+    <div class="nen-anh" aria-hidden="true"></div>
+    <p class="td-ten reveal"><small>Nghệ sĩ Nhân dân</small><strong>Hoàng Quỳnh Mai</strong></p>
     <div class="td-chan-dung reveal">
-      <!-- Chân dung đã tách nền từ ảnh "hoàng quỳnh mai.jpg" của nhóm -->
-      <figure class="anh" data-ten="hoàng quỳnh mai.jpg (tách nền)"><img src="assets/img/nsnd-hoang-quynh-mai.webp" alt="Chân dung NSND Hoàng Quỳnh Mai" loading="lazy"></figure>
+      <img src="assets/img/nsnd-hoang-quynh-mai.webp" alt="Chân dung NSND Hoàng Quỳnh Mai" loading="lazy">
     </div>
     <div class="td-noi-dung reveal" data-delay="1">
-      <p class="td-ten"><small>Nghệ sĩ Nhân dân</small><strong>Hoàng Quỳnh Mai</strong></p>
       <blockquote>
         <p>“Cải lương Bắc khi bén rễ vào mảnh đất ngàn năm văn hiến đã giao thoa với các loại hình nghệ thuật bác học và dân gian bản địa, tạo nên một khuôn mẫu hàn lâm, lãng mạn nhưng đầy tinh tế. Điểm nhấn của phong cách này là kỹ thuật nhả chữ ‘tròn vành rõ chữ’, ca từ trau chuốt giàu chất văn học và luôn giữ vững cốt cách của sân khấu cải lương Cách mạng.”</p>
       </blockquote>
@@ -429,7 +225,8 @@
 
   <nav class="chuong" aria-label="Đi tới các phần">
     <ul>
-      <li><a href="phan-2.html"><small>Phần 2</small>Thanh âm, sắc màu và kỹ nghệ biểu diễn</a></li>
+      <li><a href="phan-2.html"><small>Phần 2</small>Thanh âm, sắc màu</a></li>
+      <li><a href="phan-3.html"><small>Phần 3</small>Tiếng vọng không gian số</a></li>
       <li><a href="index.html"><small>Về</small>Trang chủ</a></li>
     </ul>
   </nav>
@@ -437,7 +234,7 @@
 
 <footer class="site-foot">
   Megastory “Cải lương đất Bắc — Từ mạch nguồn di sản tới thanh âm thời đại” · Đồ án Thiết kế đồ họa<br>
-  Ảnh: sưu tầm.
+  Ảnh: sưu tầm. Font tiêu đề: Lạc Tự (Lost Type 2023) của Mack Trinh và Đức-Hải Đinh.
 </footer>
 
 <script src="assets/js/site.js"></script>

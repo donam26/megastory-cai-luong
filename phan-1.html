@@ -52,54 +52,59 @@
   .pv-anh .chu-thich { margin-top: 8px; }
   @media (max-width: 860px) { .pv-anh .anh { aspect-ratio: 4 / 5; flex: none; max-width: 420px; margin: 0 auto; width: 100%; } }
 
-  /* ---------- TRÍCH DẪN NSND (ref: chân dung tách nền ghép trên ảnh nền của nhóm) ---------- */
-  .trich-dan {
-    position: relative; overflow: hidden; isolation: isolate;
-    min-height: max(560px, calc(var(--vh) * 92));
-    display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: end;
-    padding: clamp(40px, 7vh, 80px) clamp(16px, 5vw, 72px) 0;
+  /* ---------- TRÍCH DẪN NSND (góp ý lần 2: một thẻ gọn như ref "Phạm Trí Khang", không tràn cả trang;
+     chân dung nhỏ hơn, đặt bên trái vì cô quay người sang trái; tên to phía trên, trích dẫn bên phải) ---------- */
+  .trich-dan { padding: clamp(40px, 8vh, 88px) var(--le); }
+  .td-the {
+    position: relative; isolation: isolate; overflow: hidden; container-type: inline-size;
+    max-width: 1000px; margin: 0 auto; aspect-ratio: 5 / 3; border-radius: 22px;
+    display: grid; grid-template-columns: 41% minmax(0, 1fr);
     background: var(--do-toi);
+    box-shadow: 0 30px 70px rgba(40, 0, 0, .45), inset 0 0 0 1px rgba(255, 218, 106, .16);
   }
-  .trich-dan .nen-anh {
+  .td-the .nen-anh {
     position: absolute; inset: 0; z-index: -2;
-    background: url("assets/img/nen-trich-dan.jpg") 62% 40% / cover no-repeat;
+    background: url("assets/img/nen-trich-dan.jpg") 46% 36% / cover no-repeat;
   }
-  .trich-dan::before { /* phủ đỏ ấm + tối dần sang phải cho chữ trích dẫn dễ đọc */
-    content: ""; position: absolute; inset: 0; z-index: -1;
+  .td-the::before { /* phủ đỏ ấm, tối dần sang phải cho chữ trích dẫn dễ đọc */
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background:
-      linear-gradient(90deg, rgba(80, 8, 4, .18) 0%, rgba(70, 6, 3, .5) 45%, rgba(60, 5, 3, .86) 72%),
-      linear-gradient(180deg, rgba(110, 14, 8, .55) 0%, transparent 30%, transparent 80%, rgba(110, 14, 8, .5) 100%);
+      radial-gradient(ellipse 52% 58% at 14% 100%, rgba(118, 16, 8, .92), rgba(118, 16, 8, 0) 72%),
+      linear-gradient(90deg, rgba(96, 12, 6, .42) 0%, rgba(78, 9, 5, .58) 40%, rgba(58, 6, 3, .86) 66%, rgba(52, 5, 3, .92) 100%),
+      linear-gradient(180deg, rgba(60, 6, 3, .55) 0%, transparent 34%);
   }
-  .td-ten {
-    position: absolute; left: clamp(16px, 5vw, 72px); right: clamp(16px, 5vw, 72px); top: clamp(28px, 6vh, 64px);
-    z-index: 2;
-  }
-  .td-ten small { display: block; font: 700 .8rem/1.4 var(--font-chu); letter-spacing: .38em; color: var(--chu); text-transform: uppercase; }
+  .td-ten { position: absolute; left: 5.2%; right: 5%; top: 6.4%; z-index: 3; }
+  .td-ten small { display: block; font: 700 clamp(.68rem, 1.25cqi, .8rem)/1.4 var(--font-chu); letter-spacing: .36em; color: var(--chu); text-transform: uppercase; }
   .td-ten strong {
-    display: block; margin-top: 6px; white-space: nowrap;
+    display: block; margin-top: .12em; white-space: nowrap;
     font-family: var(--font-tieu-de); font-weight: 400;
-    font-size: clamp(1.9rem, 5.6vw, 4.8rem); line-height: 1.05;
-    color: var(--vang);
-    text-shadow: 0 3px 0 rgba(90, 10, 4, .6), 0 12px 34px rgba(40, 0, 0, .5);
+    font-size: 6.6cqi; line-height: 1.05; color: var(--vang);
+    text-shadow: 0 3px 0 rgba(90, 10, 4, .55), 0 10px 30px rgba(40, 0, 0, .5);
   }
-  .td-chan-dung { align-self: end; position: relative; z-index: 1; }
+  .td-chan-dung { position: relative; z-index: 2; align-self: end; height: 100%; }
   .td-chan-dung img {
-    width: min(100%, 520px); margin: 0 auto; display: block;
-    filter: drop-shadow(0 20px 40px rgba(30, 0, 0, .55));
+    position: absolute; left: 6%; bottom: 0; height: 80%; width: auto; max-width: none;
+    filter: drop-shadow(0 18px 34px rgba(30, 0, 0, .55));
   }
-  .td-noi-dung { align-self: center; padding: clamp(110px, 18vh, 170px) 0 clamp(32px, 7vh, 80px); position: relative; z-index: 1; }
+  .td-noi-dung { position: relative; z-index: 1; align-self: center; padding: 15cqi 6.5cqi 5cqi 2cqi; }
   .trich-dan blockquote {
-    position: relative; padding-left: clamp(18px, 3vw, 32px);
+    padding-left: clamp(16px, 2.6cqi, 26px);
     border-left: 2px solid rgba(255, 218, 106, .6);
-    font: italic 500 clamp(1.08rem, 1.7vw, 1.4rem)/1.75 var(--font-chu);
+    font: italic 500 clamp(1rem, 1.95cqi, 1.22rem)/1.72 var(--font-chu);
     color: var(--chu); text-align: justify; text-align-last: left;
   }
-  @media (max-width: 860px) {
-    .trich-dan { grid-template-columns: minmax(0, 1fr); padding-top: 0; }
-    .td-ten { position: static; padding-top: 40px; order: -2; }
-    .td-ten strong { font-size: min(7vw, 2.6rem); }
-    .td-noi-dung { padding: 18px 0 8px; order: -1; }
-    .td-chan-dung img { width: min(78%, 360px); }
+  @media (max-width: 760px) {
+    .trich-dan { padding-top: 36px; padding-bottom: 36px; }
+    .td-the { aspect-ratio: auto; grid-template-columns: minmax(0, 1fr); border-radius: 18px; }
+    .td-the .nen-anh { background-position: 52% 30%; }
+    .td-the::before {
+      background: linear-gradient(180deg, rgba(58, 6, 3, .9) 0%, rgba(62, 7, 4, .8) 52%, rgba(96, 12, 6, .45) 78%, rgba(96, 12, 6, .3) 100%);
+    }
+    .td-ten { position: static; padding: 26px 22px 0; }
+    .td-ten strong { font-size: 6.9cqi; }
+    .td-noi-dung { padding: 18px 22px 6px; }
+    .td-chan-dung { height: auto; order: 2; }
+    .td-chan-dung img { position: static; height: auto; width: min(62%, 270px); margin-left: 4%; }
   }
 
   /* ---------- CHIẾC NÔI YÊU NƯỚC ---------- */
@@ -197,18 +202,18 @@
     </div>
   </section>
 
-  <!-- TRÍCH DẪN NSND HOÀNG QUỲNH MAI: chân dung tách nền ghép trên ảnh nền back.jpg của nhóm -->
-  <section class="trich-dan" id="khoi-trich-dan" aria-label="Trích dẫn NSND Hoàng Quỳnh Mai">
-    <div class="nen-anh" aria-hidden="true"></div>
-    <p class="td-ten reveal"><small>Nghệ sĩ Nhân dân</small><strong>Hoàng Quỳnh Mai</strong></p>
-    <div class="td-chan-dung reveal">
-      <img src="assets/img/nsnd-hoang-quynh-mai.webp" alt="Chân dung NSND Hoàng Quỳnh Mai" loading="lazy">
-    </div>
-    <div class="td-noi-dung reveal" data-delay="1">
-      <blockquote>
+  <!-- TRÍCH DẪN NSND HOÀNG QUỲNH MAI: một thẻ gọn (ref của nhóm), chân dung tách nền bên trái, ảnh nền back.jpg trong thẻ -->
+  <section class="trich-dan nen-do" id="khoi-trich-dan" aria-label="Trích dẫn NSND Hoàng Quỳnh Mai">
+    <figure class="td-the reveal">
+      <div class="nen-anh" aria-hidden="true"></div>
+      <p class="td-ten"><small>Nghệ sĩ Nhân dân</small><strong>Hoàng Quỳnh Mai</strong></p>
+      <div class="td-chan-dung">
+        <img src="assets/img/nsnd-hoang-quynh-mai.webp" width="708" height="1038" alt="Chân dung NSND Hoàng Quỳnh Mai" loading="lazy">
+      </div>
+      <div class="td-noi-dung"><blockquote>
         <p>“Cải lương Bắc khi bén rễ vào mảnh đất ngàn năm văn hiến đã giao thoa với các loại hình nghệ thuật bác học và dân gian bản địa, tạo nên một khuôn mẫu hàn lâm, lãng mạn nhưng đầy tinh tế. Điểm nhấn của phong cách này là kỹ thuật nhả chữ ‘tròn vành rõ chữ’, ca từ trau chuốt giàu chất văn học và luôn giữ vững cốt cách của sân khấu cải lương Cách mạng.”</p>
-      </blockquote>
-    </div>
+      </blockquote></div>
+    </figure>
   </section>
 
   <!-- CHIẾC NÔI YÊU NƯỚC -->
@@ -225,7 +230,7 @@
 
   <nav class="chuong" aria-label="Đi tới các phần">
     <ul>
-      <li><a href="phan-2.html"><small>Phần 2</small>Thanh âm, sắc màu</a></li>
+      <li><a href="phan-2.html"><small>Phần 2</small>Thanh âm, sắc màu, kỹ nghệ</a></li>
       <li><a href="phan-3.html"><small>Phần 3</small>Tiếng vọng không gian số</a></li>
       <li><a href="index.html"><small>Về</small>Trang chủ</a></li>
     </ul>
@@ -238,5 +243,6 @@
 </footer>
 
 <script src="assets/js/site.js"></script>
+<script src="assets/js/den-chuot.js"></script>
 </body>
 </html>

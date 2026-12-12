@@ -16,16 +16,35 @@
   .anh-lon { max-width: 1060px; margin: clamp(24px, 4vh, 40px) auto 0; }
   .anh-lon .anh { aspect-ratio: 3 / 2; border-radius: 20px; box-shadow: 0 24px 60px rgba(50, 0, 0, .4); }
 
-  /* ---------- HẬU TRƯỜNG: chữ trái, nhiều ảnh dọc bên phải ---------- */
+  /* ---------- HẬU TRƯỜNG: chữ trái, ba ảnh dọc so le bên phải (sheet ô C5: hautruong1, IMG_9259, IMG_9277).
+     Ảnh nào chưa có file thì tự ẩn và khung dàn lại theo số ảnh còn (data-so, site.js) ---------- */
   .hau-truong { align-items: center; }
-  .anh-doc { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .anh-doc .anh { aspect-ratio: 2 / 3; box-shadow: 0 18px 40px rgba(50, 0, 0, .38); }
-  .anh-doc .anh:nth-child(2) { margin-top: clamp(28px, 5vw, 56px); }
-  .anh-doc + .chu-thich { margin-top: 10px; }
+  @media (min-width: 861px) { .hau-truong { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  .anh-doc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
+  .anh-doc[data-so="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .anh-doc[data-so="1"] { grid-template-columns: minmax(0, 1fr); max-width: 300px; margin-left: auto; }
+  .anh-doc .anh { aspect-ratio: 3 / 5; box-shadow: 0 18px 40px rgba(50, 0, 0, .38); }
+  .anh-doc .anh:nth-child(2) { margin-top: clamp(32px, 6vw, 64px); }
+  .anh-doc .anh:nth-child(3) { margin-top: clamp(14px, 2.6vw, 28px); }
+  @media (max-width: 860px) { .anh-doc { gap: 8px; } }
+
+  /* ---------- ĐỘI NGŨ THỰC HIỆN (góp ý lần 2, mục 5: ngay sau video graphic) ---------- */
+  .doi-ngu { padding: clamp(40px, 7vh, 72px) var(--le) clamp(36px, 6vh, 60px); text-align: center; }
+  .doi-ngu h2 {
+    font: 400 clamp(1.15rem, 2.2vw, 1.6rem)/1.2 var(--font-tieu-de); letter-spacing: .06em;
+    text-transform: uppercase; color: var(--vang);
+  }
+  .doi-ngu h2::after { content: ""; display: block; width: 56px; height: 1px; margin: 14px auto 0; background: var(--vang); opacity: .6; }
+  .doi-ngu ul {
+    list-style: none; padding: 0; margin: 18px auto 0; max-width: 760px;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 10px clamp(22px, 3vw, 36px);
+    font: 600 clamp(1rem, 1.5vw, 1.15rem)/1.4 var(--font-chu); color: var(--chu);
+  }
 
   /* ---------- KẾT: video graphic ---------- */
   .vg { max-width: 1000px; margin: clamp(24px, 4vh, 40px) auto 0; }
   .vg .video-the { width: 100%; }
+  .vg video::cue { font-family: "Quicksand", system-ui, sans-serif; font-weight: 600; color: #fff4e2; background: rgba(46, 4, 2, .72); }
   .if-wrap { padding: clamp(8px, 2vh, 20px) 0 clamp(36px, 6vh, 64px); }
 </style>
 </head>
@@ -71,7 +90,8 @@
         </div>
       </div>
       <div class="cot-media">
-        <div class="anh-doc reveal-anh">
+        <div class="anh-doc an-neu-thieu reveal-anh">
+          <figure class="anh"><img src="assets/img/p3/hau-truong-3.jpg" alt="Nghệ sĩ áo vàng kẻ lông mày trước gương trong hậu trường" loading="lazy" style="object-position: 50% 18%"></figure>
           <figure class="anh"><img src="assets/img/p3/hau-truong.jpg" alt="Nghệ sĩ đội khăn vấn trang điểm trong hậu trường" loading="lazy"></figure>
           <figure class="anh"><img src="assets/img/p3/hau-truong-2.jpg" alt="Nghệ sĩ đánh phấn trước giờ diễn" loading="lazy"></figure>
         </div>
@@ -106,24 +126,37 @@
       </div>
     </div>
 
-    <!-- VIDEO GRAPHIC (brief ô D11, nhóm đang dựng). Khi có file: assets/video/video-graphic-p3.mp4,
-         thay khối .cho-video bằng <div class="video-the ngang"><video ...></div> -->
+    <!-- VIDEO GRAPHIC (brief ô D11, doc "BRIEF VIDEO GRAPHIC"): 4 cảnh, lời đọc + phụ đề tiếng Việt.
+         Nguồn Remotion để dựng lại: video-graphic/ (không đăng lên web) -->
     <div class="vg reveal" id="khoi-video-graphic">
-      <div class="video-the ngang cho-video" role="img" aria-label="Chỗ dành cho video graphic của phần 3, nhóm đang dựng">
-        <div>
-          <div class="nut-play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></div>
-          <b>Video graphic</b>
-          <span>Nhóm đang dựng · sẽ cập nhật</span>
-        </div>
+      <div class="video-the ngang">
+        <video src="assets/video/video-graphic-p3.mp4" poster="assets/video/video-graphic-p3.jpg" muted playsinline preload="metadata" data-tu-chay data-tu-dau
+               aria-label="Video graphic: Tiếng chuông vàng tiếp nối, tuyên ngôn bất diệt của văn hóa Thăng Long">
+          <track kind="subtitles" srclang="vi" label="Tiếng Việt" src="assets/video/video-graphic-p3.vi.vtt" default>
+        </video>
+        <button class="bat-tieng" type="button">🔊 Bật tiếng, xem từ đầu</button>
       </div>
+      <p class="chu-thich">Video graphic · Tiếng chuông vàng tiếp nối: Tuyên ngôn bất diệt của văn hóa Thăng Long</p>
     </div>
+  </section>
+
+  <!-- ĐỘI NGŨ THỰC HIỆN (góp ý lần 2, mục 5) -->
+  <section class="doi-ngu nen-do-dam" aria-labelledby="h-doi-ngu">
+    <h2 id="h-doi-ngu">Đội ngũ thực hiện</h2>
+    <ul>
+      <li>Quỳnh Anh</li>
+      <li>Bạch Cúc</li>
+      <li>Chu Linh</li>
+      <li>Bích Phượng</li>
+      <li>Yến Vi</li>
+    </ul>
   </section>
 
   <nav class="chuong" aria-label="Đi tới các phần">
     <ul>
       <li><a href="index.html"><small>Về</small>Trang chủ</a></li>
       <li><a href="phan-1.html"><small>Phần 1</small>Hồi ức trăm năm</a></li>
-      <li><a href="phan-2.html"><small>Phần 2</small>Thanh âm, sắc màu</a></li>
+      <li><a href="phan-2.html"><small>Phần 2</small>Thanh âm, sắc màu, kỹ nghệ</a></li>
     </ul>
   </nav>
 </main>
@@ -134,5 +167,6 @@
 </footer>
 
 <script src="assets/js/site.js"></script>
+<script src="assets/js/den-chuot.js"></script>
 </body>
 </html>

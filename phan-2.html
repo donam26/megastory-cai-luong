@@ -20,13 +20,12 @@
   .pt-anh .anh { aspect-ratio: 461 / 696; max-width: 360px; margin: 0 auto; box-shadow: 0 18px 40px rgba(50, 0, 0, .35); }
   .mat-na { list-style: none; padding: 0; margin-top: 1em; display: grid; gap: 10px; }
   .mat-na li {
-    display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: center;
+    display: block;
     padding: 12px 16px; border-radius: 14px;
     background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 218, 106, .2);
     font-size: clamp(.98rem, 1.15vw, 1.06rem); line-height: 1.7; color: var(--chu-nhat);
   }
   .mat-na strong { color: var(--vang); font-weight: 700; }
-  .mat-na svg { width: 44px; height: 44px; display: block; }
 
   /* ---------- BỘ ẢNH PHỤC TRANG: lưới đều 5 cột × 2 hàng, ảnh ngang chiếm 2 ô ---------- */
   .bo-anh {
@@ -117,15 +116,12 @@
         <p>Nghệ thuật hóa trang mặt nạ nhân vật cũng tuân thủ những quy ước tạo hình nghiêm ngặt mang tính biểu trưng cao:</p>
         <ul class="mat-na">
           <li>
-            <svg viewBox="0 0 46 46" aria-hidden="true"><ellipse cx="23" cy="24" rx="16" ry="20" fill="#c41d22" stroke="#ffda6a" stroke-width="1.5"/><path d="M13 20q5-4 9 0M24 20q5-4 9 0" stroke="#1a0505" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M18 33q5 3 10 0" stroke="#1a0505" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
             <span><strong>Mặt đỏ:</strong> Tượng trưng cho bậc trung thần, nghĩa khí ngút trời, quang minh chính đại.</span>
           </li>
           <li>
-            <svg viewBox="0 0 46 46" aria-hidden="true"><ellipse cx="23" cy="24" rx="16" ry="20" fill="#f4efe6" stroke="#ffda6a" stroke-width="1.5"/><path d="M12 22l9-4M34 22l-9-4" stroke="#1a0505" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M17 34q6-3 12 0" stroke="#1a0505" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
             <span><strong>Mặt trắng bệch:</strong> Biểu thị kẻ mưu mô xảo quyệt, phản trắc, gian thần lộng quyền.</span>
           </li>
           <li>
-            <svg viewBox="0 0 46 46" aria-hidden="true"><ellipse cx="23" cy="24" rx="16" ry="20" fill="#e9c9a3" stroke="#ffda6a" stroke-width="1.5"/><path d="M11 23q5-3 10-1l5-6M35 23q-5-3-10-1l-5-6" stroke="#1a0505" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 33q4 2 8 0" stroke="#a3141c" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
             <span><strong>Đường kẻ đuôi mắt vút cao (mắt phụng):</strong> Tạo nét kiêu dũng, sắc sảo và thần thái uy nghi cho các bậc danh tướng và nữ kiệt.</span>
           </li>
         </ul>
@@ -226,5 +222,6 @@
 </footer>
 
 <script src="assets/js/site.js"></script>
+<script src="assets/js/den-chuot.js"></script>
 </body>
 </html>

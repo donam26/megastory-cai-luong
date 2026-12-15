@@ -22,10 +22,11 @@
     root.style.setProperty('--vh', (h / 100) + 'px');
     if (tren !== undefined) root.style.setProperty('--tren', Math.max(0, tren) + 'px');
   };
-  if (!nhung) {
-    datVh(window.innerHeight);
-    window.addEventListener('resize', () => datVh(window.innerHeight));
-  }
+  // Trong Shorthand: chốt --vh bằng px ngay từ đầu (khung lúc này cao đúng một màn hình), sau đó chỉ đổi khi
+  // Shorthand gửi megastory:vp. Nếu để 1vh mặc định thì màn mở đầu cao theo khung, khung lại giãn theo trang:
+  // mạng chậm là trang phình ra và thừa một mảng đỏ dài dưới chân trang (góp ý 13/12).
+  datVh(nhung ? Math.min(window.innerHeight, (window.screen && window.screen.height) || 900) : window.innerHeight);
+  if (!nhung) window.addEventListener('resize', () => datVh(window.innerHeight));
 
   // ---------- 1) Hiện dần khi cuộn tới ----------
   const choHien = new Set(document.querySelectorAll('.reveal, .reveal-anh'));
@@ -154,17 +155,18 @@
     f.addEventListener('load', hoi);
     hoi();
   });
-  // bấm vào bất kỳ đâu trên trang (khi chạy độc lập) cũng cho phép câu hát mở màn cất lên
+  // bấm vào bất kỳ đâu trên trang (khi chạy độc lập) cũng mở rèm cùng câu hát
   if (hero) {
     const mo = () => hero.contentWindow && hero.contentWindow.postMessage({ type: 'megastory:unlock' }, '*');
-    ['pointerdown', 'keydown', 'touchstart'].forEach((ev) => window.addEventListener(ev, mo, { once: true, passive: true }));
+    ['pointerup', 'keydown', 'touchend'].forEach((ev) => window.addEventListener(ev, mo, { passive: true }));
   }
 
   // ---------- 6) Trong Shorthand: báo chiều cao trang, đổi link sang story Shorthand ----------
   let caoCu = 0;
   const baoCao = () => {
     if (!nhung) return;
-    const h = Math.ceil(document.documentElement.scrollHeight);
+    // đo thân trang (co lại được), không dùng scrollHeight (không bao giờ nhỏ hơn khung đang có)
+    const h = Math.ceil(document.body.getBoundingClientRect().height);
     if (Math.abs(h - caoCu) < 2) return;
     caoCu = h;
     window.parent.postMessage({ type: 'megastory:height', height: h }, '*');

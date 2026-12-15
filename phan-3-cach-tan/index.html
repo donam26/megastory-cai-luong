@@ -7,9 +7,9 @@
 <!--
   KHỐI INFOGRAPHIC PHẦN 3: "Nỗ lực cách tân" (sheet PHẦN 3, ô B7 + dòng 8).
   Góp ý nhóm 12/12: đây là MỘT tờ infographic (kiểu key visual dọc), không tách từng phần.
-  Bố cục: một tờ đỏ có khung viền vàng. Trên cùng là sân khấu mở màn (rèm nhung, ảnh nghệ sĩ, "Hồi sinh Cải lương").
+  Bố cục: một tờ đỏ có khung viền vàng. Trên cùng là sân khấu mở màn (rèm nhung, ảnh nghệ sĩ, "Hành trình chuyển mình của Cải lương").
   Từ sàn sân khấu, một dải lụa ngà chảy xuống thành hình chữ S: mỗi khúc uốn ôm một cụm hình
-  (01 trang kịch bản + đồng hồ 90 phút, 02 đàn nguyệt + đàn nhị trong vùng sáng, 03 sân khấu LED),
+  (01 trang kịch bản + đồng hồ 90 phút, 02 cây đàn nguyệt nửa gỗ khảm trai, nửa nét số: tools/ve-dan-hai-nua.py, 03 sân khấu LED),
   chữ nằm bên cạnh khúc uốn. Dải lụa đổi dần theo nội dung: lụa trơn → khuông nhạc → sóng âm → điểm ảnh LED,
   rồi tan vào vùng sáng cuối tờ (không có khung chữ kết, không có dòng nguồn: góp ý 10/12).
   Dải lụa vẽ bằng JS theo vị trí thật của các cụm (đổi bố cục điện thoại / máy tính vẫn liền một dải).
@@ -84,8 +84,9 @@
 
   .tieu-de { position: absolute; left: 12cqi; right: 12cqi; bottom: 5cqi; z-index: 2; text-align: center; }
   .tieu-de > * { display: block; font-family: var(--font-tieu-de); font-weight: 400; text-transform: uppercase; color: var(--vang); }
-  .tieu-de .hoi { font-size: 3.4cqi; line-height: 1.15; letter-spacing: .08em; }
-  .tieu-de h1 { font-size: 8.6cqi; line-height: 1.12; letter-spacing: .01em; padding-top: .06em; }
+  .tieu-de h1 span { display: block; }
+  .tieu-de .hoi { font-size: 3.15cqi; line-height: 1.25; letter-spacing: .035em; white-space: nowrap; }
+  .tieu-de .lon { font-size: 8.8cqi; line-height: 1.12; letter-spacing: .01em; padding-top: .06em; }
   .tieu-de .phu-de {
     display: flex; align-items: center; justify-content: center; gap: 1.6cqi;
     margin-top: 1.4cqi; font-size: 2.05cqi; line-height: 1.35; letter-spacing: .06em; color: var(--chu);
@@ -111,8 +112,7 @@
   .tieu-de > * { opacity: 0; transform: translateY(12px); transition: opacity .9s ease, transform .9s cubic-bezier(.16, 1, .3, 1); }
   .ro .tieu-de > * { opacity: 1; transform: none; }
   .ro .tieu-de > :nth-child(1) { transition-delay: .7s; }
-  .ro .tieu-de > :nth-child(2) { transition-delay: .85s; }
-  .ro .tieu-de > :nth-child(3) { transition-delay: 1.05s; }
+  .ro .tieu-de > :nth-child(2) { transition-delay: 1s; }
 
   /* ================= BA KHÚC UỐN ================= */
   .huong { --hai: 0; position: relative; z-index: 1; }
@@ -124,18 +124,25 @@
   .canh { position: relative; width: 100%; max-width: 470px; }
   .chu { margin-top: clamp(22px, 6cqi, 32px); }
 
-  .nhan { display: flex; align-items: baseline; gap: .6em; font-family: var(--font-tieu-de); font-weight: 400; text-transform: uppercase; font-size: clamp(.9rem, 1.6cqi, 1.04rem); line-height: 1.35; letter-spacing: .07em; color: var(--chu); }
-  .nhan .so { flex: none; font-size: 2.05em; line-height: .9; letter-spacing: 0; color: var(--vang); }
-  .nhan .so + span { text-wrap: balance; }
-  .chu h2 { margin-top: .45em; font-family: var(--font-tieu-de); font-weight: 400; text-transform: uppercase; font-size: clamp(1.5rem, 3.1cqi, 2.25rem); line-height: 1.2; letter-spacing: .01em; color: var(--vang); text-wrap: balance; }
+  /* số thứ tự đứng đầu, từ chân số có một vạch vàng chạy dọc suốt phần chữ: số, tiêu đề và đoạn chữ là một cụm */
+  .chu { --so: clamp(2.4rem, 5.2cqi, 3.7rem); position: relative; display: grid; grid-template-columns: calc(var(--so) * 1.56) minmax(0, 1fr); column-gap: clamp(12px, 1.7cqi, 20px); align-content: center; }
+  .chu > * { grid-column: 2; }
+  .chu .so {
+    grid-column: 1; grid-row: 1 / span 3; display: flex; flex-direction: column; align-items: center;
+    font-family: var(--font-tieu-de); font-size: var(--so); line-height: .86; color: var(--chu);
+  }
+  .chu .so::after { content: ""; flex: 1; width: 2px; margin-top: 14px; border-radius: 2px; background: linear-gradient(180deg, var(--vang) 0%, rgba(255, 218, 106, .75) 60%, rgba(255, 218, 106, 0) 100%); transform-origin: 50% 0; }
+  .js .chu.hien .so::after { transform: scaleY(0); transition: transform 1.2s cubic-bezier(.16, 1, .3, 1) .5s; }
+  .js .chu.hien.ro .so::after { transform: none; }
+  .chu h2 { font-family: var(--font-tieu-de); font-weight: 400; text-transform: uppercase; font-size: clamp(1.36rem, 2.85cqi, 2rem); line-height: 1.22; letter-spacing: .01em; color: var(--vang); text-wrap: balance; }
   .chu h2 .cum-tu { display: inline-block; }
   .ngan { margin-top: .85em; font-size: clamp(1.03rem, 1.7cqi, 1.15rem); font-weight: 600; line-height: 1.6; color: var(--chu); text-align: justify; }
   .dai { margin-top: .9em; font-size: clamp(.97rem, 1.5cqi, 1.03rem); font-weight: 500; line-height: 1.78; color: rgba(255, 244, 226, .9); text-align: justify; }
   .dai strong { font-weight: 700; color: var(--vang); }
 
   @container to (min-width: 640px) {
-    .huong { --hai: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr); column-gap: clamp(30px, 5cqi, 60px); align-items: stretch; }
-    .huong[data-ben="phai"] { grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr); }
+    .huong { --hai: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); column-gap: clamp(26px, 4cqi, 48px); align-items: stretch; }
+    .huong[data-ben="phai"] { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.04fr); }
     .huong[data-ben="phai"] .hinh { order: 2; }
     .chu { margin-top: 0; align-self: center; padding: clamp(6px, 1.4cqi, 16px) 0; }
   }
@@ -146,29 +153,16 @@
   .ro .kim-quay { transform: rotate(540deg); }   /* 1 vòng rưỡi = 90 phút */
   .cung-30 { stroke-dasharray: 0 999; transition: stroke-dasharray 1.6s cubic-bezier(.65, 0, .25, 1) 1.6s; }
   .ro .cung-30 { stroke-dasharray: 91.1 999; }
-  .vet { stroke-dasharray: 120; stroke-dashoffset: 120; transition: stroke-dashoffset 1s ease 1.4s; }
-  .ro .vet { stroke-dashoffset: 0; }
+  .mui-ten { transform-box: fill-box; transform-origin: 0 100%; transform: scale(.2, .6); opacity: 0; transition: transform .9s cubic-bezier(.16, 1, .3, 1) 1.5s, opacity .3s ease 1.5s; }
+  .ro .mui-ten { transform: none; opacity: 1; }
 
-  /* --- 02: đàn nguyệt + đàn nhị trong vùng sáng, khuông nhạc hóa sóng âm --- */
-  .canh-02 { aspect-ratio: 440 / 480; }
-  /* đèn rọi từ trên xuống: một luồng sáng hình nón + vũng sáng dưới chân đàn */
-  .canh-02 .sang { position: absolute; left: -4%; right: -4%; top: -6%; bottom: 4%; z-index: 0; filter: blur(14px); }
-  .canh-02 .sang::before {
-    content: ""; position: absolute; inset: 0;
-    background: linear-gradient(180deg, rgba(255, 244, 226, 0) 0%, rgba(255, 238, 204, .2) 30%, rgba(255, 238, 204, .58) 78%, rgba(255, 238, 204, .66) 100%);
-    clip-path: polygon(42% 0, 55% 0, 98% 100%, 2% 100%);
+  /* --- 02: cây đàn nguyệt nửa truyền thống, nửa hiện đại (vẽ vector) --- */
+  .canh-02 { max-width: 500px; }
+  .canh-02::before { /* quầng tối ấm sau đàn cho nét sáng nổi trên nền đỏ */
+    content: ""; position: absolute; inset: 2% -6% -4%; z-index: 0;
+    background: radial-gradient(closest-side, rgba(48, 4, 6, .6), rgba(48, 4, 6, .32) 60%, rgba(48, 4, 6, 0));
   }
-  .canh-02 .san-sang {
-    position: absolute; left: -2%; right: -2%; bottom: -3%; height: 34%; z-index: 0;
-    background: radial-gradient(closest-side, #FCF4E4 0 30%, rgba(252, 244, 228, .7) 58%, rgba(252, 244, 228, 0) 100%);
-  }
-  .canh-02 .song { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; overflow: visible; }
-  .canh-02 .dung { position: absolute; z-index: 2; }
-  .canh-02 .dung img { filter: drop-shadow(0 10px 14px rgba(62, 7, 4, .35)); }
-  .dung.nguyet { left: 9%; top: 3%; height: 92%; aspect-ratio: 456 / 1400; transform: rotate(-9deg); }
-  .dung.nguyet img { position: absolute; left: 50%; top: 50%; width: 307.02%; max-width: none; transform: translate(-50%, -50%) rotate(-90deg); }
-  .dung.nhi { left: 50%; top: 17%; height: 74%; aspect-ratio: 251 / 601; transform: rotate(7deg); }
-  .dung.nhi img { width: 100%; height: 100%; }
+  .canh-02 img { position: relative; z-index: 1; width: 100%; }
 
   /* --- 03: sân khấu LED, nghệ sĩ giữa các lớp số --- */
   .canh-03 { aspect-ratio: 5 / 4.2; }
@@ -217,13 +211,13 @@
     .phong img { transform: scale(1.12); transform-origin: 52% 12%; }
     .san { height: 3cqi; }
     .tieu-de { left: 8cqi; right: 8cqi; bottom: 9cqi; }
-    .tieu-de .hoi { font-size: 7cqi; }
-    .tieu-de h1 { font-size: 11.2cqi; }
+    .tieu-de .hoi { font-size: 5.6cqi; white-space: normal; text-wrap: balance; }
+    .tieu-de .lon { font-size: 11.4cqi; }
     .tieu-de .phu-de { margin-top: 3cqi; font-size: 4.1cqi; text-wrap: balance; }
     .tieu-de .phu-de::before, .tieu-de .phu-de::after { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .man, .tieu-de > *, .kim-quay, .cung-30, .vet, .js .hien, .lua .lop-lua, .lua .tang { transition: none !important; }
+    .man, .tieu-de > *, .kim-quay, .cung-30, .mui-ten, .js .hien, .js .chu.hien .so::after, .lua .lop-lua, .lua .tang { transition: none !important; }
   }
   .tinh *, .tinh *::before, .tinh *::after { transition: none !important; animation: none !important; }
 </style>
@@ -304,7 +298,7 @@
   </svg>
 
   <!-- MỞ MÀN -->
-  <section class="mo-man" data-moc="1" aria-label="Hồi sinh cải lương: khi truyền thống gặp gỡ tư duy mới">
+  <section class="mo-man" data-moc="1" aria-label="Hành trình chuyển mình của cải lương: khi truyền thống gặp gỡ tư duy mới">
     <div class="san-khau">
       <div class="phong">
         <img src="../assets/img/p3/nghe-si-mo-man.jpg" width="1800" height="1229" fetchpriority="high"
@@ -312,8 +306,7 @@
         <span class="toi"></span>
       </div>
       <div class="tieu-de">
-        <span class="hoi">Hồi sinh</span>
-        <h1>Cải lương</h1>
+        <h1><span class="hoi">Hành trình chuyển mình của</span> <span class="lon">Cải lương</span></h1>
         <p class="phu-de">Khi truyền thống gặp gỡ tư duy mới</p>
       </div>
       <div class="man trai" aria-hidden="true"><svg><use href="#canh-man" width="100%" height="100%"/></svg></div>
@@ -379,12 +372,8 @@
             <rect x="0" y="2" width="118" height="19" rx="2" fill="#6E0E08"/>
             <rect x="12" y="10" width="60" height="2.4" rx="1.2" fill="#FFDA6A" opacity=".8"/>
           </g>
-          <g stroke="#FFDA6A" stroke-width="3" stroke-linecap="round" fill="none">
-            <path class="vet" d="M170 410 H262"/>
-            <path class="vet" d="M184 424 H270"/>
-            <path class="vet" d="M176 438 H256"/>
-            <path class="vet" d="M262 412 L280 424 L262 436" stroke-linejoin="round"/>
-          </g>
+          <!-- mũi tên: một nét cọ liền, đuôi vút mảnh, đầu đặc -->
+          <path class="mui-ten" d="M164 446C186 412 222 399 256 409L260 393L290 424L248 435L252 421C222 413 190 422 164 446Z" fill="#FFDA6A"/>
           <g transform="translate(296 418)">
             <rect x="3" y="18" width="112" height="9" rx="1.5" fill="#F8EBD0" stroke="#6E0E08" stroke-width="1.2"/>
             <rect x="0" y="2" width="118" height="17" rx="2" fill="#6E0E08"/>
@@ -394,8 +383,8 @@
       </div>
     </div>
     <div class="chu hien">
-      <p class="nhan"><span class="so">01</span><span>Tái cấu trúc thời lượng kịch bản</span></p>
-      <h2>90 phút - Gọn thời lượng, giữ hồn cốt</h2>
+      <span class="so" aria-hidden="true">01</span>
+      <h2><span class="cum-tu">90 phút -</span> <span class="cum-tu">Gọn thời lượng,</span> <span class="cum-tu">giữ hồn cốt</span></h2>
       <p class="ngan">Rút ngắn các vở diễn trường thiên, tăng nhịp độ kịch tính nhưng vẫn bảo tồn tinh thần tự sự.</p>
       <p class="dai"><strong>Tái cấu trúc thời lượng kịch bản:</strong> Rút ngắn các vở diễn trường thiên xuống còn khoảng 90 phút cô đọng, đẩy nhanh nhịp độ xung đột kịch tính nhằm đáp ứng thói quen thưởng thức nhanh, gọn của khán giả ngày nay nhưng vẫn giữ được hồn cốt tự sự.</p>
     </div>
@@ -405,25 +394,12 @@
   <article class="huong" data-ben="phai" data-moc="3">
     <div class="hinh hien">
       <div class="canh canh-02">
-        <span class="sang" aria-hidden="true"></span>
-        <span class="san-sang" aria-hidden="true"></span>
-        <svg class="song" viewBox="0 0 440 480" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="khuong-mau" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="440" y2="0">
-              <stop offset=".44" stop-color="#96140A"/>
-              <stop offset=".66" stop-color="#FFDA6A"/>
-            </linearGradient>
-          </defs>
-          <g class="khuong-02" fill="none" stroke="url(#khuong-mau)" stroke-width="1.6" stroke-linecap="round"></g>
-          <g class="not-02" fill="#96140A"></g>
-        </svg>
-        <div class="dung nguyet"><img src="../assets/img/p3/nguyet-cut.webp" width="1400" height="456" loading="lazy" alt="Đàn nguyệt"></div>
-        <div class="dung nhi"><img src="../assets/img/p3/nhi-cut.webp" width="251" height="601" loading="lazy" alt="Đàn nhị và cây vĩ"></div>
+        <img src="../assets/img/p3/dan-hai-nua.svg" width="480" height="560" loading="lazy" alt="Cây đàn nguyệt chia hai nửa: nửa trái bằng gỗ khảm trai với khuông nhạc, nửa phải là nét sáng kỹ thuật số với sóng âm">
       </div>
     </div>
     <div class="chu hien">
-      <p class="nhan"><span class="so">02</span><span>Giao thoa không gian âm nhạc</span></p>
-      <h2><span class="cum-tu">Âm nhạc truyền thống,</span> <span class="cum-tu">hòa âm hiện đại</span></h2>
+      <span class="so" aria-hidden="true">02</span>
+      <h2><span class="cum-tu">Âm nhạc truyền thống,</span> <span class="cum-tu">hòa âm</span> <span class="cum-tu">hiện đại</span></h2>
       <p class="ngan">Kết hợp nhạc ngũ cung với hòa âm mới, giữ trọn nét luyến láy đặc trưng của cải lương Bắc.</p>
       <p class="dai"><strong>Giao thoa không gian âm nhạc:</strong> Khéo léo kết hợp âm hưởng của dàn nhạc ngũ cung truyền thống với một số thủ pháp hòa âm hiện đại, tạo nên những lớp âm thanh giàu cảm xúc mà vẫn bảo lưu trọn vẹn nét luyến láy, ngâm ngợi đặc trưng của đào kép đất Bắc.</p>
     </div>
@@ -443,8 +419,8 @@
       </div>
     </div>
     <div class="chu hien">
-      <p class="nhan"><span class="so">03</span><span>Sân khấu số hóa: mở rộng trải nghiệm thị giác</span></p>
-      <h2>Công nghệ mở rộng không gian sân khấu</h2>
+      <span class="so" aria-hidden="true">03</span>
+      <h2><span class="cum-tu">Công nghệ</span> <span class="cum-tu">mở rộng</span> <span class="cum-tu">không gian</span> <span class="cum-tu">sân khấu</span></h2>
       <p class="ngan">Ứng dụng trình chiếu đa điểm, màn hình tương tác và không gian ảo để tái hiện sinh động bối cảnh lịch sử.</p>
       <p class="dai"><strong>Ứng dụng công nghệ thị giác đa chiều:</strong> Thay thế dần các phông màn vẽ tay truyền thống bằng công nghệ trình chiếu đa điểm, màn hình tương tác và các hiệu ứng không gian ảo, tái hiện sinh động bối cảnh lịch sử ngay trên sân khấu thực.</p>
     </div>
@@ -470,28 +446,6 @@
   const bam = (a, x, b) => Math.max(a, Math.min(b, x));
   const muot = (a, b, x) => { const t = bam(0, (x - a) / (b - a), 1); return t * t * (3 - 2 * t); };
   const bam1 = (i, j) => { const s = Math.sin(i * 12.9898 + j * 78.233) * 43758.5453; return s - Math.floor(s); };
-
-  /* ---------- cụm 02: khuông nhạc bên trái hóa sóng âm lan ra bên phải (vẽ một lần) ---------- */
-  (() => {
-    const g = document.querySelector('.khuong-02'), not = document.querySelector('.not-02');
-    const yc = (x) => 236 + 22 * Math.sin((x - 10) / 95);
-    const X0 = 6, XT = 214, X1 = 440, S = 8.5;
-    for (let j = 0; j < 5; j++) {
-      let d = '';
-      for (let x = X0; x <= X1; x += 3) {
-        const t = Math.max(0, (x - XT) / (X1 - XT));
-        const y = yc(x) + (j - 2) * S * (1 + 2.6 * t * t) + 16 * Math.pow(t, .9) * Math.sin((x - XT) / 9.5 + j * .85);
-        d += (d ? 'L' : 'M') + f1(x) + ' ' + f1(y);
-      }
-      tao('path', { d, 'stroke-opacity': (.55 + .1 * (2 - Math.abs(j - 2))).toFixed(2) }, g);
-    }
-    [[30, 1], [62, 4], [94, 6], [124, 3], [156, 5], [186, 2]].forEach(([x, b]) => {
-      const y = yc(x) + 2 * S - b * S / 2, a = Math.atan(22 / 95 * Math.cos((x - 10) / 95)) * 180 / Math.PI;
-      const n = tao('g', { transform: `translate(${x} ${f1(y)}) rotate(${f1(a)})` }, not);
-      tao('ellipse', { cx: 0, cy: 0, rx: 5.6, ry: 4, transform: 'rotate(-22)' }, n);
-      tao('rect', { x: 4.4, y: -27, width: 1.6, height: 27 }, n);
-    });
-  })();
 
   /* ---------- cụm 03: khung ngắm quanh nghệ sĩ + điểm ảnh tan ra ngoài màn ---------- */
   (() => {

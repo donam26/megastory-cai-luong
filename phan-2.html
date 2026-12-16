@@ -27,16 +27,21 @@
   }
   .mat-na strong { color: var(--vang); font-weight: 700; }
 
-  /* ---------- BỘ ẢNH PHỤC TRANG: lưới đều 5 cột × 2 hàng, ảnh ngang chiếm 2 ô ---------- */
+  /* ---------- BỘ ẢNH PHỤC TRANG: xếp đúng mẫu "Order ghép" của nhóm (15/12) ----------
+     Hàng trên 4 ảnh (ảnh sân khấu chiếm 2 ô), hàng dưới 5 ảnh. Ảnh đã cắt sẵn theo khung nhóm chọn,
+     ô giữ tỉ lệ cố định nên màn hình nào cũng không cắt thêm (không mất đầu rồng). */
   .bo-anh {
-    max-width: 1160px; margin: clamp(24px, 4vh, 40px) auto 0;
-    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
-    grid-auto-rows: clamp(200px, 22vw, 290px); gap: 12px;
+    width: min(100%, max(76.4vw, 1160px)); max-width: 1452px; margin: clamp(24px, 4vh, 40px) auto 0;
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(6px, .7vw, 13px);
   }
-  .bo-anh .anh { box-shadow: 0 14px 32px rgba(50, 0, 0, .35); }
-  .bo-anh .ngang { grid-column: span 2; }
+  .bo-anh .anh { aspect-ratio: 279 / 366; border-radius: 0; }
+  .bo-anh .anh img { position: absolute; inset: 0; }
+  .bo-anh .ngang { grid-column: span 2; aspect-ratio: auto; }
+  .js .bo-anh.reveal-anh .anh { clip-path: inset(100% 0 0 0); }
+  .js .bo-anh.reveal-anh.is-visible .anh { clip-path: inset(0); }
   @media (max-width: 760px) {
-    .bo-anh { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 58vw; }
+    .bo-anh { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .bo-anh .ngang { aspect-ratio: 571 / 366; }
   }
 
   /* ---------- SONG LANG: chữ giữa nền trơn, khoảng cách vừa phải ---------- */
@@ -128,17 +133,17 @@
       </div>
     </div>
 
-    <!-- BỘ ẢNH (thư mục "bộ ảnh cải lương" của nhóm, bản cập nhật 09/12) -->
+    <!-- BỘ ẢNH: thứ tự và khung cắt theo "Order ghép.png" nhóm gửi 15/12 -->
     <div class="bo-anh reveal-anh">
-      <figure class="anh"><img src="assets/img/p2/phuc-trang-7.jpg" alt="Nghệ sĩ nữ đội khăn vấn xanh, áo voan, trang điểm trước giờ diễn" loading="lazy"></figure>
-      <figure class="anh"><img src="assets/img/p2/phuc-trang-4.jpg" alt="Hình rồng thêu kim tuyến vàng trên nền vải xanh" loading="lazy"></figure>
-      <figure class="anh ngang"><img src="assets/img/p2/phuc-trang-9.jpg" alt="Dàn nữ nghệ sĩ ôm đàn nguyệt trên sân khấu Thanh âm hồn Việt" loading="lazy"></figure>
-      <figure class="anh"><img src="assets/img/p2/phuc-trang-10.jpg" alt="Nghệ sĩ nữ áo dài cam, khăn tết nhiều màu, cầm nón vẽ hoa" loading="lazy"></figure>
-      <figure class="anh"><img src="assets/img/p2/phuc-trang-5.jpg" alt="Hoa sen thêu hạt cườm trên nền sóng nước" loading="lazy"></figure>
-      <figure class="anh"><img src="assets/img/p2/phuc-trang-8.jpg" alt="Nghệ sĩ nữ tóc tết khăn màu, áo bà ba cam" loading="lazy"></figure>
-      <figure class="anh"><img src="assets/img/p2/phuc-trang-6.jpg" alt="Áo bào thêu rồng mây nhiều màu trên nền tím" loading="lazy"></figure>
-      <figure class="anh"><img src="assets/img/p2/phuc-trang-12.jpg" alt="Nghệ sĩ búi tóc trong hậu trường trước giờ diễn" loading="lazy"></figure>
-      <figure class="anh"><img src="assets/img/p2/phuc-trang-11.jpg" alt="Rồng thêu chỉ bạc trên áo xanh lục" loading="lazy"></figure>
+      <figure class="anh"><img src="assets/img/p2/bo-anh-1.jpg" alt="Nghệ sĩ nữ nhìn nghiêng, khăn tết cam xanh hồng, áo bà ba cam" loading="lazy"></figure>
+      <figure class="anh"><img src="assets/img/p2/bo-anh-2.jpg" alt="Nghệ sĩ nữ đội khăn vấn xanh, áo voan, đang chỉnh trang trước giờ diễn" loading="lazy"></figure>
+      <figure class="anh ngang"><img src="assets/img/p2/bo-anh-3.jpg" alt="Dàn nữ nghệ sĩ ôm đàn nguyệt vây quanh giọng ca chính trên sân khấu Nhà hát Cải lương" loading="lazy"></figure>
+      <figure class="anh"><img src="assets/img/p2/bo-anh-4.jpg" alt="Nghệ sĩ nữ áo hồng thêu sen, tay áo xanh lục, đang cài khăn vấn" loading="lazy"></figure>
+      <figure class="anh"><img src="assets/img/p2/bo-anh-9.jpg" alt="Áo bào vàng thêu hoa văn đỏ, tua hạt rủ phía dưới" loading="lazy"></figure>
+      <figure class="anh"><img src="assets/img/p2/bo-anh-8.jpg" alt="Rồng thêu chỉ bạc uốn mình trên nền lụa xanh lục, thấy trọn đầu rồng" loading="lazy"></figure>
+      <figure class="anh"><img src="assets/img/p2/bo-anh-7.jpg" alt="Cá chép hóa rồng thêu kim tuyến vàng trên nền lụa xanh, thấy trọn đầu rồng" loading="lazy"></figure>
+      <figure class="anh"><img src="assets/img/p2/bo-anh-6.jpg" alt="Hoa sen đính hạt cườm hồng trên nền sóng nước" loading="lazy"></figure>
+      <figure class="anh"><img src="assets/img/p2/bo-anh-5.jpg" alt="Áo bào tím thêu rồng và mây ngũ sắc" loading="lazy"></figure>
     </div>
   </section>
 

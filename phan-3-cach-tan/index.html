@@ -14,12 +14,11 @@
   rồi tan vào vùng sáng cuối tờ (không có khung chữ kết, không có dòng nguồn: góp ý 10/12).
   Dải lụa vẽ bằng JS theo vị trí thật của các cụm (đổi bố cục điện thoại / máy tính vẫn liền một dải).
   Màu + font theo bảng nhóm chốt: đỏ #96140A / #6E0E08 / #3E0704, vàng tiêu đề #FFDA6A, chữ #FFF4E2;
-  tiêu đề "Lạc Tự" (Lost Type 2023), chữ thường Quicksand.
+  tiêu đề "Lạc Tự" (Lost Type 2023), chữ thường Be Vietnam.
   Xem tĩnh (chụp màn hình, không chờ cuộn): thêm ?tinh=1 vào URL.
 -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="../assets/css/be-vietnam.css" rel="stylesheet">
 <link rel="preload" href="../assets/fonts/lac-tu-2023.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   @font-face { font-family: "Lac Tu"; src: url("../assets/fonts/lac-tu-2023.woff2") format("woff2"); font-display: swap; }
@@ -34,7 +33,7 @@
     --kem: #F8EBD0;
     --giay: #FCF4E4;
     --font-tieu-de: "Lac Tu", Georgia, "Times New Roman", serif;
-    --font-chu: "Quicksand", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-chu: "Be Vietnam", system-ui, -apple-system, "Segoe UI", sans-serif;
   }
   * { box-sizing: border-box; margin: 0; }
   html, body { background: var(--do); }
@@ -137,7 +136,7 @@
   .chu h2 { font-family: var(--font-tieu-de); font-weight: 400; text-transform: uppercase; font-size: clamp(1.36rem, 2.85cqi, 2rem); line-height: 1.22; letter-spacing: .01em; color: var(--vang); text-wrap: balance; }
   .chu h2 .cum-tu { display: inline-block; }
   .ngan { margin-top: .85em; font-size: clamp(1.03rem, 1.7cqi, 1.15rem); font-weight: 600; line-height: 1.6; color: var(--chu); text-align: justify; }
-  .dai { margin-top: .9em; font-size: clamp(.97rem, 1.5cqi, 1.03rem); font-weight: 500; line-height: 1.78; color: rgba(255, 244, 226, .9); text-align: justify; }
+  .dai { margin-top: .9em; font-size: clamp(.97rem, 1.5cqi, 1.03rem); font-weight: 400; line-height: 1.78; color: rgba(255, 244, 226, .9); text-align: justify; }
   .dai strong { font-weight: 700; color: var(--vang); }
 
   @container to (min-width: 640px) {
@@ -336,7 +335,7 @@
             <rect x="72" y="22" width="262" height="340" rx="3" fill="none" stroke="#6E0E08" stroke-opacity=".18"/>
             <text x="98" y="62" font-family="Lac Tu, Georgia, serif" font-size="21" letter-spacing="2" fill="#96140A">KỊCH BẢN</text>
             <rect x="98" y="72" width="54" height="2" fill="#96140A" opacity=".55"/>
-            <g font-family="Quicksand, sans-serif" font-weight="700" font-size="10.5" letter-spacing=".8" fill="#96140A">
+            <g font-family="Be Vietnam, sans-serif" font-weight="700" font-size="10.5" letter-spacing=".8" fill="#96140A">
               <text x="98" y="100">KÉP</text><text x="98" y="128">ĐÀO</text>
               <text x="98" y="322">KÉP</text>
             </g>
@@ -386,7 +385,7 @@
       <span class="so" aria-hidden="true">01</span>
       <h2><span class="cum-tu">90 phút -</span> <span class="cum-tu">Gọn thời lượng,</span> <span class="cum-tu">giữ hồn cốt</span></h2>
       <p class="ngan">Rút ngắn các vở diễn trường thiên, tăng nhịp độ kịch tính nhưng vẫn bảo tồn tinh thần tự sự.</p>
-      <p class="dai"><strong>Tái cấu trúc thời lượng kịch bản:</strong> Rút ngắn các vở diễn trường thiên xuống còn khoảng 90 phút cô đọng, đẩy nhanh nhịp độ xung đột kịch tính nhằm đáp ứng thói quen thưởng thức nhanh, gọn của khán giả ngày nay nhưng vẫn giữ được hồn cốt tự sự.</p>
+      <p class="dai"><strong>Tái cấu trúc thời lượng kịch bản:</strong> Rút ngắn các vở diễn trường thiên xuống còn khoảng 90 phút cô đọng, đẩy nhanh nhịp độ xung đột kịch tính nhằm đáp ứng thói quen thưởng thức nhanh, gọn của khán giả ngày nay nhưng vẫn giữ được hồn cốt tự&nbsp;sự.</p>
     </div>
   </article>
 

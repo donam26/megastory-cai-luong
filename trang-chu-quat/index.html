@@ -24,9 +24,8 @@
     window.parent.postMessage({type:'megastory:height', height}, '*')
   và trả lời tin {type:'megastory:ask-height'} bằng cách gửi lại chiều cao.
 -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="../assets/css/be-vietnam.css" rel="stylesheet">
 <style>
   @font-face {
     font-family: "Lac Tu";
@@ -43,7 +42,7 @@
     --chu-sang: #fff4e2;
     --muc: #5a0a06;         /* chữ trên giấy quạt */
     --font-tieu-de: "Lac Tu", "Rockwell", Georgia, serif;
-    --font-chu: "Quicksand", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-chu: "Be Vietnam", "Segoe UI", system-ui, -apple-system, sans-serif;
   }
 
   * { box-sizing: border-box; margin: 0; }
@@ -176,7 +175,7 @@
   .duoi .tieu-de::after { background: linear-gradient(90deg, transparent, var(--vang-tieu-de) 22%, var(--vang-tieu-de) 78%, transparent); }
   .duoi .cot { position: static; width: auto !important; height: auto !important; transform: none !important; }
   .duoi .cot p {
-    font-size: 16.5px !important; line-height: 1.72 !important; font-weight: 500;
+    font-size: 16.5px !important; line-height: 1.72 !important; font-weight: 400;
     margin-bottom: .85em;
     color: var(--chu-sang);
   }
@@ -987,7 +986,7 @@
   const choFont = document.fonts
     ? Promise.race([
         Promise.all([
-          document.fonts.load('600 16px "Quicksand"'),
+          document.fonts.load('600 16px "Be Vietnam"'),
           document.fonts.load('400 40px "Lac Tu"'),
         ]),
         new Promise((r) => setTimeout(r, 2500)),

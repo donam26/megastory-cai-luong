@@ -20,16 +20,16 @@
     st.textContent =
       '#ms-dieu-huong{position:fixed;right:clamp(8px,2vw,24px);top:var(--ms-tren,72px);z-index:2147483000;display:flex;gap:2px;padding:5px;border-radius:999px;' +
       'background:rgba(60,6,3,.62);border:1px solid rgba(255,218,106,.26);box-shadow:0 10px 30px rgba(40,0,0,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);' +
-      'font-family:"Quicksand","Segoe UI",system-ui,sans-serif;transition:top .25s ease}' +
+      'font-family:"Be Vietnam","Segoe UI",system-ui,sans-serif;transition:top .25s ease}' +
       '#ms-dieu-huong a{display:block;padding:7px 14px;border-radius:999px;font-weight:700;font-size:13px;line-height:1.2;color:#fff4e2!important;text-decoration:none!important;white-space:nowrap;transition:background .2s}' +
       '#ms-dieu-huong a:hover{background:rgba(255,218,106,.16)}' +
       '#ms-dieu-huong a[aria-current="page"]{background:#ffda6a;color:#5a0a06!important}' +
       '@media (max-width:560px){#ms-dieu-huong{padding:4px;right:6px}#ms-dieu-huong a{padding:6px 8px;font-size:11.5px}}';
     document.head.appendChild(st);
-    if (!document.querySelector('link[href*="family=Quicksand"]')) {
+    if (!document.querySelector('link[href*="be-vietnam.css"]')) {
       var f = document.createElement('link');
       f.rel = 'stylesheet';
-      f.href = 'https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap';
+      f.href = GOC + 'assets/css/be-vietnam.css';
       document.head.appendChild(f);
     }
     var nav = document.createElement('nav');

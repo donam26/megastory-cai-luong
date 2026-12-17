@@ -1,7 +1,7 @@
 /* Khung chung cho các trang megastory "Cải lương đất Bắc".
    Màu + font theo Canva của nhóm (trang 1 + 2):
    - tiêu đề chính và tiêu đề phụ: font Lạc Tự (Lost Type 2023, Mack Trinh & Đức-Hải Đinh), cùng màu vàng #FFDA6A
-   - chữ thường: Quicksand
+   - chữ thường: Be Vietnam
    - nền đỏ #96140A, không dùng nền gần đen
    Trang có thể chạy độc lập (GitHub Pages) hoặc nằm trong khung của Shorthand (html.nhung). */
 
@@ -24,7 +24,7 @@
   --chu-mo: rgba(255, 244, 226, .66);
   --vien: rgba(255, 218, 106, .3);
   --font-tieu-de: "Lac Tu", "Rockwell", Georgia, serif;
-  --font-chu: "Quicksand", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-chu: "Be Vietnam", "Segoe UI", system-ui, -apple-system, sans-serif;
   --vh: 1vh;              /* site.js đặt lại theo khung nhìn thật (kể cả khi nằm trong Shorthand) */
   --le: 16px;
   --nav-h: 0px;
@@ -37,7 +37,7 @@ body {
   background: var(--do);
   color: var(--chu);
   font-family: var(--font-chu);
-  font-weight: 500;
+  font-weight: 400;
   font-size: 16px;
   line-height: 1.6;
   overflow-x: hidden;

@@ -4,7 +4,7 @@
    - dựng khung (iframe) chứa trang tương ứng trên GitHub Pages, giãn theo chiều cao trang báo về
    - gửi vị trí khung cho trang biết phần nào đang hiện (hiện dần, video tự chạy, chiều cao màn mở đầu)
    - gắn thanh điều hướng 4 phần ở góc trên bên phải
-   - mỗi lần chạm/bấm trên trang: báo cho khung, nếu rèm đang đợi thì mở rèm cùng câu hát */
+   - mỗi lần chạm/bấm trên trang: báo cho khung, nếu câu hát đang bị trình duyệt chặn thì phát */
 (function () {
   var GOC = 'https://donam26.github.io/megastory-cai-luong/';
   var PHAN = [

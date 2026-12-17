@@ -14,18 +14,20 @@
 <style>
   /* ---------- ẢNH KHÁN PHÒNG: một ảnh nguyên, bo góc (ref), hiện ra sau đoạn chữ ---------- */
   .anh-lon { max-width: 1060px; margin: clamp(24px, 4vh, 40px) auto 0; }
-  .anh-lon .anh { aspect-ratio: 3 / 2; border-radius: 20px; box-shadow: 0 24px 60px rgba(50, 0, 0, .4); }
+  .anh-lon .anh { aspect-ratio: 16 / 9; border-radius: 20px; box-shadow: 0 24px 60px rgba(50, 0, 0, .4); }
 
-  /* ---------- HẬU TRƯỜNG: chữ trái, ba ảnh dọc so le bên phải (sheet ô C5: hautruong1, IMG_9259, IMG_9277).
+  /* ---------- HẬU TRƯỜNG: chữ trái, ba ảnh dọc so le bên phải, góc vuông theo "Order.png" của nhóm (16/12: ảnh 19, 20, 21, cắt sẵn 3:5 đúng khung nhóm cắt).
      Ảnh nào chưa có file thì tự ẩn và khung dàn lại theo số ảnh còn (data-so, site.js) ---------- */
   .hau-truong { align-items: center; }
   @media (min-width: 861px) { .hau-truong { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
   .anh-doc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
   .anh-doc[data-so="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .anh-doc[data-so="1"] { grid-template-columns: minmax(0, 1fr); max-width: 300px; margin-left: auto; }
-  .anh-doc .anh { aspect-ratio: 3 / 5; box-shadow: 0 18px 40px rgba(50, 0, 0, .38); }
+  .anh-doc .anh { aspect-ratio: 3 / 5; border-radius: 0; box-shadow: 0 18px 40px rgba(50, 0, 0, .38); }
   .anh-doc .anh:nth-child(2) { margin-top: clamp(32px, 6vw, 64px); }
   .anh-doc .anh:nth-child(3) { margin-top: clamp(14px, 2.6vw, 28px); }
+  .js .anh-doc.reveal-anh .anh { clip-path: inset(100% 0 0 0); }
+  .js .anh-doc.reveal-anh.is-visible .anh { clip-path: inset(0); }
   @media (max-width: 860px) { .anh-doc { gap: 8px; } }
 
   /* ---------- ĐỘI NGŨ THỰC HIỆN (góp ý lần 2, mục 5: ngay sau video graphic) ---------- */
@@ -77,7 +79,7 @@
       </div>
     </div>
     <div class="anh-lon reveal-anh" id="khoi-dai-anh">
-      <figure class="anh"><img src="assets/img/p3/thach-thuc.jpg" alt="Khán phòng rạp hát với những hàng ghế nhung đỏ thưa người" loading="lazy"></figure>
+      <figure class="anh"><img src="assets/img/p3/khan-gia-tre.jpg" width="1920" height="1080" alt="Khán giả trẻ chăm chú dõi theo sân khấu trong khán phòng ghế nhung đỏ" loading="lazy"></figure>
     </div>
   </section>
 
@@ -91,9 +93,9 @@
       </div>
       <div class="cot-media">
         <div class="anh-doc an-neu-thieu reveal-anh">
-          <figure class="anh"><img src="assets/img/p3/hau-truong-3.jpg" alt="Nghệ sĩ áo vàng kẻ lông mày trước gương trong hậu trường" loading="lazy" style="object-position: 50% 18%"></figure>
-          <figure class="anh"><img src="assets/img/p3/hau-truong.jpg" alt="Nghệ sĩ đội khăn vấn trang điểm trong hậu trường" loading="lazy"></figure>
-          <figure class="anh"><img src="assets/img/p3/hau-truong-2.jpg" alt="Nghệ sĩ đánh phấn trước giờ diễn" loading="lazy"></figure>
+          <figure class="anh"><img src="assets/img/p3/trang-diem-1.jpg" width="840" height="1400" alt="Nghệ sĩ áo nhung đen vuốt lại búi tóc trước giờ diễn" loading="lazy"></figure>
+          <figure class="anh"><img src="assets/img/p3/trang-diem-2.jpg" width="840" height="1400" alt="Nghệ sĩ đội khăn vấn xanh đính cườm đang tô son" loading="lazy"></figure>
+          <figure class="anh"><img src="assets/img/p3/trang-diem-3.jpg" width="840" height="1400" alt="Nghệ sĩ soi gương nhỏ, đánh phấn má trong hậu trường" loading="lazy"></figure>
         </div>
       </div>
     </div>
@@ -130,9 +132,9 @@
          Nguồn Remotion để dựng lại: video-graphic/ (không đăng lên web) -->
     <div class="vg reveal" id="khoi-video-graphic">
       <div class="video-the ngang">
-        <video src="assets/video/video-graphic-p3.mp4?v=3" poster="assets/video/video-graphic-p3.jpg?v=3" muted playsinline preload="metadata" data-tu-chay data-tu-dau
+        <video src="assets/video/video-graphic-p3.mp4?v=4" poster="assets/video/video-graphic-p3.jpg?v=4" muted playsinline preload="metadata" data-tu-chay data-tu-dau
                aria-label="Video graphic: Tiếng chuông vàng tiếp nối, tuyên ngôn bất diệt của văn hóa Thăng Long">
-          <track kind="subtitles" srclang="vi" label="Tiếng Việt" src="assets/video/video-graphic-p3.vi.vtt?v=3" default>
+          <track kind="subtitles" srclang="vi" label="Tiếng Việt" src="assets/video/video-graphic-p3.vi.vtt?v=4" default>
         </video>
         <button class="bat-tieng" type="button">🔊 Bật tiếng, xem từ đầu</button>
       </div>

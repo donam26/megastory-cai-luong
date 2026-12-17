@@ -6,11 +6,11 @@
 <title>Rèm nhung — Cải lương đất Bắc</title>
 <!--
   KHỐI MỞ ĐẦU TRANG CHỦ: rèm nhung + tiêu đề + ảnh sân khấu + câu hát cải lương.
-  Góp ý của nhóm (13/12): rèm mở ra là có tiếng cải lương luôn, hai thứ phải đồng bộ.
-  - Trình duyệt cho phát tiếng (người xem vừa bấm từ phần khác sang, hoặc đã hay vào trang): 1 giây sau khi vào
-    trang rèm tự kéo, câu hát cất lên cùng lúc.
-  - Trình duyệt chặn tiếng (Chrome, Safari đều chặn khi người xem chưa bấm gì): rèm ĐỢI, giữa màn có nút "Mở màn".
-    Bấm vào bất kỳ đâu trên màn thì rèm và câu hát chạy cùng lúc. Không còn cảnh rèm mở trước, tiếng có sau.
+  Góp ý của nhóm (16/12): vào trang 1 giây là rèm TỰ mở, không bắt người xem bấm.
+  - Rèm luôn tự kéo sau 1 giây, trình duyệt có cho phát tiếng hay không cũng vậy.
+  - Trình duyệt cho phát tiếng (người xem vừa bấm từ phần khác sang, hoặc hay vào trang): câu hát cất lên cùng lúc.
+  - Trình duyệt chặn tiếng (Chrome, Safari đều chặn khi người xem chưa bấm gì, trang web không tự vượt được):
+    rèm vẫn mở, nút "Bật tiếng" nháy; cú bấm/chạm/phím đầu tiên ở bất kỳ đâu thì câu hát cất lên.
   Nhạc: trích đoạn 38:57–39:26 vở cải lương Bắc "Chuyện tình Khâu Vai" (../assets/audio/mo-man-khau-vai.mp3).
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -248,34 +248,6 @@
     border-radius: 0 0 4px 4px;
   }
 
-  /* ---------- LỜI MỜI MỞ MÀN (chỉ hiện khi trình duyệt chặn tiếng) ---------- */
-  .moi {
-    position: absolute; inset: 0; z-index: 8;
-    display: grid; place-content: center; justify-items: center; gap: 6px;
-    padding: var(--dam-rem) 20px 0; border: 0; background: none; cursor: pointer;
-    color: var(--kem); text-align: center;
-    opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility 0s .5s;
-  }
-  .moi::before { /* vùng tối dịu sau chữ để chữ nổi trên nếp nhung */
-    content: ""; position: absolute; left: 50%; top: 50%; width: min(620px, 120vw); height: 420px; transform: translate(-50%, -46%); z-index: -1;
-    background: radial-gradient(closest-side, rgba(40, 2, 6, .78), rgba(40, 2, 6, .45) 55%, transparent);
-  }
-  .hero[data-state="cho"] .moi { opacity: 1; visibility: visible; transition: opacity .5s ease; }
-  .moi .vong {
-    position: relative; display: grid; place-items: center; width: 92px; height: 92px; margin-bottom: 12px;
-    border-radius: 50%; border: 2px solid var(--vang); color: var(--vang);
-    background: rgba(90, 8, 12, .6); box-shadow: inset 0 0 0 5px rgba(60, 4, 8, .7), inset 0 0 0 6px rgba(255, 218, 106, .45), 0 10px 30px rgba(0, 0, 0, .45);
-    transition: background .25s, color .25s, transform .25s;
-  }
-  .moi .vong svg { width: 38px; height: 38px; }
-  .moi .vong::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--vang); animation: lan 2s ease-out infinite; }
-  @keyframes lan { from { opacity: .8; transform: scale(1); } to { opacity: 0; transform: scale(1.55); } }
-  .moi b { font-family: var(--font-tieu-de); font-weight: 400; font-size: clamp(1.9rem, 4.2vw, 3rem); line-height: 1.15; letter-spacing: .04em; text-transform: uppercase; color: var(--vang); text-shadow: 0 2px 0 rgba(60, 4, 6, .8), 0 4px 18px rgba(0, 0, 0, .6); }
-  .moi small { font: 600 clamp(.92rem, 1.2vw, 1.05rem)/1.5 var(--font-chu); text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
-  .moi:hover .vong { background: var(--vang); color: #5a0a06; transform: scale(1.05); }
-  .moi:focus-visible { outline: none; }
-  .moi:focus-visible .vong { outline: 3px solid var(--vang-nhat); outline-offset: 6px; }
-
   .sound-btn:focus-visible, .scroll-hint:focus-visible { outline: 2px solid var(--vang-nhat); outline-offset: 4px; }
 
   /* ---------- NÚT ÂM THANH + GỢI Ý CUỘN ---------- */
@@ -342,7 +314,6 @@
     .title .line { transform: none; letter-spacing: .03em; }
     .stage-photo { transform: none; transition: opacity 1s ease; }
     .dust, .scroll-hint::after { animation: none !important; display: none; }
-    .moi .vong::after { animation: none; }
   }
 </style>
 </head>
@@ -369,12 +340,6 @@
   </div>
 
 
-  <button class="moi" type="button" aria-label="Mở màn và nghe câu hát cải lương">
-    <span class="vong" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.6L12.5 19V5L7.6 9.5z" fill="currentColor"/><path d="M16 9a4.2 4.2 0 0 1 0 6"/><path d="M18.6 6.4a8 8 0 0 1 0 11.2"/></svg></span>
-    <b>Mở màn</b>
-    <small>Bấm vào đây, rèm mở cùng câu hát cải lương</small>
-  </button>
-
   <button class="sound-btn" type="button" aria-pressed="false" aria-label="Bật câu hát cải lương">
     <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
     <span class="sound-label">Bật tiếng</span>
@@ -394,6 +359,8 @@
   const inIframe = window.self !== window.top;
   const AM_LUONG = 0.9;
   let userMuted = false;   // người xem đã chủ động tắt
+  let daPhat = false;      // câu hát đã từng phát
+  let moLuc = 0;           // lúc rèm mở
   let fadeRaf = 0;
 
   // ----- diềm rèm: đặt tua ở chỗ nối các vòng võng -----
@@ -444,10 +411,11 @@
   function playMusic() {
     if (audio.ended) audio.currentTime = 0;
     // Không bắt đầu từ âm lượng 0: Safari coi đó là video câm, cho chạy rồi dừng hẳn khi tăng tiếng.
-    // Để sẵn âm lượng thật thì Safari báo chặn ngay và rèm biết để đợi (file nhạc đã có đoạn vào êm 30 ms).
+    // Để sẵn âm lượng thật thì Safari báo chặn ngay và nút "Bật tiếng" biết để nháy (file nhạc đã có đoạn vào êm 30 ms).
     cancelAnimationFrame(fadeRaf);
     audio.volume = AM_LUONG;
     return Promise.resolve(audio.play()).then(() => {
+      daPhat = true;
       soundBtn.classList.remove('nhac-nhe');
       setSoundUi(true);
     });
@@ -462,15 +430,15 @@
     if (soundBtn.getAttribute('aria-pressed') === 'true') { userMuted = true; stopMusic(); }
     else { userMuted = false; playMusic().catch(() => {}); }
   });
-  // Chạm/bấm bất kỳ đâu (trong khối này, trên trang mẹ, hoặc trên story Shorthand):
-  // rèm đang đợi thì mở cùng câu hát; rèm đã mở mà câu hát chưa phát được thì phát.
+  // Trình duyệt chặn tiếng lúc rèm mở: cú chạm/bấm đầu tiên (trong khối này, trên trang mẹ, hoặc trên story
+  // Shorthand) cho câu hát cất lên. Quá 1 phút thì thôi, để người đang đọc phía dưới không bị tiếng bất ngờ.
   function cham() {
-    if (hero.dataset.state === 'cho') moCungTieng();
-    else if (hero.dataset.state === 'open' && !userMuted && audio.paused && !audio.ended) playMusic().catch(() => {});
+    if (hero.dataset.state !== 'open' || daPhat || userMuted) return;
+    if (performance.now() - moLuc > 60000) return;
+    playMusic().catch(() => {});
   }
-  hero.querySelector('.moi').addEventListener('click', cham);
   ['pointerup', 'keydown'].forEach((ev) => window.addEventListener(ev, (e) => {
-    if (e.target && e.target.closest && e.target.closest('.sound-btn, .moi')) return;
+    if (e.target && e.target.closest && e.target.closest('.sound-btn')) return;
     cham();
   }, { passive: true }));
   window.addEventListener('message', (e) => {
@@ -527,27 +495,17 @@
     });
   }
 
-  // ----- mở màn: rèm và câu hát luôn chạy cùng lúc -----
-  function openCurtain() {
-    if (hero.dataset.state === 'open') return;
+  // ----- mở màn: 1 giây sau khi vào trang rèm tự kéo, câu hát cất lên cùng lúc nếu trình duyệt cho -----
+  function moMan() {
     keoRem();
     hero.dataset.state = 'open';
+    moLuc = performance.now();
     post({ type: 'megastory:curtain-open' });
+    playMusic().catch(() => setTimeout(() => {       // bị chặn tiếng: nháy nút khi nút đã hiện ra
+      if (!daPhat) soundBtn.classList.add('nhac-nhe');
+    }, 3000));
   }
-  let dangThu = false;
-  function moCungTieng() {
-    if (dangThu || hero.dataset.state === 'open') return;
-    dangThu = true;
-    // mạng chậm: tiếng chưa tải kịp sau 2 giây thì vẫn mở rèm, tiếng vào ngay khi tải xong
-    const hen = setTimeout(openCurtain, 2000);
-    playMusic().then(openCurtain, (e) => {
-      const biChan = e && e.name === 'NotAllowedError';
-      if (biChan) hero.dataset.state = 'cho';      // trình duyệt chặn tiếng: rèm đợi người xem bấm
-      else openCurtain();                          // lỗi khác (không tải được file…): vẫn mở rèm
-    }).finally(() => { clearTimeout(hen); dangThu = false; });
-  }
-  const start = () => setTimeout(() => moCungTieng(), 1000);
-  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(start);
+  setTimeout(moMan, 1000);
 
   // ----- gợi ý cuộn: trong khung nhúng thì nhờ trang mẹ cuộn -----
   hero.querySelector('.scroll-hint').addEventListener('click', () => {

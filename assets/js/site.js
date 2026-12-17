@@ -155,7 +155,7 @@
     f.addEventListener('load', hoi);
     hoi();
   });
-  // bấm vào bất kỳ đâu trên trang (khi chạy độc lập) cũng mở rèm cùng câu hát
+  // bấm vào bất kỳ đâu trên trang (khi chạy độc lập): câu hát đang bị trình duyệt chặn thì phát
   if (hero) {
     const mo = () => hero.contentWindow && hero.contentWindow.postMessage({ type: 'megastory:unlock' }, '*');
     ['pointerup', 'keydown', 'touchend'].forEach((ev) => window.addEventListener(ev, mo, { passive: true }));
